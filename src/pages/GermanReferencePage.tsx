@@ -53,7 +53,7 @@ export function GermanReferencePage() {
             <span className="fures-nav-glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
               <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {reference.category}
             </span>
-            <GradientTitle as="h1" className="mb-5 text-4xl font-bold sm:text-5xl lg:text-6xl">{name}</GradientTitle>
+            <h1 className="fures-gradient-text is-centered mx-auto mb-5 text-4xl font-bold sm:text-5xl lg:text-6xl" style={{ letterSpacing: "-0.03em" }}>{name}</h1>
             <p className="text-base leading-relaxed text-white/60 sm:text-lg">{description}</p>
           </div>
         </div>
