@@ -13,6 +13,7 @@ import { ServicesPage } from "./pages/ServicesPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { MeinHotelPage } from "./pages/MeinHotelPage";
 import { DeutschDaPage } from "./pages/DeutschDaPage";
+import { GermanReferencePage } from "./pages/GermanReferencePage";
 import { TeamPage } from "./pages/TeamPage";
 import { FAQPage } from "./pages/FAQPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -181,6 +182,7 @@ function DELayout() {
               <Route path="/leistungen/*" element={<ServicesPageDE />} />
               <Route path="/referenzen/meinhotel-pms" element={<MeinHotelPage />} />
               <Route path="/referenzen/deutsch-da" element={<DeutschDaPage />} />
+              <Route path="/referenzen/:projectId" element={<GermanReferencePage />} />
               <Route path="/referenzen/*" element={<ProjectsPage />} />
               <Route path="/team/*" element={<TeamPage />} />
               <Route path="/faq/*" element={<FAQPage />} />
