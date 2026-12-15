@@ -1,3 +1,9 @@
+## 2026-12-15 All-language quality extension
+
+- Owner requested fixes across all languages. Applied the same readable header surfaces, mobile/tablet navigation, keyboard focus, non-nested CTAs, language-aware home and context-preserving language switching to TR/EN/RU. Moved secondary navigation into More, exposed it on mobile, and retained independent microsite navigation. Footer wraps at narrow widths. Shared project headings are semantic in all locales.
+- Preserved language-specific project catalogue and earlier German-only archive decisions rather than changing content scope. Canonical migration in main SPA/sitemap/robots applies to all languages. Full standalone microsite and RSS metadata inventory remains a separate check; no DNS changes.
+- Build, browser and live verification pending.
+
 ## 2026-12-15 German site quality pass
 
 - Fixed shared marketing icon contrast, German header opacity, tablet/mobile navigation and keyboard focus; exposed previously missing mobile More links; removed nested CTA buttons. German language switch preserves equivalent page paths; German-only detail/blog routes fall back to the corresponding target-language listing, with existing Deutsch da RU fallback.
