@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import type { Language } from "../contexts/LanguageContext";
-import { getPath, LANGUAGE_ROUTES } from "../utils/routes";
+import { getPath, LANGUAGE_ROUTES, mapRouteToLanguage, isRouteAvailable } from "../utils/routes";
+import { DEUTSCHDA_LINKS } from "../data/deutschda";
 import { MEINHOTEL_PATHS } from "../data/meinhotel";
 import {
   DropdownMenu,
@@ -39,11 +40,12 @@ type NavItem = { path: string; label: string; icon: LucideIcon };
 type MoreLink = { path: string; label: string; icon: LucideIcon; external?: boolean };
 
 export function Header() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const logoSrc = "/images/fures.png";
   const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const normalizePath = (path: string) =>
     path === "/" ? "/" : path.replace(/\/+$/, "");
@@ -61,9 +63,7 @@ export function Header() {
     { path: r.about, label: t("nav.about"), icon: Info },
     { path: r.services, label: t("nav.services"), icon: Briefcase },
     { path: r.projects, label: t("nav.projects"), icon: Rocket },
-    { path: r.campaigns, label: t("nav.campaigns"), icon: Megaphone },
     { path: r.blog, label: t("nav.blog"), icon: Newspaper },
-    { path: r.team, label: t("nav.team") || "Team", icon: Users2 },
     { path: r.contact, label: t("nav.contact"), icon: MessageCircle },
   ];
 
@@ -72,7 +72,7 @@ export function Header() {
   const moreLinks: MoreLink[] = [
     { path: MEINHOTEL_PATHS[language], label: "MeinHotel PMS", icon: BedDouble },
     { path: r.campaigns, label: t("nav.campaigns"), icon: Megaphone },
-    { path: r.blog, label: t("nav.blog"), icon: Newspaper },
+    { path: r.team, label: t("nav.team") || "Team", icon: Users2 },
     { path: r.faq, label: "FAQ", icon: HelpCircle },
     { path: "/gulbeneser", label: "Gülben Eser", icon: Users2, external: true },
     { path: "/furkanyonat", label: "Furkan Yonat", icon: UserRound, external: true },
@@ -116,17 +116,23 @@ export function Header() {
   ];
 
   const handleLanguageSwitch = (lang: Language) => {
-    setLanguage(lang);
-    navigate(getPath(lang, 'home'));
+    if (lang === language) return;
+    const path = normalizePath(location.pathname);
+    if (path === MEINHOTEL_PATHS[language]) navigate(MEINHOTEL_PATHS[lang]);
+    else if (path === DEUTSCHDA_LINKS[language]) navigate(DEUTSCHDA_LINKS[lang]);
+    else if (path.startsWith(r.projects + "/")) navigate(getPath(lang, "projects"));
+    else if (path.startsWith(r.blog + "/")) navigate(getPath(lang, "blog"));
+    else if (path.startsWith(r.campaigns + "/") || path === r.campaigns) navigate(isRouteAvailable(lang, "campaigns") ? getPath(lang, "campaigns") : getPath(lang, "blog"));
+    else navigate(mapRouteToLanguage(path, lang) ?? getPath(lang, "home"));
   };
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-4">
+      <header className="fures-header-main fixed inset-x-0 top-3 z-50 px-3 sm:px-4">
         <div className="mx-auto flex w-full max-w-[1200px] items-center gap-2 sm:gap-3">
 
           {/* Logo */}
-          <Link to="/" className="group relative shrink-0" onClick={triggerDockBounce}>
+          <Link to={r.home} className="group relative shrink-0" onClick={triggerDockBounce}>
             <span className="fures-logo-pill relative flex items-center">
               <img
                 src={logoSrc}
@@ -138,7 +144,7 @@ export function Header() {
           </Link>
 
           {/* Nav pill — hidden on mobile, shown md+ */}
-          <div className="relative hidden min-w-0 flex-1 md:block">
+          <div className="relative hidden min-w-0 flex-1 xl:block">
             <div className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.15),transparent)] opacity-40 blur-2xl" />
             <nav
               className="fures-nav-glass relative flex items-center gap-1 overflow-x-auto rounded-full px-3 py-2.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -180,6 +186,7 @@ export function Header() {
                     return (
                       <DropdownMenuItem key={link.path} asChild className="p-0 focus:bg-transparent">
                         <Link
+                          reloadDocument={link.external}
                           to={link.path}
                           className={`fures-dropdown-item flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-sm ${active ? "text-white bg-white/10" : "text-white/70 hover:text-white"}`}
                           data-active={active || undefined}
@@ -202,7 +209,7 @@ export function Header() {
           </div>
 
           {/* Right: theme toggle + lang + CTA — desktop */}
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <ThemeToggle />
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
@@ -226,13 +233,11 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link to={r.contact} onClick={triggerDockBounce}>
-              <button className="fures-cta-pill">{t("nav.lets_talk")}</button>
-            </Link>
+            <Link to={r.contact} className="fures-cta-pill" onClick={triggerDockBounce}>{t("nav.lets_talk")}</Link>
           </div>
 
           {/* Mobile: theme toggle + lang + hamburger */}
-          <div className="ml-auto flex shrink-0 items-center gap-2 md:hidden">
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
             <ThemeToggle />
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
@@ -260,7 +265,9 @@ export function Header() {
               type="button"
               onClick={(e) => { triggerDockBounce(e); setMobileOpen((p) => !p); }}
               className="fures-icon-pill flex h-9 w-9 items-center justify-center rounded-full text-white/70 hover:text-white"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={language === "tr" ? (mobileOpen ? "Menüyü kapat" : "Menüyü aç") : language === "ru" ? (mobileOpen ? "Закрыть меню" : "Открыть меню") : (mobileOpen ? "Close menu" : "Open menu")}
+              aria-expanded={mobileOpen}
+              aria-controls="main-mobile-navigation"
             >
               {mobileOpen ? <X data-dock-icon className="h-5 w-5" /> : <Menu data-dock-icon className="h-5 w-5" />}
             </button>
@@ -270,11 +277,13 @@ export function Header() {
 
       {/* Mobile nav drawer */}
       <div
-        className={`fixed inset-x-3 top-[4.5rem] z-40 transition-all duration-300 ease-out md:hidden ${
-          mobileOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+        id="main-mobile-navigation"
+        aria-hidden={!mobileOpen}
+        className={`fures-mobile-main fixed inset-x-3 top-[4.5rem] z-40 transition-all duration-300 ease-out xl:hidden ${
+          mobileOpen ? "visible opacity-100 translate-y-0 pointer-events-auto" : "invisible opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
-        <div className="fures-nav-glass rounded-3xl p-3">
+        <div className="fures-nav-glass max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl p-3">
           <span className="aqua-sheen" aria-hidden="true" />
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -294,10 +303,13 @@ export function Header() {
                 </Link>
               );
             })}
+            {moreLinks.map((item) => {
+              const Icon = item.icon;
+              const cls = "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-white/65 hover:bg-white/5";
+              return item.external ? <a key={item.path} href={item.path} className={cls}><Icon className="h-4 w-4 shrink-0" aria-hidden="true" />{item.label}</a> : <Link key={item.path} to={item.path} onClick={() => setMobileOpen(false)} className={cls}><Icon className="h-4 w-4 shrink-0" aria-hidden="true" />{item.label}</Link>;
+            })}
             <div className="mt-1 border-t border-white/10 pt-2">
-              <Link to={r.contact} onClick={(e) => { triggerDockBounce(e); setMobileOpen(false); }}>
-                <button className="fures-cta-pill w-full">{t("nav.lets_talk")}</button>
-              </Link>
+              <Link to={r.contact} className="fures-cta-pill flex w-full justify-center" onClick={(e) => { triggerDockBounce(e); setMobileOpen(false); }}>{t("nav.lets_talk")}</Link>
             </div>
           </nav>
         </div>
