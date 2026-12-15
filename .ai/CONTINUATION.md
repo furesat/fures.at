@@ -1,3 +1,9 @@
+## 2026-12-15 NOUS German reference
+
+- Added NOUS as a German-only reference, listed in the same catalogue and ItemList as the other references, at /de/referenzen/nous. No external product or private repository URL is exposed.
+- Describes multi-model collaboration, local knowledge/archive, MCP/Telegram/GitHub, Mac Agent tasks and approval controls, scheduler/monitor, restricted macOS/desktop pilot, and 0.8.0 RC installation/rollback. Facts checked against the NOUS repository's system and M1–M8 pilot documentation; explicitly labels physical Mac acceptance and wider model execution as pending. No private conversation content, paths or credentials copied.
+- Other locales remain unchanged; sitemap updated. Verify 13 German cards, 12 per previous other-locale catalogue, deep link, no external product CTA, build and mobile/desktop preview before merge.
+
 ## 2026-12-15 German references integration (preview branch)
 
 - Scope: German /de/referenzen only, per owner. All 12 catalogue cards now link to internal German detail routes; MeinHotel PMS and Deutsch da retain their existing rich case studies. The ten remaining references share GermanReferencePage and germanReferences data, using the existing Fures Tech shell, section/card/heading/button styles, and project-specific content summarized from the catalogue and available legacy presentations.
