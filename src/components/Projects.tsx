@@ -17,6 +17,8 @@ type ProjectConfig = {
   /** Set for case studies that live inside this React app: routed per language. */
   internalPaths?: Record<Language, string>;
   icon: LucideIcon;
+  /** Limit new references to published locales. Omitted means all locales. */
+  locales?: readonly Language[];
   translations: ProjectTranslations;
 };
 
@@ -76,6 +78,30 @@ export const PROJECTS: readonly ProjectConfig[] = [
         name: 'Deutsch da! — German Learning App',
         description:
           'Our German learning app for Turkish speakers (www.deutschda.org): A1 to C1 lessons explained in Turkish, an AI-assisted speaking lab, spaced repetition and original practice tests in the Goethe format.',
+      },
+    },
+  },
+  {
+    id: 'nous',
+    link: '/de/referenzen/nous',
+    locales: ['de'],
+    icon: Cpu,
+    translations: {
+      de: {
+        name: 'NOUS — Vernetzte KI & lokaler Arbeitsplatz',
+        description: 'Eine modellübergreifende KI-Arbeitsumgebung mit gemeinsamem Gedächtnis, Projektarchiv, Telegram- und MCP-Anbindung sowie einem neuen lokalen macOS-Agenten für kontrollierte Aufgaben und Automatisierung.',
+      },
+      en: {
+        name: 'NOUS',
+        description: 'A multi-model AI workspace with shared memory, project archives, integrations and controlled local automation.',
+      },
+      tr: {
+        name: 'NOUS',
+        description: 'Ortak hafıza, proje arşivi ve kontrollü yerel otomasyon sunan çok modelli yapay zekâ çalışma ortamı.',
+      },
+      ru: {
+        name: 'NOUS',
+        description: 'Среда для совместной работы нескольких ИИ-моделей с общей памятью, архивом проектов и локальной автоматизацией.',
       },
     },
   },
@@ -232,7 +258,7 @@ export const PROJECTS: readonly ProjectConfig[] = [
       de: {
         name: 'AI-Detector',
         description:
-          'All-in-One-Plattform, die Texte und Bilder in Sekunden auf KI-Spuren prüft, belegte Reports liefert und Inhalte per Klick humanisiert.',
+          'Plattform zur Analyse möglicher KI-Spuren in Texten und Bildern mit Auswertungen und Funktionen zur sprachlichen Überarbeitung.',
       },
       ru: {
         name: 'AI-Detector',
@@ -351,6 +377,15 @@ export const PROJECTS: readonly ProjectConfig[] = [
   },
 ] as const;
 
+export function projectsForLanguage(language: Language): readonly ProjectConfig[] {
+  return PROJECTS.filter((project) => !project.locales || project.locales.includes(language));
+}
+
+/** German references are integrated first; other locales retain existing destinations. */
+export function projectPath(project: ProjectConfig, language: Language): string | undefined {
+  return language === "de" ? getPath(language, "projects") + "/" + project.id : project.internalPaths?.[language];
+}
+
 export function Projects() {
   const { language, t } = useLanguage();
 
@@ -371,10 +406,10 @@ export function Projects() {
 
       {/* Projects grid */}
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => {
+        {projectsForLanguage(language).map((project) => {
           const Icon = project.icon;
           const translation = project.translations[language] ?? project.translations[FALLBACK_LANGUAGE];
-          const internalPath = project.internalPaths?.[language];
+          const internalPath = projectPath(project, language);
           return (
             <article
               key={project.id}
@@ -387,14 +422,14 @@ export function Projects() {
               <h3 className="mb-2.5 text-base font-semibold text-white transition-colors group-hover:text-orange-400" style={{ letterSpacing: '-0.02em' }}>
                 {translation.name}
               </h3>
-              <p className="mb-6 line-clamp-4 text-sm leading-relaxed text-white/55">
+              <p className={language === "de" ? "mb-6 text-sm leading-relaxed text-white/60" : "mb-6 line-clamp-4 text-sm leading-relaxed text-white/55"}>
                 {translation.description}
               </p>
 
               <Button variant="outline" className="mt-auto w-full justify-center text-sm" asChild>
                 {internalPath ? (
                   <Link to={internalPath}>
-                    {t('projects.visit_project')}
+                    {language === "de" ? "Projekt ansehen" : t('projects.visit_project')}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 ) : (

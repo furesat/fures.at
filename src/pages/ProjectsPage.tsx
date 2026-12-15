@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { Projects, PROJECTS, FALLBACK_LANGUAGE } from "../components/Projects";
+import { Projects, projectsForLanguage, FALLBACK_LANGUAGE, projectPath } from "../components/Projects";
 import { useLanguage } from "../contexts/LanguageContext";
 import {
   useSEO,
@@ -36,12 +36,12 @@ export function ProjectsPage() {
 
   const projectItems = useMemo(
     () =>
-      PROJECTS.map((project) => {
+      projectsForLanguage(language).map((project) => {
         const translation = project.translations[language] ?? project.translations[FALLBACK_LANGUAGE];
         return {
           name: translation.name,
           description: translation.description,
-          url: project.internalPaths?.[language] ?? project.link
+          url: projectPath(project, language) ?? project.link
         };
       }),
     [language]

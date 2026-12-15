@@ -132,6 +132,13 @@ export function DeutschDaPage() {
       {/* Hero */}
       <section className="page-hero-glow relative overflow-hidden py-20 lg:py-28">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {language === "de" && (
+            <nav aria-label="Brotkrumennavigation" className="mb-10">
+              <Link to={getPath(language, "projects")} className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {content.backToProjects}
+              </Link>
+            </nav>
+          )}
           <motion.div variants={FADE_IN} initial="hidden" animate="visible" custom={0} className="mx-auto max-w-3xl text-center">
             <span className="fures-nav-glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">
               <GraduationCap className="h-3.5 w-3.5" />
