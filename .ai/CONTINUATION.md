@@ -1,3 +1,10 @@
+## 2026-12-15 German references integration (preview branch)
+
+- Scope: German /de/referenzen only, per owner. All 12 catalogue cards now link to internal German detail routes; MeinHotel PMS and Deutsch da retain their existing rich case studies. The ten remaining references share GermanReferencePage and germanReferences data, using the existing Fures Tech shell, section/card/heading/button styles, and project-specific content summarized from the catalogue and available legacy presentations.
+- Actual live applications and external sites remain optional CTAs; no iframe, no duplicate product apps. Original standalone project paths remain available for other languages and legacy links; do not remove until the later multilingual migration.
+- German project ItemList and sitemap entries updated; new pages have German-only canonical/alternate metadata, breadcrumbs, and unknown-slug noindex fallback. Existing canonical host fures.at retained deliberately.
+- Build/typecheck and visual browser verification NOT_RUN from GitHub connector. Before merging, check Netlify deploy preview, npm run build, 12 card destinations, deep links, mobile/desktop and external CTAs. Other locales remain unchanged; later migrate full original content/assets and localized equivalent routes.
+
 ## 2026-10-12 Impressum (all locales)
 
 - New `src/pages/ImpressumPage.tsx` (LegalDocument) at `/tr/kunye`, `/en/imprint`, `/ru/imprint`, `/de/impressum` (PageKey `imprint`); linked in Footer legal links + FooterDE nav; 4 sitemap URLs.
