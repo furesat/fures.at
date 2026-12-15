@@ -1,3 +1,8 @@
+## 2026-12-15 German archive status
+
+- Per owner screenshot, exactly five references (Maria Alm Route Atlas, Fures Karriere-Coach, AI-Detector, Cyprus Vacation Planner and Fures Travel AI Companion) remain as non-clickable German archive cards. Direct German detail routes show an archive notice with no external link and noindex; active ItemList and sitemap exclude those five. ZuzuMood and all other projects remain unchanged. Other locales and standalone apps unchanged.
+- Included in PR #146 alongside FuresArt. Build/browser checks pending.
+
 ## 2026-12-15 FuresArt German reference
 
 - Added German-only FuresArt Design Lab reference and sitemap route; detail page uses the existing shared reference template and owner-provided external gallery URL. Nexus reference also describes FuresArt as its creative research lab.
