@@ -91,7 +91,7 @@ export function CardIcon({ children, className }: { children: ReactNode; classNa
   return (
     <span
       className={cn(
-        "liquid-icon mb-5 flex h-11 w-11 items-center justify-center rounded-2xl",
+        "liquid-icon fures-card-icon mb-5 flex h-11 w-11 items-center justify-center rounded-2xl",
         className,
       )}
     >
