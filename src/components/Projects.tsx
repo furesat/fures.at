@@ -411,8 +411,15 @@ export function projectsForLanguage(language: Language): readonly ProjectConfig[
   return PROJECTS.filter((project) => !project.locales || project.locales.includes(language));
 }
 
+const ARCHIVED_DE_PROJECTS = new Set(["maria-alm-route-atlas", "fures-career-coach", "ai-detector", "cyprus-vacation-planner", "travel-ai-companion"]);
+
+export function isProjectArchived(project: ProjectConfig, language: Language): boolean {
+  return language === "de" && ARCHIVED_DE_PROJECTS.has(project.id);
+}
+
 /** German references are integrated first; other locales retain existing destinations. */
 export function projectPath(project: ProjectConfig, language: Language): string | undefined {
+  if (isProjectArchived(project, language)) return undefined;
   return language === "de" ? getPath(language, "projects") + "/" + project.id : project.internalPaths?.[language];
 }
 
@@ -440,10 +447,11 @@ export function Projects() {
           const Icon = project.icon;
           const translation = project.translations[language] ?? project.translations[FALLBACK_LANGUAGE];
           const internalPath = projectPath(project, language);
+          const archived = isProjectArchived(project, language);
           return (
             <article
               key={project.id}
-              className="fures-card group flex flex-col rounded-[2rem] p-7 hover:-translate-y-0.5"
+              className={`fures-card group flex flex-col rounded-[2rem] p-7 ${archived ? "" : "hover:-translate-y-0.5"}`}
             >
               <CardIcon className="transition-transform duration-300 group-hover:scale-105">
                 <Icon className="h-5 w-5 text-white" />
@@ -453,9 +461,12 @@ export function Projects() {
                 {translation.name}
               </h3>
               <p className={language === "de" ? "mb-6 text-sm leading-relaxed text-white/60" : "mb-6 line-clamp-4 text-sm leading-relaxed text-white/55"}>
-                {translation.description}
+                {archived ? translation.description.replace(/^In Umsetzung:\s*/i, "") : translation.description}
               </p>
 
+              {archived ? (
+                <div className="mt-auto text-sm font-medium text-white/60">Archiviert · Derzeit nicht verfügbar</div>
+              ) : (
               <Button variant="outline" className="mt-auto w-full justify-center text-sm" asChild>
                 {internalPath ? (
                   <Link to={internalPath}>
@@ -469,6 +480,7 @@ export function Projects() {
                   </a>
                 )}
               </Button>
+              )}
             </article>
           );
         })}
