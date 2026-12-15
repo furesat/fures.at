@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { Projects, projectsForLanguage, FALLBACK_LANGUAGE, projectPath } from "../components/Projects";
+import { Projects, projectsForLanguage, FALLBACK_LANGUAGE, projectPath, isProjectArchived } from "../components/Projects";
 import { useLanguage } from "../contexts/LanguageContext";
 import {
   useSEO,
@@ -36,7 +36,7 @@ export function ProjectsPage() {
 
   const projectItems = useMemo(
     () =>
-      projectsForLanguage(language).map((project) => {
+      projectsForLanguage(language).filter((project) => !isProjectArchived(project, language)).map((project) => {
         const translation = project.translations[language] ?? project.translations[FALLBACK_LANGUAGE];
         return {
           name: translation.name,
