@@ -121,6 +121,21 @@ export const PROJECTS: readonly ProjectConfig[] = [
     },
   },
   {
+    id: 'furesart',
+    link: '/de/referenzen/furesart',
+    locales: ['de'],
+    icon: Globe,
+    translations: {
+      de: {
+        name: 'FuresArt – Design Lab',
+        description: 'Experimentelle Webdesign-Galerie und kreatives Forschungslabor für TFV Nexus: individuelle Markenwelten, ungewöhnliche Layouts und interaktive Designkonzepte, entwickelt mit eigenen KI-gestützten Designmethoden.',
+      },
+      en: { name: 'FuresArt – Design Lab', description: 'Experimental web design and research lab for TFV Nexus.' },
+      tr: { name: 'FuresArt – Design Lab', description: 'TFV Nexus için deneysel web tasarımı ve yaratıcı araştırma laboratuvarı.' },
+      ru: { name: 'FuresArt – Design Lab', description: 'Лаборатория экспериментального веб-дизайна для TFV Nexus.' },
+    },
+  },
+  {
     id: 'tourismus-foerder-verband',
     link: 'https://tourismusverband.net/',
     icon: Hotel,
