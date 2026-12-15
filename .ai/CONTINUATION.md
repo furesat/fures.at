@@ -1,3 +1,7 @@
+## 2026-12-15 MeinHotel German development status
+
+- Owner confirms MeinHotel is still in development. German reference card, detail hero badge, SEO, demo wording, status section and CTA now explicitly distinguish the development demo from a completed production release. Existing demo links and other locales unchanged. No new feature or launch claims. Build and visual review pending.
+
 ## 2026-12-15 NOUS German reference
 
 - Added NOUS as a German-only reference, listed in the same catalogue and ItemList as the other references, at /de/referenzen/nous. No external product or private repository URL is exposed.
