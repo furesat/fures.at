@@ -1,3 +1,10 @@
+## 2026-12-15 German site quality pass
+
+- Fixed shared marketing icon contrast, German header opacity, tablet/mobile navigation and keyboard focus; exposed previously missing mobile More links; removed nested CTA buttons. German language switch preserves equivalent page paths; German-only detail/blog routes fall back to the corresponding target-language listing, with existing Deutsch da RU fallback.
+- Added reference page H1, removed redundant self-link, improved German footer contrast and navigation. The same 10 active and 5 archived German references are preserved, ZuzuMood stays active.
+- Unified main SPA runtime canonical, static index metadata, sitemap and robots to https://fures.tech (verified primary Netlify domain). Corrected organization schema to existing publicly shown Maria Alm locality and Austrian phone; no fabricated street address. OG alternates now follow actual routes. Alias redirect/DNS and static legacy microsite/RSS metadata migration not changed or verified; review before any host redirect.
+- Build, mobile/desktop browser, accessibility and form-send validation pending; no claim of full visual or SEO validation.
+
 ## 2026-12-15 German archive status
 
 - Per owner screenshot, exactly five references (Maria Alm Route Atlas, Fures Karriere-Coach, AI-Detector, Cyprus Vacation Planner and Fures Travel AI Companion) remain as non-clickable German archive cards. Direct German detail routes show an archive notice with no external link and noindex; active ItemList and sitemap exclude those five. ZuzuMood and all other projects remain unchanged. Other locales and standalone apps unchanged.
