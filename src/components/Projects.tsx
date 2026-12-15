@@ -44,7 +44,7 @@ export const PROJECTS: readonly ProjectConfig[] = [
       de: {
         name: 'MeinHotel PMS — Hotelmanagementsystem',
         description:
-          'Unsere eigene mandantenfähige Hotelsoftware: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und eine integrierte Buchungsmaschine. Jetzt mit dem Demo-Zugang testen.',
+          'Unsere mandantenfähige Hotelsoftware befindet sich in aktiver Entwicklung: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und integrierte Buchungsmaschine. Der aktuelle Entwicklungsstand kann in der Demo erkundet werden.',
       },
       ru: {
         name: 'MeinHotel PMS — система управления отелем',
