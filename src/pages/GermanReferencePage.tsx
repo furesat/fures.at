@@ -55,6 +55,7 @@ export function GermanReferencePage() {
             </span>
             <h1 className="fures-gradient-text is-centered mx-auto mb-5 text-4xl font-bold sm:text-5xl lg:text-6xl" style={{ letterSpacing: "-0.03em" }}>{name}</h1>
             <p className="text-base leading-relaxed text-white/60 sm:text-lg">{description}</p>
+            {reference.status && <p className="fures-card mt-7 rounded-2xl p-4 text-left text-sm leading-relaxed text-white/60">{reference.status}</p>}
           </div>
         </div>
       </section>
