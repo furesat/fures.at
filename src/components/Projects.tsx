@@ -232,7 +232,7 @@ export const PROJECTS: readonly ProjectConfig[] = [
       de: {
         name: 'AI-Detector',
         description:
-          'All-in-One-Plattform, die Texte und Bilder in Sekunden auf KI-Spuren prüft, belegte Reports liefert und Inhalte per Klick humanisiert.',
+          'Plattform zur Analyse möglicher KI-Spuren in Texten und Bildern mit Auswertungen und Funktionen zur sprachlichen Überarbeitung.',
       },
       ru: {
         name: 'AI-Detector',
@@ -351,6 +351,11 @@ export const PROJECTS: readonly ProjectConfig[] = [
   },
 ] as const;
 
+/** German references are integrated first; other locales retain existing destinations. */
+export function projectPath(project: ProjectConfig, language: Language): string | undefined {
+  return language === "de" ? getPath(language, "projects") + "/" + project.id : project.internalPaths?.[language];
+}
+
 export function Projects() {
   const { language, t } = useLanguage();
 
@@ -374,7 +379,7 @@ export function Projects() {
         {PROJECTS.map((project) => {
           const Icon = project.icon;
           const translation = project.translations[language] ?? project.translations[FALLBACK_LANGUAGE];
-          const internalPath = project.internalPaths?.[language];
+          const internalPath = projectPath(project, language);
           return (
             <article
               key={project.id}
@@ -387,14 +392,14 @@ export function Projects() {
               <h3 className="mb-2.5 text-base font-semibold text-white transition-colors group-hover:text-orange-400" style={{ letterSpacing: '-0.02em' }}>
                 {translation.name}
               </h3>
-              <p className="mb-6 line-clamp-4 text-sm leading-relaxed text-white/55">
+              <p className={language === "de" ? "mb-6 text-sm leading-relaxed text-white/60" : "mb-6 line-clamp-4 text-sm leading-relaxed text-white/55"}>
                 {translation.description}
               </p>
 
               <Button variant="outline" className="mt-auto w-full justify-center text-sm" asChild>
                 {internalPath ? (
                   <Link to={internalPath}>
-                    {t('projects.visit_project')}
+                    {language === "de" ? "Projekt ansehen" : t('projects.visit_project')}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 ) : (
