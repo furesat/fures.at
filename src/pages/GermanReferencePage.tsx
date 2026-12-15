@@ -64,7 +64,7 @@ export function GermanReferencePage() {
           {reference.sections.map((item) => (
             <article key={item.title} className="fures-card rounded-[2rem] p-7 sm:p-8">
               <CardIcon><Icon className="h-5 w-5 text-white" aria-hidden="true" /></CardIcon>
-              <h2 className="mb-3 text-xl font-semibold text-white">{item.title}</h2>
+              <h3 className="mb-3 text-xl font-semibold text-white">{item.title}</h3>
               <p className="text-sm leading-relaxed text-white/60 sm:text-base">{item.description}</p>
             </article>
           ))}
