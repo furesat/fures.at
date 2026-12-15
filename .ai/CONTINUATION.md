@@ -1,3 +1,9 @@
+## 2026-12-15 NOUS subscription architecture and TFV Nexus reference
+
+- German NOUS reference now explains supported Mac application/CLI/MCP integrations and existing-subscription architecture intended to minimize separate API costs, distinguishing pilot connections from validated ones. No cost or quota guarantees.
+- Added German-only TFV Nexus reference at /de/referenzen/tfv-nexus with 11 sections, source-verified rc19 status, Gutenberg, Design IR, Native MCP, Atelier, Multisite, safety and planned Free/Pro commercialization. No private repository or external product links. Sitemap and catalogue use existing locale filter.
+- Included in PR #145 alongside MeinHotel development wording. Updated build and visual review pending.
+
 ## 2026-12-15 MeinHotel German development status
 
 - Owner confirms MeinHotel is still in development. German reference card, detail hero badge, SEO, demo wording, status section and CTA now explicitly distinguish the development demo from a completed production release. Existing demo links and other locales unchanged. No new feature or launch claims. Build and visual review pending.
