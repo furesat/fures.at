@@ -2,11 +2,29 @@
 // Keep actual product/demo URLs separate from the Fures Tech reference routes.
 export type GermanReference = {
   category: string;
+  status?: string;
   sections: { title: string; description: string }[];
   visit?: { href: string; label: string };
 };
 
 export const GERMAN_REFERENCES: Record<string, GermanReference> = {
+  nous: {
+    category: "Eigenentwicklung · KI-Infrastruktur",
+    status: "In Entwicklung · Mac Agent 0.8.0 Release Candidate. Die neuen lokalen Agentenfunktionen sind im Code implementiert und teilweise in isolierten Testumgebungen geprüft. Installation und Abnahme auf einem realen Mac sowie weitergehende Modellsteuerung stehen noch aus.",
+    sections: [
+      { title: "Eine Arbeitsumgebung statt einzelner Chatfenster", description: "NOUS bringt unterschiedliche KI-Modelle in einer gemeinsamen, messengerähnlichen Arbeitsumgebung zusammen. Die Modelle können aufeinander eingehen, Vorschläge ergänzen, unterschiedliche Lösungswege diskutieren und gemeinsam an einem Thema arbeiten. Nutzer wählen, welche Teilnehmer antworten, und können Diskussionen jederzeit unterbrechen." },
+      { title: "Modellübergreifende Zusammenarbeit", description: "Anbindungen an die Modellfamilien von ChatGPT, Claude, Gemini und GitHub Copilot ermöglichen unterschiedliche Perspektiven in einem gemeinsamen Gespräch. Automatische Gesprächsrunden, gezielte @Erwähnungen und separate Einzelgespräche unterstützen verschiedene Arbeitsweisen. Die verfügbaren Funktionen hängen von der jeweiligen Anbindung ab." },
+      { title: "Ein gemeinsames, langfristiges Gedächtnis", description: "Gespräche, Projektwissen, Entscheidungen, Erfahrungen, Fehler und Lösungswege werden in einer lokalen SQLite-Datenbank strukturiert abgelegt. Das System bewahrt ursprüngliche Nachrichten und die Entwicklung von Wissenseinträgen, statt sämtliche Informationen durch kurze Zusammenfassungen zu ersetzen." },
+      { title: "Intelligente Wissenssuche", description: "Volltextsuche, kontextabhängige Auswahl relevanter Erinnerungen und verknüpfte Wissenseinträge helfen, frühere Entscheidungen und erprobte Lösungen wiederzufinden. Eine optionale semantische Suche kann mit einem lokalen Embedding-Modell ergänzt werden. Widersprüche und veraltete Informationen bleiben nachvollziehbar." },
+      { title: "Telegram, MCP & Entwicklungswerkzeuge", description: "Telegram verbindet den Messenger mit der Arbeitsumgebung. Über das Model Context Protocol (MCP) können kompatible KI-Clients auf freigegebene Erinnerungen und Gesprächskontexte zugreifen. Eine kontrollierte GitHub-Anbindung unterstützt die projektbezogene Recherche und Entwicklung. Berechtigungen und Fähigkeiten unterscheiden sich je nach Client." },
+      { title: "Neu: NOUS Mac Agent", description: "Der lokale macOS-Agent erweitert NOUS um Systemdiagnosen, begrenzten Dateizugriff, Projektinventarisierung und statische Prüfungen von Python-Code. Ein Aufgabenmotor verwaltet Vorschläge, konkrete Ausführungspläne, separate lokale Freigaben, Status, Abbruch und nachvollziehbare Ergebnisse. Der Agent ist standardmäßig deaktiviert." },
+      { title: "Neu: Automatisierung und Ereignisse", description: "Zeitbasierte Regeln können freigegebene Systemdiagnosen anstoßen. Ein Ereignispilot erkennt definierte Schwellen für freien Speicherplatz und erstellt lokale Aktivitätsberichte. Kontrollierte Aufgabenvorschläge und eine optionale Status- bzw. Ergebnismeldung über Telegram ergänzen den Workflow; eine unbeaufsichtigte allgemeine Ausführung ist nicht freigegeben." },
+      { title: "Neu: Native macOS-Integration", description: "Der Anwendungspilot unterstützt das Starten ausgewählter Apple-Anwendungen und eines zuvor geprüften Kurzbefehls. Die Desktop-Pilotfunktionen für Beobachtung, Screenshots sowie Tastatur-, Klick- und Accessibility-Aktionen sind auf definierte Testabläufe im Rechner beschränkt. Betriebssystemfreigaben und ausdrückliche Nutzerbestätigung bleiben erforderlich; eine freie Fernsteuerung ist nicht Bestandteil des aktuellen Release Candidate." },
+      { title: "Neu: Lokale Installation und Wiederherstellung", description: "Der Release Candidate ergänzt kontrollierte Offline-Installation, Aktualisierung, Rollback und Deinstallation mit Integritätsprüfungen. Ein optionaler, manuell einzurichtender Start beim macOS-Login ist für einen eingeschränkten Basisbetrieb vorgesehen. Die Freigabe auf physischer Hardware ist ein separater Abnahmeschritt." },
+      { title: "Datenschutz und Kontrolle als Architekturprinzip", description: "Das zentrale Archiv bleibt lokal; ein optionaler verschlüsselter Datenspeicher und differenzierte Freigaben begrenzen den Zugriff auf Inhalte. Bei externen KI-Modellen werden die für eine Anfrage freigegebenen Informationen an den jeweiligen Anbieter übermittelt. NOUS soll mit vorhandenen Abonnements arbeiten, ohne zusätzliche kostenpflichtige KI-APIs vorauszusetzen oder Nutzungslimits zu umgehen." },
+      { title: "Die Vision: Ein persönliches KI-Betriebssystem", description: "NOUS wird als unabhängige Koordinations- und Wissensschicht entwickelt. Langfristig sollen passende lokale und externe Modelle je nach Aufgabe zusammenarbeiten, Wissen über einzelne Sitzungen hinweg bewahren und freigegebene Arbeitsabläufe ausführen. Die Auswahl nach Aufwand und Ressourcen sowie erweiterte Agentenfunktionen sind Teil der weiteren Entwicklung." },
+    ],
+  },
   "tourismus-foerder-verband": {
     category: "Tourismus & Digitalisierung",
     sections: [
