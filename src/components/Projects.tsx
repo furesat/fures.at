@@ -423,7 +423,7 @@ export function projectPath(project: ProjectConfig, language: Language): string 
   return language === "de" ? getPath(language, "projects") + "/" + project.id : project.internalPaths?.[language];
 }
 
-export function Projects() {
+export function Projects({ asPage = false }: { asPage?: boolean } = {}) {
   const { language, t } = useLanguage();
 
   return (
@@ -433,7 +433,7 @@ export function Projects() {
         <p className="mb-3 text-sm uppercase tracking-[0.32em] text-orange-400">
           {t('projects.subtitle')}
         </p>
-        <GradientTitle className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
+        <GradientTitle as={asPage ? "h1" : "h2"} className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
           {t('projects.title')}
         </GradientTitle>
         <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/60">
@@ -454,7 +454,7 @@ export function Projects() {
               className={`fures-card group flex flex-col rounded-[2rem] p-7 ${archived ? "" : "hover:-translate-y-0.5"}`}
             >
               <CardIcon className="transition-transform duration-300 group-hover:scale-105">
-                <Icon className="h-5 w-5 text-white" />
+                <Icon className="h-5 w-5 text-white" aria-hidden="true" />
               </CardIcon>
 
               <h3 className="mb-2.5 text-base font-semibold text-white transition-colors group-hover:text-orange-400" style={{ letterSpacing: '-0.02em' }}>
@@ -489,7 +489,7 @@ export function Projects() {
       {/* Bottom CTA */}
       <div className="mt-16">
         <div className="fures-card mx-auto max-w-4xl rounded-[2.5rem] p-10 text-center sm:p-12">
-          <GradientTitle as="h3" className="mb-4 text-2xl font-bold sm:text-3xl lg:text-4xl">
+          <GradientTitle as={asPage ? "h2" : "h3"} className="mb-4 text-2xl font-bold sm:text-3xl lg:text-4xl">
             {t('projects.start_heading')}
           </GradientTitle>
           <p className="mx-auto mb-9 max-w-2xl text-base leading-relaxed text-white/60">
@@ -499,9 +499,9 @@ export function Projects() {
             <Button asChild size="lg" variant="gradient" className="text-sm">
               <Link to={getPath(language, "contact")}>{t('projects.start_primary_cta')}</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="text-sm">
+            {!asPage && <Button asChild size="lg" variant="outline" className="text-sm">
               <Link to={getPath(language, "projects")}>{t('projects.start_secondary_cta')}</Link>
-            </Button>
+            </Button>}
           </div>
         </div>
       </div>
