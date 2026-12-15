@@ -425,6 +425,7 @@ export function projectPath(project: ProjectConfig, language: Language): string 
 
 export function Projects({ asPage = false }: { asPage?: boolean } = {}) {
   const { language, t } = useLanguage();
+  const ProjectHeading = asPage ? "h2" : "h3";
 
   return (
     <Section id="projeler">
@@ -457,9 +458,9 @@ export function Projects({ asPage = false }: { asPage?: boolean } = {}) {
                 <Icon className="h-5 w-5 text-white" aria-hidden="true" />
               </CardIcon>
 
-              <h3 className="mb-2.5 text-base font-semibold text-white transition-colors group-hover:text-orange-400" style={{ letterSpacing: '-0.02em' }}>
+              <ProjectHeading className="mb-2.5 text-base font-semibold text-white transition-colors group-hover:text-orange-400" style={{ letterSpacing: '-0.02em' }}>
                 {translation.name}
-              </h3>
+              </ProjectHeading>
               <p className={language === "de" ? "mb-6 text-sm leading-relaxed text-white/60" : "mb-6 line-clamp-4 text-sm leading-relaxed text-white/55"}>
                 {archived ? translation.description.replace(/^In Umsetzung:\s*/i, "") : translation.description}
               </p>
