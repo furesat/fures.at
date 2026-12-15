@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Header } from "./components/Header";
 import { HeaderDE } from "./components/HeaderDE";
 import { Footer } from "./components/Footer";
@@ -170,6 +170,12 @@ function RULayout() {
 
 // DE site layout – DACH hotel-focused
 function DELayout() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (pathname === "/de/referenzen" || pathname.startsWith("/de/referenzen/")) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
   return (
     <ThemeProvider>
       <LanguageProvider initialLanguage="de">
