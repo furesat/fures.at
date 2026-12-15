@@ -1,3 +1,8 @@
+## 2026-12-15 FuresArt German reference
+
+- Added German-only FuresArt Design Lab reference and sitemap route; detail page uses the existing shared reference template and owner-provided external gallery URL. Nexus reference also describes FuresArt as its creative research lab.
+- Checked FuresArt README and Nexus FURESART-WORKSHOP: selected prototypes use Nexus design methods; original static HTML/CSS/JS demos and ongoing native Gutenberg component transfer are distinguished. No claim that all demos already run as native Gutenberg pages. Other locales unchanged. Build and visual review pending.
+
 ## 2026-12-15 NOUS subscription architecture and TFV Nexus reference
 
 - German NOUS reference now explains supported Mac application/CLI/MCP integrations and existing-subscription architecture intended to minimize separate API costs, distinguishing pilot connections from validated ones. No cost or quota guarantees.
