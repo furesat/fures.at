@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import { PROJECTS } from "../components/Projects";
+import { PROJECTS, isProjectArchived } from "../components/Projects";
 import { Button } from "../components/ui/button";
 import { CardIcon, GradientTitle, Section, SectionHeading } from "../components/ui/section";
 import { GERMAN_REFERENCES } from "../data/germanReferences";
@@ -14,9 +14,10 @@ export function GermanReferencePage() {
   const { projectId } = useParams();
   const project = PROJECTS.find((item) => item.id === projectId);
   const reference = projectId ? GERMAN_REFERENCES[projectId] : undefined;
-  const valid = Boolean(project && reference);
+  const archived = project ? isProjectArchived(project, "de") : false;
+  const valid = Boolean(project && reference && !archived);
   const name = project?.translations.de.name ?? "Referenz nicht gefunden";
-  const description = project?.translations.de.description ?? "Entdecken Sie weitere Projekte von Fures Tech.";
+  const description = archived ? "Dieses Projekt ist archiviert und derzeit nicht verfügbar." : project?.translations.de.description ?? "Entdecken Sie weitere Projekte von Fures Tech.";
   const canonicalPath = valid ? LIST + "/" + projectId : LIST;
 
   useEffect(() => { window.scrollTo(0, 0); }, [projectId]);
@@ -35,7 +36,7 @@ export function GermanReferencePage() {
     ]),
   });
 
-  if (!project || !reference) {
+  if (!project || !reference || archived) {
     return <div className="pt-16"><Section><SectionHeading as="h1" title={name} description={description} /><div className="text-center"><Button asChild variant="outline"><Link to={LIST}>Alle Referenzen</Link></Button></div></Section></div>;
   }
 
