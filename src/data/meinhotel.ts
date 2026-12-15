@@ -322,19 +322,19 @@ const de: MeinHotelContent = {
   seo: {
     title: "MeinHotel PMS | Hotelsoftware & Buchungsmaschine aus Österreich | Fures Tech",
     description:
-      "MeinHotel ist das mandantenfähige Hotelmanagementsystem von Fures Tech: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und eine eigene Buchungsmaschine. Jetzt mit dem Demo-Zugang live testen.",
+      "MeinHotel ist das mandantenfähige Hotelmanagementsystem von Fures Tech: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und eine eigene Buchungsmaschine. Aktuell in Entwicklung; ein Demo-Zugang zeigt den bisherigen Stand.",
     keywords:
       "hotelsoftware, pms hotel, hotelprogramm österreich, buchungsmaschine hotel, property management system, hotel software dach, direktbuchungen, hotelverwaltung software",
   },
-  badge: "Ein Produkt von Fures Tech",
+  badge: "Fures Tech · In aktiver Entwicklung",
   title: "MeinHotel PMS",
   tagline:
     "Der gesamte Hotelbetrieb in einer Oberfläche: von der Reservierung bis zum Folio, vom Housekeeping bis zur Rechnung.",
   intro:
-    "MeinHotel ist das mandantenfähige Hotelmanagementsystem, das Fures Tech selbst entwickelt. Entstanden ist es aus der täglichen Arbeit an der Rezeption: Reservierung anlegen, Zimmer zuweisen, einchecken, Leistungen auf das Folio buchen und die Rechnung stellen — alles im selben Arbeitsbereich, ohne Systemwechsel. Jedes Hotel sieht ausschließlich seine eigenen Daten; die Trennung wird nicht in der Anwendung, sondern über Row Level Security direkt in der Postgres-Datenbank erzwungen.",
-  ctaDemo: "Live-Demo öffnen",
+    "MeinHotel ist ein mandantenfähiges Hotelmanagementsystem von Fures Tech, das sich noch in aktiver Entwicklung befindet. Die Demo zeigt den aktuellen Entwicklungsstand; das Produkt ist noch nicht fertiggestellt. Entstanden ist es aus der täglichen Arbeit an der Rezeption: Reservierung anlegen, Zimmer zuweisen, einchecken, Leistungen auf das Folio buchen und die Rechnung stellen — alles im selben Arbeitsbereich, ohne Systemwechsel. Jedes Hotel sieht ausschließlich seine eigenen Daten; die Trennung wird nicht in der Anwendung, sondern über Row Level Security direkt in der Postgres-Datenbank erzwungen.",
+  ctaDemo: "Entwicklungsdemo öffnen",
   ctaLogin: "Zum PMS-Login",
-  ctaContact: "Angebot für Ihr Hotel",
+  ctaContact: "Interesse anmelden",
   backToProjects: "Alle Referenzen",
   highlights: [
     { value: "14 Module", label: "Von der Rezeption bis zum Reporting" },
@@ -343,9 +343,9 @@ const de: MeinHotelContent = {
     { value: "Web + Booking", label: "Hotel-Website und Buchungsmaschine inklusive" },
   ],
   demo: {
-    heading: "Testen Sie das echte System mit dem Demo-Zugang",
+    heading: "Entdecken Sie den aktuellen Entwicklungsstand",
     body:
-      "Der Link führt nicht zu einem Video, sondern in die echte Anwendung. Der Demo-Benutzer ist ausschließlich für ein fiktives Musterhotel berechtigt und hat keinen Zugriff auf echte Kundendaten. Auf der Demo-Seite genügt die Eingabe des Passworts.",
+      "Die Demo zeigt eine laufende Entwicklungsfassung, keine abgeschlossene Produktionsversion. Funktionen und Abläufe können sich ändern. Der Demo-Benutzer ist ausschließlich für ein fiktives Musterhotel berechtigt und hat keinen Zugriff auf echte Kundendaten. Auf der Demo-Seite genügt die Eingabe des Passworts.",
     addressLabel: "Demo-Adresse",
     userLabel: "Benutzer",
     passwordLabel: "Passwort",
@@ -500,7 +500,7 @@ const de: MeinHotelContent = {
     {
       title: "Für Arbeitgeber & technische Teams",
       body:
-        "Das Projekt zeigt, wie Fures Tech Produkte baut: ein echter Branchenbedarf, ein System im produktiven Einsatz.",
+        "Das Projekt zeigt, wie Fures Tech Produkte baut: ein konkreter Branchenbedarf und ein System in aktiver Entwicklung.",
       bullets: [
         "Mandantenfähige Architektur mit Row Level Security",
         "Breites Domänenmodell über Front Office, Abrechnung und Pricing",
@@ -510,7 +510,7 @@ const de: MeinHotelContent = {
     },
   ],
   statusHeading: "Aktueller Stand",
-  statusLiveLabel: "Live im Einsatz",
+  statusLiveLabel: "Im Entwicklungsstand umgesetzt",
   statusNextLabel: "Auf der Roadmap",
   statusLive: [
     "Rezeption, Reservierungen und Zimmerplan",
@@ -527,10 +527,10 @@ const de: MeinHotelContent = {
     "Mobile Housekeeping-App",
   ],
   statusNote:
-    "Ehrlich gesagt: Das System ist produktiv im Einsatz und wird weiter ausgebaut. Channel Manager, Online-Zahlung und Registrierkassen-Anbindung stehen auf der Roadmap.",
-  finalHeading: "Möchten Sie MeinHotel in Ihrem Haus testen?",
+    "MeinHotel befindet sich weiterhin in aktiver Entwicklung. Die Demo dient der Vorschau und Erprobung; die gezeigten Funktionen stellen keine Freigabe für den produktiven Hotelbetrieb dar. Die Roadmap wird laufend weiterentwickelt.",
+  finalHeading: "Interesse an der weiteren Entwicklung von MeinHotel?",
   finalBody:
-    "Einrichtung, Datenübernahme und Schulung begleiten wir von Anfang bis Ende. Sehen Sie sich zuerst die Demo an — danach planen wir gemeinsam den Ablauf für Ihr Hotel.",
+    "Entdecken Sie die Entwicklungsdemo und teilen Sie uns die Anforderungen Ihres Hotels mit. Eine spätere Einführung kann nach Fertigstellung und entsprechender Freigabe gemeinsam geplant werden.",
 };
 
 const en: MeinHotelContent = {

@@ -44,7 +44,7 @@ export const PROJECTS: readonly ProjectConfig[] = [
       de: {
         name: 'MeinHotel PMS — Hotelmanagementsystem',
         description:
-          'Unsere eigene mandantenfähige Hotelsoftware: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und eine integrierte Buchungsmaschine. Jetzt mit dem Demo-Zugang testen.',
+          'Unsere mandantenfähige Hotelsoftware befindet sich in aktiver Entwicklung: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und integrierte Buchungsmaschine. Der aktuelle Entwicklungsstand kann in der Demo erkundet werden.',
       },
       ru: {
         name: 'MeinHotel PMS — система управления отелем',
@@ -89,7 +89,7 @@ export const PROJECTS: readonly ProjectConfig[] = [
     translations: {
       de: {
         name: 'NOUS — Vernetzte KI & lokaler Arbeitsplatz',
-        description: 'Eine modellübergreifende KI-Arbeitsumgebung mit gemeinsamem Gedächtnis, Projektarchiv, Telegram- und MCP-Anbindung sowie einem neuen lokalen macOS-Agenten für kontrollierte Aufgaben und Automatisierung.',
+        description: 'Eine modellübergreifende KI-Arbeitsumgebung mit gemeinsamem Gedächtnis, macOS-Agent und Telegram/MCP. Vorhandene KI-Anwendungen und Abonnements sollen zusätzliche API-Kosten minimieren.',
       },
       en: {
         name: 'NOUS',
@@ -103,6 +103,21 @@ export const PROJECTS: readonly ProjectConfig[] = [
         name: 'NOUS',
         description: 'Среда для совместной работы нескольких ИИ-моделей с общей памятью, архивом проектов и локальной автоматизацией.',
       },
+    },
+  },
+  {
+    id: 'tfv-nexus',
+    link: '/de/referenzen/tfv-nexus',
+    locales: ['de'],
+    icon: Globe,
+    translations: {
+      de: {
+        name: 'TFV Nexus – KI-native WordPress-Plattform',
+        description: 'Eine selbst entwickelte Plattform für KI-gestütztes Webdesign, Gutenberg, native MCP-Integration und WordPress Multisite. Individuelle Websites bleiben im Block-Editor bearbeitbar. Derzeit im Release-Candidate-Stadium.',
+      },
+      en: { name: 'TFV Nexus', description: 'AI-native WordPress design and operations platform.' },
+      tr: { name: 'TFV Nexus', description: 'Yapay zekâ destekli WordPress tasarım ve yönetim platformu.' },
+      ru: { name: 'TFV Nexus', description: 'Платформа дизайна и управления WordPress с поддержкой ИИ.' },
     },
   },
   {
