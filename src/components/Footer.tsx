@@ -37,13 +37,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative bg-black border-t border-white/10">
+    <footer className="fures-footer-main relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Top Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-12">
           {/* Logo */}
           <div>
-            <Link to="/">
+            <Link to={r.home}>
               <img
                 src={logoSrc}
                 alt="Fures Tech"
@@ -104,7 +104,7 @@ export function Footer() {
           </a>
 
           {/* Legal Links */}
-          <div className="flex gap-6 text-sm">
+          <div className="flex flex-wrap justify-center gap-4 text-sm">
             {legalLinks.map((link) => (
               <Link
                 key={link.href}

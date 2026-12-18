@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import type { Language } from "../contexts/LanguageContext";
-import { getPath } from "../utils/routes";
+import { getPath, mapRouteToLanguage } from "../utils/routes";
+import { DEUTSCHDA_LINKS, DEUTSCHDA_PATHS } from "../data/deutschda";
 import { MEINHOTEL_PATHS } from "../data/meinhotel";
 import {
   DropdownMenu,
@@ -35,7 +36,7 @@ type NavItem = { path: string; label: string; icon: LucideIcon };
 type MoreLink = { path: string; label: string; icon: LucideIcon };
 
 export function HeaderDE() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -67,8 +68,19 @@ export function HeaderDE() {
   ];
 
   const handleLanguageSwitch = (lang: Language) => {
-    setLanguage(lang);
-    navigate(getPath(lang, 'home'));
+    const path = normalizePath(location.pathname);
+    if (lang === language) return;
+    if (path === MEINHOTEL_PATHS.de) {
+      navigate(MEINHOTEL_PATHS[lang]);
+    } else if (path === DEUTSCHDA_PATHS.de) {
+      navigate(DEUTSCHDA_LINKS[lang]);
+    } else if (path.startsWith("/de/referenzen/")) {
+      navigate(getPath(lang, "projects"));
+    } else if (path.startsWith("/de/blog/")) {
+      navigate(getPath(lang, "blog"));
+    } else {
+      navigate(mapRouteToLanguage(path, lang) ?? getPath(lang, "home"));
+    }
   };
 
   const navItemPaths = new Set(navItems.map((i) => normalizePath(i.path)));
@@ -109,7 +121,7 @@ export function HeaderDE() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-4">
+      <header className="fures-header-de fixed inset-x-0 top-3 z-50 px-3 sm:px-4">
         <div className="mx-auto flex w-full max-w-[1200px] items-center gap-2 sm:gap-3">
 
           {/* Logo */}
@@ -125,7 +137,7 @@ export function HeaderDE() {
           </Link>
 
           {/* Desktop nav pill */}
-          <div className="relative hidden min-w-0 flex-1 md:block">
+          <div className="relative hidden min-w-0 flex-1 xl:block">
             <div className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.15),transparent)] opacity-40 blur-2xl" />
             <nav
               className="fures-nav-glass relative flex items-center gap-1 rounded-full px-3 py-2.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -187,7 +199,7 @@ export function HeaderDE() {
           </div>
 
           {/* Desktop right: theme toggle + lang + CTA */}
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <ThemeToggle />
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
@@ -211,13 +223,11 @@ export function HeaderDE() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link to="/de/kontakt" onClick={triggerDockBounce}>
-              <button className="fures-cta-pill">Beratung anfragen</button>
-            </Link>
+            <Link to="/de/kontakt" className="fures-cta-pill" onClick={triggerDockBounce}>Beratung anfragen</Link>
           </div>
 
           {/* Mobile: theme toggle + lang + hamburger */}
-          <div className="ml-auto flex shrink-0 items-center gap-2 md:hidden">
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
             <ThemeToggle />
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
@@ -246,6 +256,8 @@ export function HeaderDE() {
               onClick={(e) => { triggerDockBounce(e); setMobileOpen((p) => !p); }}
               className="fures-icon-pill flex h-9 w-9 items-center justify-center rounded-full text-white/70 hover:text-white"
               aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={mobileOpen}
+              aria-controls="de-mobile-navigation"
             >
               {mobileOpen ? <X data-dock-icon className="h-5 w-5" /> : <Menu data-dock-icon className="h-5 w-5" />}
             </button>
@@ -255,11 +267,13 @@ export function HeaderDE() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-x-3 top-[4.5rem] z-40 transition-all duration-300 ease-out md:hidden ${
-          mobileOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+        id="de-mobile-navigation"
+        aria-hidden={!mobileOpen}
+        className={`fures-mobile-de fixed inset-x-3 top-[4.5rem] z-40 transition-all duration-300 ease-out xl:hidden ${
+          mobileOpen ? "visible opacity-100 translate-y-0 pointer-events-auto" : "invisible opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
-        <div className="fures-nav-glass rounded-3xl p-3">
+        <div className="fures-nav-glass max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl p-3">
           <span className="aqua-sheen" aria-hidden="true" />
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => {
@@ -279,10 +293,12 @@ export function HeaderDE() {
                 </Link>
               );
             })}
+            {moreLinks.map((item) => {
+              const Icon = item.icon;
+              return <Link key={item.path} to={item.path} onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-white/65 hover:bg-white/5"><Icon className="h-4 w-4 shrink-0" aria-hidden="true" />{item.label}</Link>;
+            })}
             <div className="mt-1 border-t border-white/10 pt-2">
-              <Link to="/de/kontakt" onClick={(e) => { triggerDockBounce(e); setMobileOpen(false); }}>
-                <button className="fures-cta-pill w-full">Beratung anfragen</button>
-              </Link>
+              <Link to="/de/kontakt" className="fures-cta-pill flex w-full justify-center" onClick={(e) => { triggerDockBounce(e); setMobileOpen(false); }}>Beratung anfragen</Link>
             </div>
           </nav>
         </div>

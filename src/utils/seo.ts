@@ -1,23 +1,15 @@
 import { DEFAULT_LANGUAGE, LANGUAGE_META, SUPPORTED_LANGUAGES, type Language } from "../contexts/LanguageContext";
 import { LANGUAGE_ROUTES, languageFromPath, mapRouteToLanguage } from "./routes";
 
-const ENV_SITE_URL = (import.meta.env?.VITE_SITE_URL ?? "").trim();
-const FALLBACK_SITE_URL = (ENV_SITE_URL || "https://fures.at").replace(/\/$/, "");
+// Use the verified Netlify primary domain consistently, also in deploy previews.
+const FALLBACK_SITE_URL = "https://fures.tech";
 
 export const DEFAULT_OG_IMAGE = "/images/fures.png";
-export const SERVICE_AREA = ["Cyprus", "Northern Cyprus", "Turkey"] as const;
+export const SERVICE_AREA = ["Austria", "Germany", "Switzerland", "Cyprus", "Northern Cyprus", "Turkey"] as const;
 
 const ABSOLUTE_URL_REGEX = /^https?:\/\//i;
 
 export function resolveBaseUrl(): string {
-  if (typeof window !== "undefined") {
-    const origin = window.location.origin;
-    if (/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(origin)) {
-      return FALLBACK_SITE_URL;
-    }
-    return origin;
-  }
-
   return FALLBACK_SITE_URL;
 }
 
@@ -127,22 +119,22 @@ export function createOrganizationSchema(description: string) {
     "@type": "ProfessionalService",
     "@id": `${buildAbsoluteUrl("/")}#organization`,
     name: "Fures Tech",
-    legalName: "Fures Tech",
     url: buildAbsoluteUrl("/"),
     logo: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
     description,
     areaServed: [...SERVICE_AREA],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Gazimağusa",
-      addressRegion: "North Cyprus",
-      addressCountry: "CY"
+      addressLocality: "Maria Alm am Steinernen Meer",
+      addressRegion: "Salzburg",
+      postalCode: "5761",
+      addressCountry: "AT"
     },
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer service",
-        telephone: "+90-548-876-6819",
+        telephone: "+43-664-99735268",
         email: "office@fures.tech",
         availableLanguage: ["Turkish", "English", "German", "Russian"]
       }
@@ -162,7 +154,7 @@ export function createWebsiteSchema(description: string) {
     publisher: { "@id": `${buildAbsoluteUrl("/")}#organization` },
     potentialAction: {
       "@type": "ContactAction",
-      target: buildAbsoluteUrl("/iletisim"),
+      target: buildAbsoluteUrl("/de/kontakt"),
       name: "Contact Fures Tech"
     }
   };

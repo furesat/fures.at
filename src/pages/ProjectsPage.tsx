@@ -80,7 +80,7 @@ export function ProjectsPage() {
 
   return (
     <div className="pt-16">
-      <Projects />
+      <Projects asPage />
     </div>
   );
 }

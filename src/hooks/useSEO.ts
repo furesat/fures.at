@@ -158,7 +158,7 @@ export function useSEO({
     // the neutral landing page for visitors whose language matches no
     // alternate; the site default language is the fallback. Callers may still
     // provide their own, and a page must never carry two.
-    if (!alternatesToRender.some((alt) => alt.hrefLang === "x-default")) {
+    if (alternatesToRender.length > 0 && !alternatesToRender.some((alt) => alt.hrefLang === "x-default")) {
       const neutralHrefLang = LANGUAGE_META.en.hrefLang;
       const defaultHrefLang = LANGUAGE_META[DEFAULT_LANGUAGE].hrefLang;
       const neutralAlternate =
@@ -193,7 +193,7 @@ export function useSEO({
     const locale = LANGUAGE_META[language]?.locale ?? LANGUAGE_META[DEFAULT_LANGUAGE].locale;
     upsertMetaTag("property", "og:locale", locale);
 
-    const alternateLocales = SUPPORTED_LANGUAGES.filter((lang) => lang !== language).map(
+    const alternateLocales = SUPPORTED_LANGUAGES.filter((lang) => lang !== language && alternatesToRender.some((alt) => alt.hrefLang === LANGUAGE_META[lang].hrefLang)).map(
       (lang) => LANGUAGE_META[lang].locale
     );
     document.head

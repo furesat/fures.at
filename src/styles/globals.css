@@ -3267,3 +3267,49 @@ html[data-theme="light"] .fures-nav-glass .fures-nav-item-active {
 .fures-nav-glass .glass-spotlight {
   display: none !important;
 }
+
+/* Quality pass: scoped marketing icons and German navigation. */
+.fures-card-icon.liquid-icon {
+  isolation: isolate;
+  flex-shrink: 0;
+  background: #29334a;
+  border-color: #53617b;
+  box-shadow: none;
+}
+.fures-card-icon.liquid-icon > svg { position: relative; z-index: 1; color: #fff; }
+.fures-card-icon.liquid-icon::before, .fures-card-icon.liquid-icon::after { opacity: 0; }
+html.theme-light .fures-card-icon.liquid-icon,
+html[data-theme="light"] .fures-card-icon.liquid-icon { background: #e8ecf5; border-color: #c8d0df; }
+html.theme-light .fures-card-icon.liquid-icon > svg,
+html[data-theme="light"] .fures-card-icon.liquid-icon > svg { color: #24324c; }
+
+/* The floating glass shape remains, but content beneath cannot obscure it. */
+:is(.fures-header-de,.fures-header-main) .fures-nav-glass,
+:is(.fures-header-de,.fures-header-main) .fures-logo-pill,
+:is(.fures-header-de,.fures-header-main) .fures-lang-pill,
+:is(.fures-header-de,.fures-header-main) .fures-lang-pill-sm,
+:is(.fures-header-de,.fures-header-main) .fures-icon-pill,
+:is(.fures-header-de,.fures-header-main) .theme-toggle-pill,
+:is(.fures-mobile-de,.fures-mobile-main) .fures-nav-glass { background: #202633; }
+html.theme-light :is(.fures-header-de,.fures-header-main) :is(.fures-nav-glass,.fures-logo-pill,.fures-lang-pill,.fures-lang-pill-sm,.fures-icon-pill,.theme-toggle-pill),
+html[data-theme="light"] :is(.fures-header-de,.fures-header-main) :is(.fures-nav-glass,.fures-logo-pill,.fures-lang-pill,.fures-lang-pill-sm,.fures-icon-pill,.theme-toggle-pill),
+html.theme-light :is(.fures-mobile-de,.fures-mobile-main) .fures-nav-glass,
+html[data-theme="light"] :is(.fures-mobile-de,.fures-mobile-main) .fures-nav-glass { background: #f7f7fa; }
+:is(.fures-header-de,.fures-header-main) :is(a,button):focus-visible,
+:is(.fures-mobile-de,.fures-mobile-main) :is(a,button):focus-visible { outline: 2px solid #d97735; outline-offset: 3px; }
+@media (max-width: 1279px) {
+  :is(.fures-header-de,.fures-header-main) .fures-logo-pill { padding: 8px 14px; }
+  :is(.fures-header-de,.fures-header-main) .fures-logo-pill img { max-width: 105px; height: auto; max-height: 36px; }
+}
+.fures-footer-de { background: #141822; color: #c5ccda; }
+.fures-footer-de :is(.text-gray-500,.text-gray-600) { color: #b7c0d0; }
+html.theme-light .fures-footer-de, html[data-theme="light"] .fures-footer-de { background: #eef0f4; color: #384354; }
+html.theme-light .fures-footer-de :is(.text-gray-500,.text-gray-600),
+html[data-theme="light"] .fures-footer-de :is(.text-gray-500,.text-gray-600) { color: #475569; }
+
+/* Shared dropdown surfaces and visible keyboard focus in all locales. */
+.fures-dropdown-content { background: #202633; }
+html.theme-light .fures-dropdown-content, html[data-theme="light"] .fures-dropdown-content { background: #f7f7fa; }
+.fures-dropdown-content :is(a,button):focus-visible { outline: 2px solid #d97735; outline-offset: -2px; }
+.fures-footer-main { background: #141822; }
+html.theme-light .fures-footer-main, html[data-theme="light"] .fures-footer-main { background: #eef0f4; }

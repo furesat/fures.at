@@ -9,6 +9,7 @@ export function FooterDE() {
 
   const navLinks = [
     { label: t("nav.services"), href: "/de/leistungen" },
+    { label: t("nav.projects"), href: "/de/referenzen" },
     { label: "MeinHotel PMS", href: MEINHOTEL_PATHS.de },
     { label: t("nav.contact"), href: "/de/kontakt" },
     { label: t("footer.privacy"), href: "/de/datenschutz" },
@@ -17,7 +18,7 @@ export function FooterDE() {
   ];
 
   return (
-    <footer className="bg-[#0f0f0f] text-gray-400">
+    <footer className="fures-footer-de text-gray-400">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Top section */}
         <div className="flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
@@ -106,20 +107,7 @@ export function FooterDE() {
               Tourismus Förder Verband
             </a>.
           </p>
-          <div className="flex gap-5">
-            <Link
-              to="/de/datenschutz"
-              className="hover:text-orange-400 transition-colors duration-200"
-            >
-              Datenschutz
-            </Link>
-            <Link
-              to="/de/cookies"
-              className="hover:text-orange-400 transition-colors duration-200"
-            >
-              Cookie-Richtlinie
-            </Link>
-          </div>
+
         </div>
       </div>
     </footer>

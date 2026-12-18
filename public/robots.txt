@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fures.at/sitemap.xml
+Sitemap: https://fures.tech/sitemap.xml
