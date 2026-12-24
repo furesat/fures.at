@@ -164,7 +164,9 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 .hero .front { object-fit: cover; object-position: 78% 100%; }
 .hero .shade { background: linear-gradient(90deg, #121026e6 0%, #12102699 34%, transparent 66%); }
 .hero .wrap { padding-block: clamp(8rem, 21vh, 13rem) clamp(9rem, 26vh, 16rem); }
-.hero h1 { max-width: 10ch; font-size: clamp(3rem, 8.2vw, 6.75rem); }
+.hero h1 { max-width: 12.5ch; font-size: clamp(2.7rem, 6.6vw, 5.6rem); }
+.hero .button.quiet { background: #121026b8; }
+.hero .button.quiet:hover { background: #121026; }
 .hero p { margin-block: 1.6rem 2.2rem; max-width: 31rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
 :lang(ru) .hero h1, :lang(tr) .hero h1 { font-size: clamp(2.6rem, 6.6vw, 5.5rem); max-width: 11ch; }
 
@@ -173,7 +175,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
   .hero .wrap { padding-block: 6.5rem 0; }
   .hero .rock { height: 66%; top: 34%; object-position: 86% 100%; }
   .hero .front { height: 62%; top: 38%; object-position: 71% 100%; }
-  .hero .haze { background: linear-gradient(var(--night) 30%, transparent 46%, transparent 72%, #6b5a9488 84%, var(--night) 98%); }
+  .hero .haze { background: linear-gradient(var(--night) 30%, transparent 58%, transparent 72%, #6b5a9488 84%, var(--night) 98%); }
   .hero .shade { display: none; }
   .hero p { margin-block: 1.1rem 1.5rem; }
   .hero .button { min-height: 3rem; padding-inline: 1.3rem; }
@@ -255,12 +257,20 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 
 /* Services: a list to read, not a grid of cards */
 .offers { background: var(--paper); }
-.offers ol { margin-top: clamp(2rem, 4vw, 3.5rem); }
-.offers li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.6rem clamp(2rem, 5vw, 5rem); padding-block: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--line); }
+.offers ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.offers li { padding-block: clamp(1.4rem, 2.4vw, 1.9rem); border-top: 1px solid var(--line); }
+.offers li p { margin-top: 0.5rem; color: var(--soft); }
 .offers h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); letter-spacing: -0.02em; line-height: 1.2; }
 .offers .lead { margin-top: 1rem; }
 .offers .more { margin-top: 1.5rem; }
-@media (max-width: 52rem) { .offers li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 52rem) { .offers ol { grid-template-columns: minmax(0, 1fr); } }
+
+.made-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.made-more h3 { margin-bottom: 0.6rem; }
+.made-more li { color: var(--soft); }
+.made-more li, .made-more a { padding-block: 0.3rem; }
+.made-more a { display: inline-block; color: var(--link); }
+@media (max-width: 52rem) { .made-more { grid-template-columns: minmax(0, 1fr); } }
 
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); counter-reset: step; }
 .steps li { position: relative; padding: 2rem 1.75rem 0 0; counter-increment: step; border-top: 2px solid var(--link); }

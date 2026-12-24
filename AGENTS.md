@@ -63,7 +63,7 @@ Fures Tech, https://fures.tech (repository `furesat/fures.at`). The domain fures
 
 ### Business Purpose
 
-**Fures Tech is an AI company** (owner, 2026-12-24): AI assistants, custom software, websites and visibility, first of all for hotels and small businesses.
+**Fures Tech makes websites, automations and software as well as AI** (owner, 2026-12-24). The website has to show all of it: websites and shops, automation, AI assistants, software and integrations, Google and search, social media, brand and design, translation. **No project may be removed from the website**; new ones are added to `src/site/content/projects.ts`.
 
 This repository powers the multilingual public website, AI-generated news/blog automation, campaign content, static project case studies, and related microsites for Fures Tech and connected projects.
 
@@ -397,7 +397,7 @@ Important data/content files:
 
 ## 21. Design System / UI Rules
 
-- Idea: AI that works along in the house, told as one hotel day from 06:45 to 23:40. The start page begins at dawn under the Steinernes Meer and ends in the night of the footer. The people in the examples are invented and the page says so.
+- Idea: what takes work off your hands. First all services, then one hotel day where much of it runs by itself from 06:45 to 23:40. The start page begins at dawn under the Steinernes Meer and ends in the night of the footer. The people in the examples are invented and the page says so.
 - Colours, fonts and spacing are tokens at the top of `src/site/site.css`. Orange is for the one main action, violet for links and the AI's part.
 - **Light is the default theme.** Only the visitor's own choice (`fures-theme` in localStorage) switches to dark. The inline script in `index.html` applies it before the first paint.
 - The project attribution in the footer is the owner's wording and style: `#DC0000`, Inter, 13.5px, link to tourismusverband.net. It stands on white because red on the night colour is not readable.
@@ -533,7 +533,7 @@ Only claim a command passed if it actually ran and passed. If a command cannot r
 
 ### 2026-12-24: New website
 
-Rebuilt as the site of an AI company: new design, all texts in four languages, finished HTML for every page, fures.tech in every address, real 404s. Details in `.ai/CONTINUATION.md`. Older entries below describe files that no longer exist.
+Rebuilt: new design, all texts in four languages, finished HTML for every page, fures.tech in every address, real 404s. Details in `.ai/CONTINUATION.md`. Older entries below describe files that no longer exist.
 
 ### 2026-06-27: Shared AI Working Protocol
 

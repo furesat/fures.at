@@ -28,6 +28,7 @@ export interface Project {
   id: string;
   /** Where the other languages lead: the client's website or a static case page. */
   link: string;
+  kind: "client" | "app" | "event";
   /** Taken offline for the German site at the owner's request; listed without a link. */
   archivedInGerman?: boolean;
   text: Record<Language, { name: string; description: string }>;
@@ -37,6 +38,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "tourismus-foerder-verband",
     link: "https://tourismusverband.net/",
+    kind: "client",
     text: {
       de: { name: "Tourismus Förder Verband", description: "Der Verband berät Österreichs Gastgeber und unterstützt sie bei der Digitalisierung. Fures Tech ist eines seiner Projekte." },
       en: { name: "Tourismus Förder Verband", description: "The association advises hosts in Austria and supports them with digitalisation. Fures Tech is one of its projects." },
@@ -47,6 +49,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "serakinci-platform",
     link: "/projeler/serakinci",
+    kind: "client",
     text: {
       de: { name: "Serakıncı Produktkatalog", description: "Mehrsprachiger Katalog, der Produktdaten automatisch einliest. Fehlende Beschreibungen schreibt eine KI, ein Assistent hilft bei der Suche." },
       en: { name: "Serakıncı product catalogue", description: "Multilingual catalogue that imports product data automatically. An AI writes missing descriptions and an assistant helps with the search." },
@@ -57,6 +60,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "zuzumood",
     link: "https://www.zuzumood.com",
+    kind: "client",
     text: {
       de: { name: "ZuzuMood", description: "Online-Shop einer Boutique in Texas, mit Kollektionen, eigenem Blog und Bestellabwicklung über Etsy." },
       en: { name: "ZuzuMood", description: "Online shop for a boutique in Texas, with collections, its own blog and order handling through Etsy." },
@@ -67,6 +71,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "hotel-agency-integration",
     link: "/projeler/hotel",
+    kind: "client",
     text: {
       de: { name: "Sechs Hotels, ein Buchungsweg", description: "Bei Near East Hotels und Dorana Tourism haben wir sechs Hotels mit Agenturen und Vertriebskanälen verbunden." },
       en: { name: "Six hotels, one booking flow", description: "At Near East Hotels and Dorana Tourism we connected six hotels with agencies and sales channels." },
@@ -77,6 +82,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "icalt-2024",
     link: "/projeler/icalt",
+    kind: "event",
     text: {
       de: { name: "ICALT 2024", description: "Organisation einer internationalen Fachkonferenz über digitales Lernen, gemeinsam mit Dorana Tourism." },
       en: { name: "ICALT 2024", description: "Organisation of an international conference on learning technologies, together with Dorana Tourism." },
@@ -87,6 +93,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "maria-alm-route-atlas",
     link: "https://inmariaalm.at",
+    kind: "app",
     archivedInGerman: true,
     text: {
       de: { name: "in Maria Alm", description: "Routenatlas für die Region mit Filtern nach Jahreszeit und Interesse." },
@@ -98,6 +105,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "fures-career-coach",
     link: "/kariyer.html",
+    kind: "app",
     archivedInGerman: true,
     text: {
       de: { name: "Fures Karriere-Coach", description: "Hilft bei Lebenslauf, Anschreiben und Vorstellungsgespräch." },
@@ -109,6 +117,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "ai-detector",
     link: "/ai-content-detector/",
+    kind: "app",
     archivedInGerman: true,
     text: {
       de: { name: "AI-Detector", description: "Untersucht Texte und Bilder auf Hinweise, dass sie von einer KI stammen." },
@@ -120,6 +129,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "cyprus-vacation-planner",
     link: "/projeler/aboutcyprus",
+    kind: "app",
     archivedInGerman: true,
     text: {
       de: { name: "Zypern-Reiseplaner", description: "Stellt Tagespläne für Zypern nach Interessen, Budget und Wetter zusammen." },
@@ -131,12 +141,79 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "travel-ai-companion",
     link: "/projeler/travel",
+    kind: "app",
     archivedInGerman: true,
     text: {
       de: { name: "Travel AI Companion", description: "Reisebegleiter zum Sprechen, der Orte auf einer 3D-Karte zeigt." },
       en: { name: "Travel AI Companion", description: "A travel companion you talk to. It shows places on a 3D map." },
       tr: { name: "Travel AI Companion", description: "Konuşarak kullanılan, yerleri 3B haritada gösteren seyahat yardımcısı." },
       ru: { name: "Travel AI Companion", description: "Голосовой помощник в путешествии, который показывает места на 3D-карте." },
+    },
+  },
+  {
+    id: "ankem",
+    link: "/projects/ankem/",
+    kind: "event",
+    text: {
+      de: { name: "40. ANKEM-Kongress", description: "Viertägiger Fachkongress über den vernünftigen Einsatz von Antibiotika, mit der Near East University und dem Verein ANKEM." },
+      en: { name: "40th ANKEM congress", description: "Four-day medical congress on the sensible use of antibiotics, with Near East University and the ANKEM association." },
+      tr: { name: "40. ANKEM Kongresi", description: "Akılcı antibiyotik kullanımı üzerine dört günlük kongre, Yakın Doğu Üniversitesi ve ANKEM derneğiyle." },
+      ru: { name: "40-й конгресс ANKEM", description: "Четырёхдневный конгресс о разумном применении антибиотиков, вместе с Ближневосточным университетом и обществом ANKEM." },
+    },
+  },
+  {
+    id: "desam",
+    link: "/projects/desam/",
+    kind: "event",
+    text: {
+      de: { name: "DESAM Biotechnologie-Kongress", description: "Erster internationaler Biotechnologie-Kongress des Forschungsinstituts DESAM der Near East University." },
+      en: { name: "DESAM biotechnology congress", description: "First international biotechnology congress of the DESAM research institute at Near East University." },
+      tr: { name: "DESAM Biyoteknoloji Kongresi", description: "Yakın Doğu Üniversitesi DESAM araştırma enstitüsünün birinci uluslararası biyoteknoloji kongresi." },
+      ru: { name: "Конгресс по биотехнологиям DESAM", description: "Первый международный конгресс по биотехнологиям института DESAM Ближневосточного университета." },
+    },
+  },
+  {
+    id: "drift",
+    link: "/projects/drift/",
+    kind: "event",
+    text: {
+      de: { name: "Drift-Tourismus in Nordzypern", description: "Drift-Camp im Juli 2025 mit der Drift NEU Racing School: Konzept, Unterkunft, Transfers und Rahmenprogramm." },
+      en: { name: "Drift tourism in Northern Cyprus", description: "Drift camp in July 2025 with the Drift NEU Racing School: concept, accommodation, transfers and social programme." },
+      tr: { name: "Kuzey Kıbrıs'ta drift turizmi", description: "Temmuz 2025'te Drift NEU Racing School ile drift kampı: konsept, konaklama, transfer ve sosyal program." },
+      ru: { name: "Дрифт-туризм на Северном Кипре", description: "Дрифт-лагерь в июле 2025 года со школой Drift NEU: идея, проживание, трансферы и программа." },
+    },
+  },
+  {
+    id: "moe",
+    link: "/projects/moe/",
+    kind: "event",
+    text: {
+      de: { name: "MOE Open-Air-Bühne", description: "Veranstaltungsbetrieb einer Freiluftbühne mit 4.000 Plätzen: Konzerte, Theater und Sonderabende." },
+      en: { name: "MOE open-air stage", description: "Running events at an open-air stage with 4,000 seats: concerts, theatre and special evenings." },
+      tr: { name: "MOE Açık Hava Sahnesi", description: "4.000 kişilik açık hava sahnesinde etkinlik yönetimi: konser, tiyatro ve özel geceler." },
+      ru: { name: "Открытая сцена MOE", description: "Проведение мероприятий на открытой сцене на 4000 мест: концерты, театр и особые вечера." },
+    },
+  },
+  {
+    id: "gymnastik",
+    link: "/projects/Gymnastik/",
+    kind: "event",
+    text: {
+      de: { name: "Gymnastik-Gala", description: "Gala „Republik bist du“ in der MOE Open Air Arena." },
+      en: { name: "Gymnastics gala", description: "The gala “You are the Republic” at the MOE open-air arena." },
+      tr: { name: "Cimnastik galası", description: "MOE Açık Hava Arenası'nda “Cumhuriyet sensin” galası." },
+      ru: { name: "Гала-вечер гимнастики", description: "Гала «Республика — это ты» на открытой арене MOE." },
+    },
+  },
+  {
+    id: "abschlussfeier",
+    link: "/projects/Abschluss/",
+    kind: "event",
+    text: {
+      de: { name: "Abschlussfeier der Near East University", description: "Feier für über 960 Absolventinnen und Absolventen vor rund 5.000 Gästen." },
+      en: { name: "Near East University graduation", description: "Ceremony for more than 960 graduates in front of about 5,000 guests." },
+      tr: { name: "Yakın Doğu Üniversitesi mezuniyet töreni", description: "960'tan fazla mezun ve yaklaşık 5.000 konuk için tören." },
+      ru: { name: "Выпускной Ближневосточного университета", description: "Церемония для более чем 960 выпускников и около 5000 гостей." },
     },
   },
 ];

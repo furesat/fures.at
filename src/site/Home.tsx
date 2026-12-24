@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { getPath } from "../utils/routes";
 import { createOrganizationSchema, createWebsiteSchema } from "../utils/seo";
 import { MEINHOTEL_APP } from "../data/meinhotel";
-import { More, usePageHead } from "./parts";
-import { PRODUCT_ORDER, productLink } from "./content/projects";
+import { Go, More, usePageHead } from "./parts";
+import { PRODUCT_ORDER, PROJECTS, productLink, projectLink } from "./content/projects";
 import { useContent } from "./content";
 import { Link } from "react-router-dom";
 import rock from "./img/massif.webp";
@@ -73,6 +73,15 @@ export function Home() {
         </div>
       </section>
 
+      <section className="band offers">
+        <div className="wrap">
+          <h2>{c.services.title}</h2>
+          <p className="lead">{c.services.intro}</p>
+          <ol>{c.services.items.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+          <More target={{ to: getPath(language, "services") }}>{c.services.more}</More>
+        </div>
+      </section>
+
       <div className="day-head wrap">
         <h2>{day.title}</h2>
         <p className="lead">{day.intro}</p>
@@ -123,16 +132,21 @@ export function Home() {
               );
             })}
           </ul>
+          <div className="made-more">
+            {(["client", "app", "event"] as const).map((kind) => (
+              <section key={kind}>
+                <h3>{{ client: c.work.clients, app: c.work.apps, event: c.work.events }[kind]}</h3>
+                <ul>
+                  {PROJECTS.filter((project) => project.kind === kind).map((project) => {
+                    const target = projectLink(project, language);
+                    const { name } = project.text[language];
+                    return <li key={project.id}>{target ? <Go target={target}>{name}</Go> : name}</li>;
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
           <More target={{ to: getPath(language, "projects") }}>{c.products.all}</More>
-        </div>
-      </section>
-
-      <section className="band offers">
-        <div className="wrap">
-          <h2>{c.services.title}</h2>
-          <p className="lead">{c.services.intro}</p>
-          <ol>{c.services.items.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
-          <More target={{ to: getPath(language, "services") }}>{c.services.more}</More>
         </div>
       </section>
 

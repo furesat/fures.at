@@ -51,7 +51,7 @@ export interface SiteContent {
   team: { title: string; intro: string; people: PersonText[]; profile: string };
   faq: { title: string; items: { q: string; a: string }[] };
   work: {
-    title: string; intro: string; own: string; clients: string; archive: string; archived: string;
+    title: string; intro: string; own: string; clients: string; apps: string; events: string; eventsNote: string; archived: string;
     open: string; visit: string; all: string; details: string; similarTitle: string; similarText: string;
     missing: string;
   };

@@ -2,34 +2,15 @@ import type { SiteContent } from "./types";
 
 export const de: SiteContent = {
   meta: {
-    home: {
-      title: "Fures Tech | KI, die mitarbeitet",
-      description:
-        "Fures Tech ist ein KI-Unternehmen aus Maria Alm. Wir bauen KI-Assistenten, Software und Websites für Hotels und kleine Betriebe. Sie entscheiden.",
-    },
-    services: {
-      title: "Leistungen: KI-Assistenten, Software, Websites | Fures Tech",
-      description:
-        "KI-Assistenten und Automatisierung, Software nach Maß, Websites mit Buchung und Sichtbarkeit bei Google und in KI-Suchen. Was wir bauen und wie ein Projekt abläuft.",
-    },
-    about: {
-      title: "Über uns | Fures Tech aus Maria Alm",
-      description:
-        "Wer hinter Fures Tech steht: Gülben Eser und Furkan Yonat bauen in Maria Alm KI-Software, die aus der eigenen Arbeit im Hotel entstanden ist.",
-    },
+    home: { title: "Fures Tech | Websites, Automatisierung und KI", description: "Websites, Automatisierungen, Software, Social Media und KI-Assistenten für Hotels und kleine Betriebe. Gebaut in Maria Alm im Salzburger Land." },
+    services: { title: "Leistungen: Websites, Automatisierung, KI | Fures Tech", description: "Websites und Online-Shops, Automatisierung, KI-Assistenten, Software, SEO und Google Maps, Social Media, Gestaltung und Übersetzung. Alles aus einer Hand." },
+    about: { title: "Über uns | Fures Tech aus Maria Alm", description: "Wer hinter Fures Tech steht: Gülben Eser und Furkan Yonat bauen in Maria Alm Websites, Automatisierungen und Software, geprägt von eigener Arbeit im Hotel." },
     team: {
       title: "Das Team | Fures Tech",
       description: "Gülben Eser und Furkan Yonat, das Team hinter Fures Tech.",
     },
-    work: {
-      title: "Referenzen und eigene Produkte | Fures Tech",
-      description:
-        "MeinHotel, Singra, TFV Nexus, Deutsch da! und Kundenprojekte: was Fures Tech gebaut hat und wie weit jedes Produkt ist.",
-    },
-    faq: {
-      title: "Häufige Fragen | Fures Tech",
-      description: "Antworten zu Daten, Kosten, Dauer und Betreuung von KI-Projekten, Software und Websites.",
-    },
+    work: { title: "Referenzen: Websites, Software, Apps | Fures Tech", description: "Eigene Produkte, Websites und Systeme für Kunden, KI-Anwendungen und Kongresse: alle Projekte von Fures Tech und ihr aktueller Stand." },
+    faq: { title: "Häufige Fragen | Fures Tech", description: "Antworten zu Websites, Automatisierung, Software und KI: Daten, Kosten, Dauer und Betreuung." },
     contact: {
       title: "Kontakt | Fures Tech in Maria Alm",
       description: "Schreiben Sie uns oder rufen Sie an. Das Erstgespräch ist kostenlos und unverbindlich.",
@@ -41,8 +22,7 @@ export const de: SiteContent = {
     campaigns: { title: "Kampagnen | Fures Tech", description: "Kampagnenideen für Hotels." },
     notFound: { title: "Seite nicht gefunden | Fures Tech", description: "Diese Seite gibt es nicht." },
   },
-  organisation:
-    "KI-Unternehmen mit Büro in Maria Alm im Salzburger Land. Fures Tech entwickelt KI-Assistenten, Software und Websites für Hotels und kleine Betriebe.",
+  organisation: "Digitalunternehmen mit Büro in Maria Alm im Salzburger Land. Fures Tech entwickelt Websites, Automatisierungen, Software und KI-Assistenten für Hotels und kleine Betriebe und betreut Suche und Social Media.",
   nav: {
     home: "Startseite", services: "Leistungen", work: "Referenzen", about: "Über uns", team: "Team",
     faq: "Häufige Fragen", blog: "Blog", campaigns: "Kampagnen", contact: "Kontakt", privacy: "Datenschutz",
@@ -51,16 +31,16 @@ export const de: SiteContent = {
     skip: "Zum Inhalt springen", breadcrumb: "Seitenpfad",
   },
   hero: {
-    title: "KI, die mitarbeitet.",
-    text: "Wir bauen KI-Assistenten und Software für Hotels und kleine Betriebe. Sie nehmen Ihnen Routine ab. Die Entscheidungen bleiben bei Ihnen.",
+    title: "Wir bauen, was Ihnen Arbeit abnimmt.",
+    text: "Websites, Automatisierungen, Software und KI-Assistenten für Hotels und kleine Betriebe. Alles aus einer Hand, und die Entscheidungen bleiben bei Ihnen.",
     primary: "Erstgespräch vereinbaren",
     secondary: "MeinHotel ausprobieren",
     picture: "Illustration: Felsmassiv im Alpenglühen, davor Wald und ein Haus, in dem noch Licht brennt",
   },
   day: {
-    title: "Ein Tag mit KI im Haus",
-    intro: "Fünf Momente aus dem Hotelalltag. Gäste und Zahlen sind erfunden, die Aufgaben kennt jede Rezeption.",
-    aiLabel: "Die KI",
+    title: "Ein Hoteltag, an dem vieles von selbst läuft",
+    intro: "Fünf Momente mit Website, Automatisierung und KI. Gäste und Zahlen sind erfunden, die Aufgaben kennt jede Rezeption.",
+    aiLabel: "Das System",
     youLabel: "Sie",
     moments: [
       {
@@ -73,9 +53,9 @@ export const de: SiteContent = {
       {
         time: "10:20",
         title: "Die Antwort kommt sofort",
-        text: "Während an der Rezeption fünf Gäste auschecken, fragt der sechste am Handy nach dem Parkplatz.",
-        ai: "antwortet mit den Angaben Ihres Hauses. Was dort nicht steht, gibt sie an Ihr Team weiter, statt zu raten.",
-        you: "legen fest, was sie allein beantworten darf.",
+        text: "Während an der Rezeption fünf Gäste auschecken, fragt der sechste auf Ihrer Website nach dem Parkplatz.",
+        ai: "antwortet mit den Angaben Ihres Hauses. Was dort nicht steht, gibt es an Ihr Team weiter, statt zu raten.",
+        you: "legen fest, was es allein beantworten darf.",
       },
       {
         time: "14:00",
@@ -129,8 +109,8 @@ export const de: SiteContent = {
     },
   },
   products: {
-    title: "Selbst gebaut",
-    intro: "Was wir empfehlen, probieren wir zuerst an eigenen Produkten aus.",
+    title: "Unsere Projekte",
+    intro: "Eigene Produkte, Websites und Systeme für Kunden, KI-Anwendungen und große Veranstaltungen.",
     items: {
       meinhotel: {
         name: "MeinHotel",
@@ -167,35 +147,19 @@ export const de: SiteContent = {
   },
   services: {
     title: "Was wir für Sie bauen",
-    intro: "Vier Bereiche, einzeln oder zusammen. Wir beginnen immer mit der Aufgabe, die am meisten Zeit kostet.",
+    intro: "Acht Bereiche, einzeln oder zusammen. Wir beginnen mit dem, was Ihnen am meisten bringt.",
     more: "Leistungen im Detail",
     tasksLabel: "Typische Aufgaben",
     resultLabel: "Danach haben Sie",
     items: [
-      {
-        title: "KI-Assistenten und Automatisierung",
-        text: "Eine KI, die Ihren Betrieb kennt und wiederkehrende Arbeit vorbereitet, dort, wo Sie ohnehin schreiben: E‑Mail, WhatsApp, Telegram oder Ihr eigenes Programm.",
-        tasks: ["Gästeanfragen lesen und beantworten", "Rechnungen und Formulare auslesen", "Bewertungen beantworten", "Tagesberichte zusammenstellen"],
-        result: "einen Assistenten mit klaren Grenzen: was er allein darf und was er Ihnen vorlegt.",
-      },
-      {
-        title: "Software nach Maß",
-        text: "Wenn drei Programme und eine Excel-Liste nötig sind, um eine Sache zu erledigen, bauen wir das eine, das passt. Mit Schnittstellen zu dem, was bleiben soll.",
-        tasks: ["Interne Werkzeuge und Übersichten", "Anbindung an Hotelsoftware und Channel-Manager", "Apps für Handy und Browser"],
-        result: "ein Werkzeug, das Ihre Abläufe abbildet, statt Ihnen neue vorzuschreiben.",
-      },
-      {
-        title: "Websites mit Buchung",
-        text: "Schnelle, mehrsprachige Websites, auf denen Gäste direkt anfragen oder buchen, ohne den Umweg über ein Portal.",
-        tasks: ["Gestaltung und Texte in mehreren Sprachen", "Buchungsstrecke oder Anfrageformular", "Umzug einer bestehenden Website"],
-        result: "eine Website, die Sie selbst pflegen können.",
-      },
-      {
-        title: "Sichtbarkeit",
-        text: "Gefunden werden bei Google, in Google Maps und in den Antworten von ChatGPT und anderen KI-Suchen. Dazu Beiträge für Instagram und Facebook, die man gern liest.",
-        tasks: ["Google-Unternehmensprofil pflegen", "Inhalte für Suche und KI-Antworten aufbereiten", "Beiträge und Reels planen und erstellen"],
-        result: "einen Auftritt, der nicht nach zwei Wochen einschläft.",
-      },
+      { title: "Websites und Online-Shops", text: "Schnelle, mehrsprachige Websites, die zu Ihrem Betrieb passen: für Hotels mit direkter Buchung, für Marken und Produkte, für Shops.", tasks: ["Hotel-Website mit Buchungsstrecke oder Anfrageformular", "Unternehmensseite, Produktkatalog oder Online-Shop", "Umzug und Erneuerung einer bestehenden Website"], result: "eine Website, die Sie selbst pflegen können." },
+      { title: "Automatisierung", text: "Was jeden Tag gleich abläuft, erledigt sich von selbst: Nachrichten vor der Anreise, Formulare, Erinnerungen und der Abgleich zwischen Ihren Programmen.", tasks: ["Nachrichten vor der Anreise und nach der Abreise", "Digitale Check-in-Formulare", "Abläufe über WhatsApp und E‑Mail", "Bitte um Bewertungen, Berichte, Datenabgleich"], result: "weniger Abtippen und weniger Vergessenes." },
+      { title: "KI-Assistenten", text: "Eine KI, die Ihren Betrieb kennt und Arbeit vorbereitet, wo Sie ohnehin schreiben: E‑Mail, WhatsApp, Telegram oder Ihr eigenes Programm.", tasks: ["Gästeanfragen lesen und beantworten", "Rechnungen und Formulare auslesen", "Bewertungen beantworten", "Texte und Inhalte vorbereiten"], result: "einen Assistenten mit klaren Grenzen: was er allein darf und was er Ihnen vorlegt." },
+      { title: "Software und Schnittstellen", text: "Wir verbinden Hotelsoftware, Channel-Manager und Buchungsportale mit Ihrer Website. Und wenn es das passende Programm nicht gibt, bauen wir es.", tasks: ["Anbindung von Hotelsoftware und Channel-Manager", "Abgleich von Preisen und Verfügbarkeit", "Interne Werkzeuge und Übersichten", "Apps für Handy und Browser"], result: "Programme, die miteinander reden." },
+      { title: "Google und Suche", text: "Gefunden werden, wenn jemand sucht: bei Google, in Google Maps und in den Antworten von ChatGPT und anderen KI-Suchen.", tasks: ["Suchmaschinenoptimierung (SEO), technisch und inhaltlich", "Google-Unternehmensprofil und Einträge pflegen", "Umgang mit Bewertungen", "Auswertung in verständlichen Zahlen"], result: "einen Auftritt, den Gäste und Kunden auch finden." },
+      { title: "Social Media", text: "Regelmäßige Beiträge für Instagram, Facebook und TikTok, von der Idee über Bild und Video bis zur Auswertung.", tasks: ["Monatlicher Plan in mehreren Sprachen", "Beiträge und Reels gestalten und veröffentlichen", "Kampagnen und Werbung zur Saison"], result: "einen Kanal, der nicht nach zwei Wochen einschläft." },
+      { title: "Marke und Gestaltung", text: "Logo, Farben, Schriften und Bildsprache, die auf der Website, im Social-Media-Beitrag und auf der Speisekarte zusammenpassen.", tasks: ["Logo und Erscheinungsbild", "Gestaltung von Websites und Apps", "Vorlagen für Beiträge und Drucksachen"], result: "einen Auftritt, den man wiedererkennt." },
+      { title: "Übersetzung und Lokalisierung", text: "Texte, die in der anderen Sprache klingen, als wären sie dort entstanden. Vor allem Deutsch, Türkisch, Englisch und Russisch.", tasks: ["Websites und Angebote übersetzen", "Inhalte an Land und Gäste anpassen", "Fachtexte aus Technik und Wissenschaft"], result: "Texte, die Ihre Gäste gern lesen." },
     ],
   },
   start: {
@@ -217,7 +181,7 @@ export const de: SiteContent = {
   },
   closing: {
     title: "Welche Arbeit würden Sie gern abgeben?",
-    text: "Erzählen Sie uns davon. Wir sagen Ihnen, ob eine KI dabei helfen kann.",
+    text: "Erzählen Sie uns davon. Wir sagen Ihnen, was dabei hilft und was nicht.",
     button: "Erstgespräch vereinbaren",
   },
   about: {
@@ -225,7 +189,7 @@ export const de: SiteContent = {
     lead: "Bevor wir Software gebaut haben, haben wir in Hotels gearbeitet: Reservierungen angelegt, Gäste eingecheckt, Rechnungen geschrieben.",
     paragraphs: [
       "Daher wissen wir, wie viel Arbeit in einem Betrieb nur daraus besteht, dieselbe Information ein drittes Mal einzutippen. Und wie wenig Geduld man um 23 Uhr mit einem Programm hat, das es besser weiß.",
-      "Heute ist Fures Tech ein KI-Unternehmen mit Büro in Maria Alm am Steinernen Meer. Wir entwickeln eigene Produkte und bauen Assistenten, Software und Websites für andere. Hotels liegen uns am nächsten, aber das Muster ist in einer Werkstatt oder einem Büro dasselbe: Routine abgeben, Entscheidungen behalten.",
+      "Heute hat Fures Tech sein Büro in Maria Alm am Steinernen Meer. Wir bauen Websites und Online-Shops, automatisieren Abläufe, entwickeln Software und KI-Assistenten und betreuen Social Media. Dazu kommen eigene Produkte. Hotels liegen uns am nächsten, aber in einer Werkstatt oder einem Büro ist es dasselbe: Routine abgeben, Entscheidungen behalten.",
       "Viele unserer Werkzeuge entstehen mit KI. Deshalb kennen wir auch ihre Schwächen. Wir prüfen, was sie liefert, und sagen dazu, wenn etwas noch nicht fertig ist.",
     ],
     whereTitle: "Zuhause in den Bergen",
@@ -249,15 +213,15 @@ export const de: SiteContent = {
       { q: "Was kostet das?", a: "Das hängt von der Aufgabe ab. Nach dem kostenlosen Erstgespräch bekommen Sie ein schriftliches Angebot mit festem Umfang." },
       { q: "Wie lange dauert eine Website?", a: "Eine einfache Website ist in drei bis fünf Wochen fertig. Mit eigenen Funktionen dauert es sechs bis zehn Wochen." },
       { q: "Was ist nach dem Start?", a: "30 Tage Begleitung sind enthalten. Danach können Sie eine monatliche Betreuung buchen oder selbst weitermachen." },
-      { q: "Nur für Hotels?", a: "Nein. Hotels und Gastgeber kennen wir am besten, wir arbeiten aber auch für Handel, Dienstleister und Bildung." },
+      { q: "Welche Sprachen sind möglich?", a: "Wir selbst arbeiten auf Deutsch, Türkisch, Englisch und Russisch. Weitere Sprachen nehmen wir auf Wunsch dazu." },
+      { q: "Nur für Hotels?", a: "Nein. Hotels und Gastgeber kennen wir am besten. Wir arbeiten aber auch für Handel und Online-Shops, Dienstleister, Bildung und Veranstalter." },
     ],
   },
   work: {
     title: "Referenzen",
-    intro: "Eigene Produkte und Projekte für andere. Bei jedem steht, wie weit es ist.",
+    intro: "Eigene Produkte, Websites und Systeme für andere, KI-Anwendungen und Veranstaltungen.",
     own: "Eigene Produkte",
-    clients: "Projekte",
-    archive: "Archiv",
+    clients: "Für Kunden und Partner", apps: "KI-Anwendungen", events: "Kongresse und Veranstaltungen", eventsNote: "Aus unserer Arbeit bei Dorana Tourism in Nordzypern.",
     archived: "Archiviert, derzeit nicht verfügbar.",
     open: "Projekt ansehen",
     visit: "Website besuchen",
@@ -301,7 +265,7 @@ export const de: SiteContent = {
   },
   campaigns: { title: "Kampagnen", intro: "Kampagnenideen für Hotels." },
   footer: {
-    line: "KI-Assistenten, Software und Websites aus Maria Alm.",
+    line: "Websites, Automatisierung, Software und KI aus Maria Alm.",
     project: ["Fures Tech ist ein Projekt von", "."],
     instagram: "KI auf Deutsch, jeden Tag",
     rights: "Alle Rechte vorbehalten",

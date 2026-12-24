@@ -20,7 +20,6 @@ const LISTS = {
 /** Applications and older pages outside the app that search engines may show. */
 const OTHER_PAGES = [
   '/furkanyonat/', '/gulbeneser/', '/kariyer/', '/aboutcyprus/', '/ai-content-detector/',
-  ...['Abschluss', 'Gymnastik', 'ankem', 'desam', 'drift', 'hotel', 'icalt', 'moe', 'serakinci'].map((name) => `/projects/${name}/`),
   ...['ai-automation', 'digital-agency', 'social-media-management', 'technology-solutions', 'web-design'].map((name) => `/en/cyprus-${name}.html`),
 ];
 
