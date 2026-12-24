@@ -1,3 +1,15 @@
+## 2026-12-24 New website (branch claude/tender-franklin-ejitc9, live only after the owner's approval)
+
+- Owner's request: Fures Tech is an AI company; bring the website to its best state, design, German grammar and logic included.
+- Design and texts rebuilt in `src/site/`. All earlier components, pages, Tailwind, Radix, framer-motion, lucide and three.js are gone. JavaScript 6.4 MB → 0.35 MB (posts are loaded one by one from `/data`).
+- `scripts/prerender.mjs` writes finished HTML for 61 pages and 804 articles, the sitemap (884 addresses) and the redirects.
+- Fixed: canonical, sitemap, robots and previews pointed to fures.at, which does not resolve; blog lists were blank pages when opened directly; article titles "AI Daily …" and model preambles; campaign pictures were never copied; unknown addresses answered 200; internal notes (README, Guidelines) were published; the visitor's IP went to api.country.is; Google Fonts.
+- Contradictions removed: Cyprus against Austria as seat, MeinHotel "in production" against "in development", 24 hours against one working day, a cookie notice for cookies that are not set. Figures without proof removed.
+- RSS entries up to today are byte-identical on purpose (Zapier); new ones use fures.tech.
+- Checked in Chromium against a local stand-in for Netlify: 61 pages in light at 360px and dark at 1280px with axe-core (no findings), no console errors, no overflow, 445 internal links, both forms, menu, languages, theme, keyboard, without JavaScript.
+- Open, owner: full address for the Impressum, legal check of the privacy text, proof if the removed figures should return, domain fures.at.
+- After going live: send one real contact form and check its arrival in Netlify Forms.
+
 ## 2026-12-15 German archive status
 
 - Per owner screenshot, exactly five references (Maria Alm Route Atlas, Fures Karriere-Coach, AI-Detector, Cyprus Vacation Planner and Fures Travel AI Companion) remain as non-clickable German archive cards. Direct German detail routes show an archive notice with no external link and noindex; active ItemList and sitemap exclude those five. ZuzuMood and all other projects remain unchanged. Other locales and standalone apps unchanged.

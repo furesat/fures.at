@@ -1,0 +1,315 @@
+import type { SiteContent } from "./types";
+
+export const de: SiteContent = {
+  meta: {
+    home: {
+      title: "Fures Tech | KI, die mitarbeitet",
+      description:
+        "Fures Tech ist ein KI-Unternehmen aus Maria Alm. Wir bauen KI-Assistenten, Software und Websites für Hotels und kleine Betriebe. Sie entscheiden.",
+    },
+    services: {
+      title: "Leistungen: KI-Assistenten, Software, Websites | Fures Tech",
+      description:
+        "KI-Assistenten und Automatisierung, Software nach Maß, Websites mit Buchung und Sichtbarkeit bei Google und in KI-Suchen. Was wir bauen und wie ein Projekt abläuft.",
+    },
+    about: {
+      title: "Über uns | Fures Tech aus Maria Alm",
+      description:
+        "Wer hinter Fures Tech steht: Gülben Eser und Furkan Yonat bauen in Maria Alm KI-Software, die aus der eigenen Arbeit im Hotel entstanden ist.",
+    },
+    team: {
+      title: "Das Team | Fures Tech",
+      description: "Gülben Eser und Furkan Yonat, das Team hinter Fures Tech.",
+    },
+    work: {
+      title: "Referenzen und eigene Produkte | Fures Tech",
+      description:
+        "MeinHotel, Singra, TFV Nexus, Deutsch da! und Kundenprojekte: was Fures Tech gebaut hat und wie weit jedes Produkt ist.",
+    },
+    faq: {
+      title: "Häufige Fragen | Fures Tech",
+      description: "Antworten zu Daten, Kosten, Dauer und Betreuung von KI-Projekten, Software und Websites.",
+    },
+    contact: {
+      title: "Kontakt | Fures Tech in Maria Alm",
+      description: "Schreiben Sie uns oder rufen Sie an. Das Erstgespräch ist kostenlos und unverbindlich.",
+    },
+    blog: {
+      title: "Blog: KI und Reisen | Fures Tech",
+      description: "Beiträge über KI, Reisen und Technik auf Deutsch.",
+    },
+    campaigns: { title: "Kampagnen | Fures Tech", description: "Kampagnenideen für Hotels." },
+    notFound: { title: "Seite nicht gefunden | Fures Tech", description: "Diese Seite gibt es nicht." },
+  },
+  organisation:
+    "KI-Unternehmen mit Büro in Maria Alm im Salzburger Land. Fures Tech entwickelt KI-Assistenten, Software und Websites für Hotels und kleine Betriebe.",
+  nav: {
+    home: "Startseite", services: "Leistungen", work: "Referenzen", about: "Über uns", team: "Team",
+    faq: "Häufige Fragen", blog: "Blog", campaigns: "Kampagnen", contact: "Kontakt", privacy: "Datenschutz",
+    cookies: "Cookies", legal: "Datenschutzhinweis", imprint: "Impressum", talk: "Erstgespräch", menu: "Menü öffnen",
+    close: "Menü schließen", language: "Sprache", toDark: "Dunkle Ansicht", toLight: "Helle Ansicht",
+    skip: "Zum Inhalt springen", breadcrumb: "Seitenpfad",
+  },
+  hero: {
+    title: "KI, die mitarbeitet.",
+    text: "Wir bauen KI-Assistenten und Software für Hotels und kleine Betriebe. Sie nehmen Ihnen Routine ab. Die Entscheidungen bleiben bei Ihnen.",
+    primary: "Erstgespräch vereinbaren",
+    secondary: "MeinHotel ausprobieren",
+    picture: "Illustration: Felsmassiv im Alpenglühen, davor Wald und ein Haus, in dem noch Licht brennt",
+  },
+  day: {
+    title: "Ein Tag mit KI im Haus",
+    intro: "Fünf Momente aus dem Hotelalltag. Gäste und Zahlen sind erfunden, die Aufgaben kennt jede Rezeption.",
+    aiLabel: "Die KI",
+    youLabel: "Sie",
+    moments: [
+      {
+        time: "06:45",
+        title: "Die Nachtpost ist vorbereitet",
+        text: "Um zwei Uhr früh kam eine Anfrage auf Englisch. Beim ersten Kaffee liegt die Antwort fertig im Entwurf.",
+        ai: "liest die Anfrage, sucht freie Zimmer und schreibt in der Sprache des Gastes.",
+        you: "lesen drüber, ändern, was nicht passt, und senden.",
+      },
+      {
+        time: "10:20",
+        title: "Die Antwort kommt sofort",
+        text: "Während an der Rezeption fünf Gäste auschecken, fragt der sechste am Handy nach dem Parkplatz.",
+        ai: "antwortet mit den Angaben Ihres Hauses. Was dort nicht steht, gibt sie an Ihr Team weiter, statt zu raten.",
+        you: "legen fest, was sie allein beantworten darf.",
+      },
+      {
+        time: "14:00",
+        title: "Die richtigen Zimmer zuerst",
+        text: "Drei Abreisen, zwei frühe Anreisen. Die Reihenfolge der Reinigung ergibt sich daraus, wer zuerst vor der Tür steht.",
+        ai: "ordnet die Liste neu, sobald sich eine Ankunftszeit ändert.",
+        you: "haken am Handy ab, was fertig ist.",
+      },
+      {
+        time: "18:00",
+        title: "Der Beitrag des Tages ist fertig",
+        text: "So arbeiten wir selbst: Auf unserem Instagram-Kanal erscheinen KI-Nachrichten auf Deutsch, von der Recherche bis zum fertigen Bild mit unserer eigenen Software gemacht.",
+        ai: "recherchiert, schreibt, prüft die Quelle und gestaltet das Bild.",
+        you: "geben frei oder lassen es bleiben.",
+      },
+      {
+        time: "23:40",
+        title: "Eine Frage vor dem Schlafengehen",
+        text: "Kein Bericht, kein Login ins dritte Programm. Sie fragen so, wie Sie eine Kollegin fragen würden.",
+        ai: "antwortet aus Ihren eigenen Daten und zeigt, woher die Zahl kommt.",
+        you: "schlafen ruhiger.",
+      },
+    ],
+    mail: {
+      from: "Anfrage, 02:07 Uhr",
+      question: "Hello, do you have a room for two adults and a dog from 14 to 18 February?",
+      draftLabel: "Entwurf der KI",
+      draft: "Dear Ms Carter, yes, a double room with a balcony is free on those dates, and your dog is welcome. Shall I reserve it for you?",
+      send: "Senden",
+      change: "Ändern",
+    },
+    chat: {
+      ask1: "Kann ich vor dem Haus parken?",
+      answer1: "Ja, hinter dem Haus sind zwölf Plätze für Gäste frei. Die Einfahrt ist rechts neben dem Eingang.",
+      ask2: "Und darf mein Wohnmobil dort über Nacht stehen?",
+      answer2: "Das weiß ich nicht sicher. Ich frage an der Rezeption nach, Sie bekommen gleich Bescheid.",
+    },
+    rooms: {
+      label: "Reinigung heute",
+      rows: [
+        { room: "204", note: "Anreise 14:30", state: "zuerst" },
+        { room: "107", note: "Anreise 15:00", state: "danach" },
+        { room: "310", note: "heute keine Anreise", state: "später" },
+      ],
+    },
+    post: { alt: "Unser Beitrag vom 24. Dezember 2026: ChatGPT macht jetzt Geräusche und Musik per Text", link: "@fures.at auf Instagram" },
+    evening: {
+      ask: "Wie sieht es morgen aus?",
+      answer: "Sechs Anreisen, vier Abreisen. Zimmer 112 reist ab und hat noch eine offene Rechnung.",
+      source: "Aus Reservierungen und Rechnungen, Stand 23:38 Uhr",
+    },
+  },
+  products: {
+    title: "Selbst gebaut",
+    intro: "Was wir empfehlen, probieren wir zuerst an eigenen Produkten aus.",
+    items: {
+      meinhotel: {
+        name: "MeinHotel",
+        text: "Hotelsoftware mit Rezeption, Zimmerplan, Housekeeping, Rechnungen und eigener Buchungsstrecke. Entstanden aus der Arbeit an der Rezeption.",
+        state: "In Entwicklung, mit offener Demo",
+        more: "MeinHotel ansehen",
+      },
+      singra: {
+        name: "Singra",
+        text: "Unsere KI-Zentrale für den Mac. Mehrere KI-Modelle arbeiten in einem Raum zusammen, teilen ein Gedächtnis und erledigen Aufgaben.",
+        state: "Bei uns im Einsatz",
+        more: "Singra ansehen",
+      },
+      nexus: {
+        name: "TFV Nexus",
+        text: "Verbindet KI mit WordPress. Websites entstehen im Gespräch und bleiben danach im Editor bearbeitbar.",
+        state: "Vorabversion",
+        more: "TFV Nexus ansehen",
+      },
+      deutschda: {
+        name: "Deutsch da!",
+        text: "Eine App, mit der Türkischsprachige Deutsch lernen: Lektionen von A1 bis C1 und ein Sprechlabor mit KI-Feedback.",
+        state: "Online auf deutschda.org",
+        more: "Deutsch da! ansehen",
+      },
+      furesart: {
+        name: "FuresArt",
+        text: "Unser Designlabor. Jede Idee bekommt eine eigene Welt statt einer Vorlage.",
+        state: "Offene Galerie",
+        more: "FuresArt ansehen",
+      },
+    },
+    all: "Alle Referenzen",
+  },
+  services: {
+    title: "Was wir für Sie bauen",
+    intro: "Vier Bereiche, einzeln oder zusammen. Wir beginnen immer mit der Aufgabe, die am meisten Zeit kostet.",
+    more: "Leistungen im Detail",
+    tasksLabel: "Typische Aufgaben",
+    resultLabel: "Danach haben Sie",
+    items: [
+      {
+        title: "KI-Assistenten und Automatisierung",
+        text: "Eine KI, die Ihren Betrieb kennt und wiederkehrende Arbeit vorbereitet, dort, wo Sie ohnehin schreiben: E‑Mail, WhatsApp, Telegram oder Ihr eigenes Programm.",
+        tasks: ["Gästeanfragen lesen und beantworten", "Rechnungen und Formulare auslesen", "Bewertungen beantworten", "Tagesberichte zusammenstellen"],
+        result: "einen Assistenten mit klaren Grenzen: was er allein darf und was er Ihnen vorlegt.",
+      },
+      {
+        title: "Software nach Maß",
+        text: "Wenn drei Programme und eine Excel-Liste nötig sind, um eine Sache zu erledigen, bauen wir das eine, das passt. Mit Schnittstellen zu dem, was bleiben soll.",
+        tasks: ["Interne Werkzeuge und Übersichten", "Anbindung an Hotelsoftware und Channel-Manager", "Apps für Handy und Browser"],
+        result: "ein Werkzeug, das Ihre Abläufe abbildet, statt Ihnen neue vorzuschreiben.",
+      },
+      {
+        title: "Websites mit Buchung",
+        text: "Schnelle, mehrsprachige Websites, auf denen Gäste direkt anfragen oder buchen, ohne den Umweg über ein Portal.",
+        tasks: ["Gestaltung und Texte in mehreren Sprachen", "Buchungsstrecke oder Anfrageformular", "Umzug einer bestehenden Website"],
+        result: "eine Website, die Sie selbst pflegen können.",
+      },
+      {
+        title: "Sichtbarkeit",
+        text: "Gefunden werden bei Google, in Google Maps und in den Antworten von ChatGPT und anderen KI-Suchen. Dazu Beiträge für Instagram und Facebook, die man gern liest.",
+        tasks: ["Google-Unternehmensprofil pflegen", "Inhalte für Suche und KI-Antworten aufbereiten", "Beiträge und Reels planen und erstellen"],
+        result: "einen Auftritt, der nicht nach zwei Wochen einschläft.",
+      },
+    ],
+  },
+  start: {
+    title: "So fangen wir an",
+    steps: [
+      { title: "Reden", text: "Sie erzählen, welche Arbeit Zeit frisst. Das Erstgespräch ist kostenlos und unverbindlich." },
+      { title: "Klein ausprobieren", text: "Wir setzen eine einzige Aufgabe um und testen sie an Ihren eigenen Fällen." },
+      { title: "Einführen", text: "Überzeugt der Versuch, kommt der Rest dazu. Wir schulen alle, die damit arbeiten." },
+      { title: "Dranbleiben", text: "30 Tage Begleitung nach dem Start sind enthalten. Danach betreuen wir Sie auf Wunsch monatlich." },
+    ],
+  },
+  rules: {
+    title: "Drei Regeln, von denen wir nicht abweichen",
+    items: [
+      { title: "Der Mensch entscheidet", text: "Die KI bereitet vor. Was nach außen geht, folgt den Freigaben, die Sie festgelegt haben." },
+      { title: "Erst die Daten, dann die KI", text: "Vor dem Start klären wir gemeinsam, welche Daten die KI sehen darf und zu welchem Anbieter sie gehen." },
+      { title: "Wir sagen auch Nein", text: "Wenn eine Aufgabe ohne KI einfacher zu lösen ist, sagen wir Ihnen das." },
+    ],
+  },
+  closing: {
+    title: "Welche Arbeit würden Sie gern abgeben?",
+    text: "Erzählen Sie uns davon. Wir sagen Ihnen, ob eine KI dabei helfen kann.",
+    button: "Erstgespräch vereinbaren",
+  },
+  about: {
+    title: "Wir kommen von der Rezeption.",
+    lead: "Bevor wir Software gebaut haben, haben wir in Hotels gearbeitet: Reservierungen angelegt, Gäste eingecheckt, Rechnungen geschrieben.",
+    paragraphs: [
+      "Daher wissen wir, wie viel Arbeit in einem Betrieb nur daraus besteht, dieselbe Information ein drittes Mal einzutippen. Und wie wenig Geduld man um 23 Uhr mit einem Programm hat, das es besser weiß.",
+      "Heute ist Fures Tech ein KI-Unternehmen mit Büro in Maria Alm am Steinernen Meer. Wir entwickeln eigene Produkte und bauen Assistenten, Software und Websites für andere. Hotels liegen uns am nächsten, aber das Muster ist in einer Werkstatt oder einem Büro dasselbe: Routine abgeben, Entscheidungen behalten.",
+      "Viele unserer Werkzeuge entstehen mit KI. Deshalb kennen wir auch ihre Schwächen. Wir prüfen, was sie liefert, und sagen dazu, wenn etwas noch nicht fertig ist.",
+    ],
+    whereTitle: "Zuhause in den Bergen",
+    where: "Unser Büro ist in Maria Alm im Salzburger Land, ein zweites in Nordzypern. Wir arbeiten auf Deutsch, Türkisch, Englisch und Russisch.",
+  },
+  team: {
+    title: "Das Team",
+    intro: "Zwei Menschen und eine wachsende Zahl von KI-Modellen.",
+    people: [
+      { name: "Gülben Eser", role: "Gründerin", text: "Verantwortlich für Gestaltung, Inhalte, Qualität und Projektleitung." },
+      { name: "Furkan Yonat", role: "Mitgründer", text: "Verantwortlich für Systemarchitektur, KI und Automatisierung, Schnittstellen und Wachstum." },
+    ],
+    profile: "Profil ansehen",
+  },
+  faq: {
+    title: "Häufige Fragen",
+    items: [
+      { q: "Was passiert mit unseren Daten?", a: "Vor dem Start legen wir gemeinsam fest, welche Daten die KI sehen darf und bei welchem Anbieter sie verarbeitet werden. Gästedaten, die für eine Aufgabe nicht gebraucht werden, bleiben außen vor. Die nötigen Verträge zur Auftragsverarbeitung gehören zum Projekt." },
+      { q: "Macht die KI Fehler?", a: "Ja, das kommt vor. Deshalb bereitet sie vor und Sie geben frei, was nach außen geht. Welche einfachen Fälle sie allein erledigen darf, entscheiden Sie." },
+      { q: "Ersetzt das unsere Hotelsoftware?", a: "Nein. In der Regel arbeiten wir mit dem Programm, das Sie schon haben, sofern es eine Schnittstelle bietet. Mit MeinHotel entwickeln wir außerdem ein eigenes System, das Sie in der Demo ausprobieren können." },
+      { q: "Was kostet das?", a: "Das hängt von der Aufgabe ab. Nach dem kostenlosen Erstgespräch bekommen Sie ein schriftliches Angebot mit festem Umfang." },
+      { q: "Wie lange dauert eine Website?", a: "Eine einfache Website ist in drei bis fünf Wochen fertig. Mit eigenen Funktionen dauert es sechs bis zehn Wochen." },
+      { q: "Was ist nach dem Start?", a: "30 Tage Begleitung sind enthalten. Danach können Sie eine monatliche Betreuung buchen oder selbst weitermachen." },
+      { q: "Nur für Hotels?", a: "Nein. Hotels und Gastgeber kennen wir am besten, wir arbeiten aber auch für Handel, Dienstleister und Bildung." },
+    ],
+  },
+  work: {
+    title: "Referenzen",
+    intro: "Eigene Produkte und Projekte für andere. Bei jedem steht, wie weit es ist.",
+    own: "Eigene Produkte",
+    clients: "Projekte",
+    archive: "Archiv",
+    archived: "Archiviert, derzeit nicht verfügbar.",
+    open: "Projekt ansehen",
+    visit: "Website besuchen",
+    all: "Alle Referenzen",
+    details: "Konzept und Umsetzung",
+    similarTitle: "Haben Sie etwas Ähnliches vor?",
+    similarText: "Schreiben Sie uns, worum es geht. Ein paar Sätze genügen.",
+    missing: "Referenz nicht gefunden",
+  },
+  contact: {
+    title: "Schreiben Sie uns.",
+    intro: "Ein paar Sätze genügen: Was machen Sie, und welche Arbeit kostet zu viel Zeit? Wir melden uns innerhalb eines Werktags.",
+    phone: "Telefon und WhatsApp",
+    email: "E-Mail",
+    office: "Büro",
+    officeText: "Maria Alm, Salzburger Land, Österreich",
+    second: "Zweites Büro",
+    secondText: "Nordzypern",
+    appointment: "Lieber gleich einen Termin?",
+    appointmentText: "Nennen Sie uns Tag und Uhrzeit. Wir bestätigen den Termin per E‑Mail oder Telefon.",
+  },
+  form: {
+    name: "Vor- und Nachname", email: "E-Mail-Adresse", phone: "Telefon", company: "Betrieb",
+    date: "Gewünschter Start", dateHint: "z. B. sofort oder im Frühjahr",
+    message: "Worum geht es?", messageHint: "z. B. Jede Woche beantworten wir dieselben 40 Anfragen.",
+    submit: "Anfrage senden", sending: "Wird gesendet …", thanks: "Danke, Ihre Nachricht ist angekommen.",
+    success: "Wir melden uns innerhalb eines Werktags.",
+    error: "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an office@fures.tech.",
+    privacy: "Wir verwenden Ihre Angaben nur, um Ihnen zu antworten. Mehr dazu im",
+    preferredDate: "Wunschtermin", preferredTime: "Uhrzeit", timeHint: "z. B. zwischen 14 und 16 Uhr",
+    topic: "Thema", submitAppointment: "Termin anfragen",
+    successAppointment: "Wir bestätigen den Termin innerhalb eines Werktags.", optional: "freiwillig",
+  },
+  blog: {
+    title: "Blog",
+    intro: "Beiträge über KI, Reisen und Technik. Die täglichen KI-Nachrichten finden Sie auf Instagram.",
+    empty: "In dieser Sprache gibt es noch keine Beiträge.",
+    more: "Weitere Beiträge",
+    back: "Alle Beiträge",
+    missing: "Beitrag nicht gefunden",
+  },
+  campaigns: { title: "Kampagnen", intro: "Kampagnenideen für Hotels." },
+  footer: {
+    line: "KI-Assistenten, Software und Websites aus Maria Alm.",
+    project: ["Fures Tech ist ein Projekt von", "."],
+    instagram: "KI auf Deutsch, jeden Tag",
+    rights: "Alle Rechte vorbehalten",
+  },
+  notFound: {
+    title: "Hier führt kein Weg weiter.",
+    text: "Diese Seite gibt es nicht oder nicht mehr.",
+    home: "Zur Startseite",
+  },
+  product: { demo: "Demo", screens: "Einblicke" },
+};

@@ -1,252 +1,98 @@
-import { useEffect } from "react";
-import {
-  DEFAULT_LANGUAGE,
-  LANGUAGE_META,
-  SUPPORTED_LANGUAGES,
-  type Language
-} from "../contexts/LanguageContext";
-import {
-  DEFAULT_OG_IMAGE,
-  buildAbsoluteUrl,
-  buildLanguageAlternates,
-  canonicalPathForLanguage,
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createOrganizationSchema,
-  createPersonSchema,
-  createProjectsSchema,
-  createServiceItemList,
-  createSoftwareApplicationSchema,
-  createTeamSchema,
-  createWebsiteSchema,
-  normalizePath
-} from "../utils/seo";
+import { createContext, useContext, useEffect } from "react";
+import { DEFAULT_LANGUAGE, LANGUAGE_META, SUPPORTED_LANGUAGES, type Language } from "../contexts/LanguageContext";
+import { DEFAULT_OG_IMAGE, buildAbsoluteUrl, buildLanguageAlternates } from "../utils/seo";
 
-interface AlternateLink {
-  hrefLang: string;
-  path: string;
-}
-
-interface OpenGraphConfig {
-  title?: string;
-  description?: string;
-  type?: string;
-  image?: string;
-  url?: string;
-  siteName?: string;
-}
-
-interface TwitterConfig {
-  card?: string;
-  site?: string;
-  creator?: string;
-  title?: string;
-  description?: string;
-  image?: string;
-}
+interface AlternateLink { hrefLang: string; path: string }
 
 export interface SEOConfig {
   title: string;
   description: string;
-  keywords?: string[];
+  canonicalPath: string;
+  language: Language;
   robots?: string;
-  canonicalPath?: string;
   alternates?: AlternateLink[];
-  openGraph?: OpenGraphConfig;
-  twitter?: TwitterConfig;
-  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
-  language?: Language;
+  image?: string;
+  type?: "website" | "article";
+  structuredData?: Record<string, unknown>[];
 }
 
-type MetaAttribute = "name" | "property";
+export type HeadTag = { tag: "meta" | "link"; attributes: Record<string, string> };
+export interface Head { title: string; tags: HeadTag[]; structuredData: Record<string, unknown>[] }
 
-const DEFAULT_ROBOTS = "index, follow";
+/** One description of the page head, used by the browser and by the prerendered HTML alike. */
+export function buildHead(config: SEOConfig): Head {
+  const { title, description, canonicalPath, language, robots = "index, follow", type = "website" } = config;
+  const canonical = buildAbsoluteUrl(canonicalPath);
+  const image = buildAbsoluteUrl(config.image ?? DEFAULT_OG_IMAGE.replace("/de.", `/${language}.`));
+  const indexed = !robots.startsWith("noindex");
+  const alternates = indexed ? [...(config.alternates ?? buildLanguageAlternates(canonicalPath))] : [];
 
-const upsertMetaTag = (attribute: MetaAttribute, key: string, value?: string) => {
-  const selector = `meta[${attribute}="${key}"]`;
-  let element = document.head.querySelector<HTMLMetaElement>(selector);
-
-  if (value === undefined || value === "") {
-    if (element && element.dataset.managed === "seo") {
-      element.remove();
-    }
-    return;
+  // English is the neutral page for visitors no alternate fits; pages without
+  // an English version point x-default at themselves.
+  if (alternates.length > 0) {
+    const neutral = alternates.find((item) => item.hrefLang === LANGUAGE_META.en.hrefLang) ?? alternates[0];
+    alternates.push({ hrefLang: "x-default", path: neutral.path });
   }
 
-  if (!element) {
-    element = document.createElement("meta");
-    element.setAttribute(attribute, key);
-    document.head.appendChild(element);
-  }
+  const meta = (key: "name" | "property", name: string, content: string): HeadTag => ({
+    tag: "meta",
+    attributes: { [key]: name, content },
+  });
 
-  element.setAttribute("content", value);
-  element.dataset.managed = "seo";
-};
-
-const upsertCanonicalLink = (href: string) => {
-  let link = document.head.querySelector<HTMLLinkElement>("link[rel='canonical']");
-  if (!link) {
-    link = document.createElement("link");
-    link.rel = "canonical";
-    document.head.appendChild(link);
-  }
-  link.setAttribute("href", href);
-  link.dataset.managed = "seo";
-};
-
-const resetManagedAlternates = () => {
-  const managed = document.head.querySelectorAll<HTMLLinkElement>("link[rel='alternate'][data-managed='seo']");
-  managed.forEach((link) => link.remove());
-};
-
-const appendAlternateLink = (hrefLang: string, href: string) => {
-  const link = document.createElement("link");
-  link.rel = "alternate";
-  link.setAttribute("hreflang", hrefLang);
-  link.setAttribute("href", href);
-  link.dataset.managed = "seo";
-  document.head.appendChild(link);
-};
-
-const resetStructuredData = () => {
-  const scripts = document.head.querySelectorAll<HTMLScriptElement>("script[type='application/ld+json'][data-managed='seo']");
-  scripts.forEach((script) => script.remove());
-};
-
-const appendStructuredData = (data: Record<string, unknown> | Array<Record<string, unknown>>) => {
-  const script = document.createElement("script");
-  script.type = "application/ld+json";
-  script.dataset.managed = "seo";
-  script.textContent = JSON.stringify(data, null, 2);
-  document.head.appendChild(script);
-};
-
-const toAbsoluteKeywords = (keywords?: string[]) =>
-  keywords?.map((keyword) => keyword.trim()).filter((keyword) => keyword.length > 0);
-
-export function useSEO({
-  title,
-  description,
-  keywords,
-  robots = DEFAULT_ROBOTS,
-  canonicalPath = "/",
-  alternates,
-  openGraph,
-  twitter,
-  structuredData,
-  language = DEFAULT_LANGUAGE
-}: SEOConfig) {
-  useEffect(() => {
-    document.title = title;
-
-    upsertMetaTag("name", "description", description);
-
-    const keywordList = toAbsoluteKeywords(keywords);
-    upsertMetaTag("name", "keywords", keywordList?.join(", "));
-    upsertMetaTag("name", "robots", robots);
-
-    const canonicalUrl = buildAbsoluteUrl(canonicalPath);
-    upsertCanonicalLink(canonicalUrl);
-
-    const alternatesToRender = alternates ?? buildLanguageAlternates(canonicalPath);
-    resetManagedAlternates();
-    alternatesToRender.forEach((alternate) => {
-      appendAlternateLink(alternate.hrefLang, buildAbsoluteUrl(alternate.path));
-    });
-
-    // One x-default per cluster, always the same rule: the English version is
-    // the neutral landing page for visitors whose language matches no
-    // alternate; the site default language is the fallback. Callers may still
-    // provide their own, and a page must never carry two.
-    if (!alternatesToRender.some((alt) => alt.hrefLang === "x-default")) {
-      const neutralHrefLang = LANGUAGE_META.en.hrefLang;
-      const defaultHrefLang = LANGUAGE_META[DEFAULT_LANGUAGE].hrefLang;
-      const neutralAlternate =
-        alternatesToRender.find((alt) => alt.hrefLang === neutralHrefLang) ??
-        alternatesToRender.find((alt) => alt.hrefLang === defaultHrefLang);
-      appendAlternateLink(
-        "x-default",
-        buildAbsoluteUrl(
-          neutralAlternate
-            ? neutralAlternate.path
-            : canonicalPathForLanguage(normalizePath(canonicalPath), DEFAULT_LANGUAGE)
-        )
-      );
-    }
-
-    const ogImage = openGraph?.image ? buildAbsoluteUrl(openGraph.image) : buildAbsoluteUrl(DEFAULT_OG_IMAGE);
-    const ogTitle = openGraph?.title ?? title;
-    const ogDescription = openGraph?.description ?? description;
-    const ogType = openGraph?.type ?? "website";
-    const ogUrl = openGraph?.url ? buildAbsoluteUrl(openGraph.url) : canonicalUrl;
-    const siteName = openGraph?.siteName;
-
-    upsertMetaTag("property", "og:title", ogTitle);
-    upsertMetaTag("property", "og:description", ogDescription);
-    upsertMetaTag("property", "og:type", ogType);
-    upsertMetaTag("property", "og:url", ogUrl);
-    upsertMetaTag("property", "og:image", ogImage);
-    if (siteName) {
-      upsertMetaTag("property", "og:site_name", siteName);
-    }
-
-    const locale = LANGUAGE_META[language]?.locale ?? LANGUAGE_META[DEFAULT_LANGUAGE].locale;
-    upsertMetaTag("property", "og:locale", locale);
-
-    const alternateLocales = SUPPORTED_LANGUAGES.filter((lang) => lang !== language).map(
-      (lang) => LANGUAGE_META[lang].locale
-    );
-    document.head
-      .querySelectorAll<HTMLMetaElement>("meta[property='og:locale:alternate'][data-managed='seo']")
-      .forEach((meta) => meta.remove());
-    alternateLocales.forEach((altLocale) => {
-      const meta = document.createElement("meta");
-      meta.setAttribute("property", "og:locale:alternate");
-      meta.setAttribute("content", altLocale);
-      meta.dataset.managed = "seo";
-      document.head.appendChild(meta);
-    });
-
-    const twitterImage = twitter?.image ? buildAbsoluteUrl(twitter.image) : ogImage;
-    upsertMetaTag("name", "twitter:card", twitter?.card ?? "summary_large_image");
-    upsertMetaTag("name", "twitter:title", twitter?.title ?? title);
-    upsertMetaTag("name", "twitter:description", twitter?.description ?? description);
-    upsertMetaTag("name", "twitter:image", twitterImage);
-    if (twitter?.site) {
-      upsertMetaTag("name", "twitter:site", twitter.site);
-    }
-    if (twitter?.creator) {
-      upsertMetaTag("name", "twitter:creator", twitter.creator);
-    }
-
-    resetStructuredData();
-    if (structuredData) {
-      appendStructuredData(structuredData instanceof Array ? structuredData : [structuredData]);
-    }
-  }, [
+  return {
     title,
-    description,
-    JSON.stringify(toAbsoluteKeywords(keywords)),
-    robots,
-    canonicalPath,
-    JSON.stringify(alternates),
-    JSON.stringify(openGraph),
-    JSON.stringify(twitter),
-    JSON.stringify(structuredData),
-    language
-  ]);
+    tags: [
+      meta("name", "description", description),
+      meta("name", "robots", robots),
+      ...(indexed ? [{ tag: "link" as const, attributes: { rel: "canonical", href: canonical } }] : []),
+      ...alternates.map((item) => ({
+        tag: "link" as const,
+        attributes: { rel: "alternate", hreflang: item.hrefLang, href: buildAbsoluteUrl(item.path) },
+      })),
+      meta("property", "og:title", title),
+      meta("property", "og:description", description),
+      meta("property", "og:type", type),
+      meta("property", "og:url", canonical),
+      meta("property", "og:image", image),
+      meta("property", "og:site_name", "Fures Tech"),
+      meta("property", "og:locale", (LANGUAGE_META[language] ?? LANGUAGE_META[DEFAULT_LANGUAGE]).locale),
+      ...SUPPORTED_LANGUAGES.filter((other) => other !== language).map((other) =>
+        meta("property", "og:locale:alternate", LANGUAGE_META[other].locale)
+      ),
+      meta("name", "twitter:card", "summary_large_image"),
+      meta("name", "twitter:title", title),
+      meta("name", "twitter:description", description),
+      meta("name", "twitter:image", image),
+    ],
+    structuredData: config.structuredData ?? [],
+  };
 }
 
-export {
-  buildLanguageAlternates,
-  canonicalPathForLanguage,
-  createBreadcrumbSchema,
-  createFAQSchema,
-  createOrganizationSchema,
-  createPersonSchema,
-  createProjectsSchema,
-  createServiceItemList,
-  createSoftwareApplicationSchema,
-  createTeamSchema,
-  createWebsiteSchema
-};
+/** During prerendering the page hands its head to this collector instead of to `document`. */
+export const HeadCollector = createContext<((head: Head) => void) | null>(null);
+
+export function useSEO(config: SEOConfig) {
+  const collect = useContext(HeadCollector);
+  const head = buildHead(config);
+  collect?.(head);
+  const key = JSON.stringify(head);
+
+  useEffect(() => {
+    const { title, tags, structuredData } = JSON.parse(key) as Head;
+    document.title = title;
+    document.head.querySelectorAll("[data-managed='seo']").forEach((element) => element.remove());
+    for (const { tag, attributes } of tags) {
+      const element = document.createElement(tag);
+      Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+      element.dataset.managed = "seo";
+      document.head.appendChild(element);
+    }
+    if (structuredData.length > 0) {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.dataset.managed = "seo";
+      script.textContent = JSON.stringify(structuredData);
+      document.head.appendChild(script);
+    }
+  }, [key]);
+}

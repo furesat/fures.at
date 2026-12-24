@@ -10,8 +10,8 @@ eleventyExcludeFromCollections: true
   xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Fures Kampanyalar</title>
-    <link>https://fures.at/kampanyalar</link>
-    <atom:link href="https://fures.at/rss2.xml" rel="self" type="application/rss+xml" />
+    <link>https://fures.tech/tr/kampanyalar</link>
+    <atom:link href="https://fures.tech/rss2.xml" rel="self" type="application/rss+xml" />
     <description>Fures Tech'in Türkiye ve KKTC için hazırladığı günlük kampanya ve otomasyon planları.</description>
     <language>tr</language>
     {% if turkishCampaigns | length %}
@@ -36,13 +36,13 @@ eleventyExcludeFromCollections: true
       {% if summary | trim | length == 0 %}
       {% set summary = contentPlain %}
       {% endif %}
-      {% set descriptionText = (summary | replace("\n", " ")) ~ " — Kampanya detayları: " ~ post.url ~ " — Fures Tech: https://fures.at" %}
+      {% set descriptionText = (summary | replace("\n", " ")) ~ " — Kampanya detayları: " ~ post.url ~ " — Fures Tech: " ~ post.site %}
       <description>{{ descriptionText | escape }}</description>
       <content:encoded><![CDATA[
 {{- contentPlain -}}
 
 Kampanya detayları: {{ post.url }}
-Fures Tech: https://fures.at
+Fures Tech: {{ post.site }}
 ]]></content:encoded>
     </item>
     {% endfor %}

@@ -5,8 +5,8 @@ const Footer = ({ t, setIsAccessibilityModalOpen }: { t: any, setIsAccessibility
         <div className="flex items-center gap-x-2 flex-wrap">
             <span>{t.footer.copyright} | {t.footer.motto}</span>
             <span className="hidden sm:inline text-slate-400">|</span>
-            <a href="https://fures.at" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600 transition-colors duration-300 font-medium">
-                Powered by fures.at
+            <a href="https://fures.tech" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600 transition-colors duration-300 font-medium">
+                Powered by Fures Tech
             </a>
         </div>
         <button onClick={() => setIsAccessibilityModalOpen(true)} className="hover:text-pink-600 transition-colors duration-300" aria-label={t.accessibility.title}>

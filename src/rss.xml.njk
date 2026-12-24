@@ -10,8 +10,8 @@ eleventyExcludeFromCollections: true
   xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Fures Blog</title>
-    <link>https://fures.at/blog</link>
-    <atom:link href="https://fures.at/rss.xml" rel="self" type="application/rss+xml" />
+    <link>https://fures.tech/en/blog</link>
+    <atom:link href="https://fures.tech/rss.xml" rel="self" type="application/rss+xml" />
     <description>Daily artificial intelligence, tourism technology, and automation roundups from Fures.</description>
     <language>en</language>
     {% if englishPosts | length %}
@@ -36,13 +36,13 @@ eleventyExcludeFromCollections: true
       {% if contentPlain | trim | length == 0 %}
       {% set contentPlain = summary %}
       {% endif %}
-      {% set descriptionText = (summary | replace("\n", " ")) ~ " — Read more: " ~ post.url ~ " — Explore Fures: https://fures.at" %}
+      {% set descriptionText = (summary | replace("\n", " ")) ~ " — Read more: " ~ post.url ~ " — Explore Fures: " ~ post.site %}
       <description>{{ descriptionText | escape }}</description>
       <content:encoded><![CDATA[
 {{- contentPlain -}}
 
 Read more: {{ post.url }}
-Explore Fures: https://fures.at
+Explore Fures: {{ post.site }}
 ]]></content:encoded>
     </item>
     {% endfor %}

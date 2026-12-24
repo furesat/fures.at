@@ -1,199 +1,23 @@
 <!doctype html>
-<html lang="tr" dir="ltr">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Fures Tech — Hotel-Website, Local SEO &amp; Gästekommunikation für Hotels im DACH-Raum. Büro in Maria Alm, Salzburgerland. Auch für KKTC und Türkiye."
-    />
-    <meta
-      name="keywords"
-      content="hotel website österreich, hotel seo dach, kktc otel web sitesi, local seo hotel, direktbuchungen steigern, hotel digital marketing salzburg"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Fures Tech" />
-    <meta name="theme-color" content="#FF7A29" />
-
-    <!-- Apply the stored theme before first paint. Light is the default, so
-         without this the page flashes the dark shell on every load. -->
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var stored = null;
-        try { stored = localStorage.getItem('fures-theme'); } catch (e) {}
-        if (stored === 'dark') {
-          root.setAttribute('data-theme', 'dark');
-        } else {
-          root.classList.add('theme-light');
-          root.setAttribute('data-theme', 'light');
-        }
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f2a33" />
     <meta name="format-detection" content="telephone=no" />
-
-    <!-- Canonical & hreflang -->
-    <link rel="canonical" href="https://fures.at/de" />
-    <!-- Baseline hreflang for crawlers without JS; data-managed lets useSEO
-         replace them with the current page's real alternates. -->
-    <link rel="alternate" href="https://fures.at/de" hreflang="de-AT" data-managed="seo" />
-    <link rel="alternate" href="https://fures.at/tr" hreflang="tr" data-managed="seo" />
-    <link rel="alternate" href="https://fures.at/de" hreflang="x-default" data-managed="seo" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate icon" href="/favicon.svg" />
-    <title>Fures Tech · Hotel-Website, Local SEO &amp; Direktbuchungen | Salzburgerland</title>
-
-    <!-- Open Graph (DE default) -->
-    <meta property="og:title" content="Fures Tech · Hotel-Website &amp; Local SEO für DACH" />
-    <meta
-      property="og:description"
-      content="Professionelle Hotel-Webseiten mit Buchungsmotor, Google Maps Optimierung und Gästekommunikation für Hotels in Österreich, Deutschland und der Schweiz. Büro in Maria Alm, Salzburgerland."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://fures.at/de" />
-    <meta property="og:image" content="https://fures.at/images/fures.png" />
-    <meta property="og:site_name" content="Fures Tech · Hotel-Digitalpartner DACH" />
-    <meta property="og:locale" content="de_AT" />
-    <meta property="og:locale:alternate" content="tr_CY" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fures Tech · Hotel-Website &amp; Local SEO | Salzburgerland" />
-    <meta
-      name="twitter:description"
-      content="Hotel-Webseiten mit Buchungsmotor, Google Maps SEO und Gästekommunikation für Hotels im DACH-Raum."
-    />
-    <meta name="twitter:image" content="https://fures.at/images/fures.png" />
-
-    <!-- Structured Data: Organization + LocalBusiness (Austria) + Website -->
-    <script type="application/ld+json">
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          "@id": "https://fures.at/#organization",
-          "name": "Fures Tech",
-          "url": "https://fures.at/",
-          "logo": "https://fures.at/images/fures.png",
-          "description": "Fures Tech ist ein auf Hotellerie und Tourismus spezialisiertes Digitalunternehmen mit Büro in Maria Alm, Salzburgerland. Wir entwickeln Hotel-Webseiten, optimieren lokale Suchpräsenz und automatisieren die Gästekommunikation für Hotels im DACH-Raum.",
-          "areaServed": ["AT", "DE", "CH", "CY"],
-          "serviceType": ["Hotel Website Design", "Local SEO", "Social Media Management", "Hotel PMS Integration", "Guest Experience Automation"],
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Maria Alm",
-            "addressLocality": "Maria Alm am Steinernen Meer",
-            "addressRegion": "Salzburg",
-            "postalCode": "5761",
-            "addressCountry": "AT"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 47.3833,
-            "longitude": 12.8833
-          },
-          "telephone": "+43-664-99735268",
-          "email": "office@fures.tech",
-          "contactPoint": [
-            {
-              "@type": "ContactPoint",
-              "contactType": "customer service",
-              "telephone": "+43-664-99735268",
-              "email": "office@fures.tech",
-              "availableLanguage": ["German", "Turkish", "English", "Russian"],
-              "areaServed": ["AT", "DE", "CH"]
-            }
-          ],
-          "sameAs": []
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          "@id": "https://fures.at/de#localbusiness",
-          "name": "Fures Tech – Hotel Digital DACH",
-          "url": "https://fures.at/de",
-          "telephone": "+43-664-99735268",
-          "email": "office@fures.tech",
-          "image": "https://fures.at/images/fures.png",
-          "description": "Hotel-Website, Local SEO und Gästekommunikation für Hotels und Tourismusbetriebe in Österreich, Deutschland und der Schweiz.",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Maria Alm",
-            "addressLocality": "Maria Alm am Steinernen Meer",
-            "addressRegion": "Salzburg",
-            "postalCode": "5761",
-            "addressCountry": "AT"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 47.3833,
-            "longitude": 12.8833
-          },
-          "areaServed": [
-            { "@type": "Country", "name": "Austria" },
-            { "@type": "Country", "name": "Germany" },
-            { "@type": "Country", "name": "Switzerland" }
-          ],
-          "priceRange": "€€",
-          "inLanguage": ["de-AT", "en"],
-          "openingHours": "Mo-Fr 09:00-18:00"
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": "https://fures.at/#website",
-          "url": "https://fures.at/",
-          "name": "Fures Tech",
-          "description": "Hotel-Website, Local SEO und digitale Gästekommunikation für den DACH-Raum — sowie Otel Web Sitesi und Dijital Çözümler für KKTC und Türkiye.",
-          "inLanguage": ["de-AT", "tr"],
-          "publisher": { "@id": "https://fures.at/#organization" },
-          "potentialAction": [
-            {
-              "@type": "ContactAction",
-              "target": "https://fures.at/de/kontakt",
-              "name": "Kontakt Fures Tech DE"
-            },
-            {
-              "@type": "ContactAction",
-              "target": "https://fures.at/tr/iletisim",
-              "name": "Fures Tech TR İletişim"
-            }
-          ]
-        }
-      ]
+    <!-- The stored choice is applied before the first paint, so dark never flashes light. -->
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('fures-theme') === 'dark' ? 'dark' : 'light'; }
+      catch (e) { document.documentElement.dataset.theme = 'light'; }
     </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Fures Blog" href="/rss.xml" />
+    <title>Fures Tech</title>
+    <!--head-->
   </head>
   <body>
-    <form name="fures-contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="fures-contact" />
-      <input name="bot-field" />
-      <input type="hidden" name="recipient" value="furkanyonat@gmail.com" />
-      <input type="hidden" name="language" />
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
-      <input type="text" name="company" />
-      <input type="text" name="start-date" />
-      <textarea name="message"></textarea>
-    </form>
-    <!-- Randevu talebi: iletişim formundan ayrı tutuluyor ki gönderiler
-         Netlify panelinde karışmasın ve kendi bildirimini alabilsin.
-         Alan adları AppointmentForm.tsx ile birebir aynı olmak zorunda. -->
-    <form name="fures-appointment" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="fures-appointment" />
-      <input name="bot-field" />
-      <input type="hidden" name="recipient" value="furkanyonat@gmail.com" />
-      <input type="hidden" name="language" />
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="tel" name="phone" />
-      <input type="text" name="company" />
-      <input type="date" name="preferred-date" />
-      <input type="text" name="preferred-time" />
-      <textarea name="message"></textarea>
-    </form>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
+    <!--data-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

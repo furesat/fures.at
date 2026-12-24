@@ -5,8 +5,14 @@ const { parse } = require("yaml");
 
 const FRONT_MATTER_REGEX = /^---\s*[\r\n]+([\s\S]*?)\r?\n---\s*/;
 const SUPPORTED_LANGS = new Set(["tr", "en", "de", "ru"]);
-const SITE_URL = "https://fures.at";
-const BLOG_URL = `${SITE_URL}/blog`;
+const SITE_URL = "https://fures.tech";
+/**
+ * The site moved to fures.tech on this day. Entries that were already in the
+ * feed stay exactly as they were: a changed address could make Zapier take them
+ * for new ones and post old articles to social media again.
+ */
+const MOVED = "2026-12-24";
+const OLD_SITE_URL = "https://fures.at";
 const MAX_ITEMS = 50;
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
@@ -17,7 +23,7 @@ const IMAGE_MIME_TYPES = new Map([
   [".webp", "image/webp"],
 ]);
 
-function buildAbsoluteImageUrl(imagePath) {
+function buildAbsoluteImageUrl(imagePath, site) {
   if (typeof imagePath !== "string" || imagePath.trim().length === 0) {
     return undefined;
   }
@@ -29,10 +35,10 @@ function buildAbsoluteImageUrl(imagePath) {
   }
 
   if (trimmed.startsWith("/")) {
-    return `${SITE_URL}${trimmed}`;
+    return `${site}${trimmed}`;
   }
 
-  return `${SITE_URL}/${trimmed}`;
+  return `${site}/${trimmed}`;
 }
 
 function inferMimeType(imagePath) {
@@ -192,7 +198,9 @@ function parsePost(filePath) {
   const image = typeof data.image === "string" && data.image.trim().length > 0
     ? data.image.trim()
     : undefined;
-  const imageAbsolute = image ? buildAbsoluteImageUrl(image) : undefined;
+  const moved = dateTime.toISODate() >= MOVED;
+  const site = moved ? SITE_URL : OLD_SITE_URL;
+  const imageAbsolute = image ? buildAbsoluteImageUrl(image, site) : undefined;
   const imageMime = image ? inferMimeType(image) : undefined;
   const imageStats = image ? resolveImageOnDisk(image) : undefined;
 
@@ -204,7 +212,8 @@ function parsePost(filePath) {
     content: content.trim(),
     date: dateTime.toISO(),
     timestamp: dateTime.toMillis(),
-    url: `${BLOG_URL}/${slug}`,
+    site,
+    url: moved ? `${SITE_URL}/${lang}/blog/${slug}` : `${OLD_SITE_URL}/blog/${slug}`,
     image,
     imageAbsolute,
     imageMime,

@@ -6,10 +6,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "static": "static" });
   eleventyConfig.addPassthroughCopy({ "dist": "." });
   eleventyConfig.addPassthroughCopy({ "aboutcyprus": "aboutcyprus" });
-  eleventyConfig.ignores.add("static/images/ai-daily/.gitkeep");
-  eleventyConfig.ignores.add("dist/static/images/ai-daily/.gitkeep");
-  eleventyConfig.ignores.add("AGENTS.md");
-  eleventyConfig.ignores.add(".ai/**");
+  eleventyConfig.addPassthroughCopy({ "tatilneu": "tatilneu" });
 
   // TR tarih formatı
   const readableDate = (dateObj) => {
@@ -110,23 +107,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("plainText", toPlainText);
   eleventyConfig.addNunjucksFilter("plainText", toPlainText);
 
-  // Koleksiyonlar (dil bazlı)
-  eleventyConfig.addCollection("posts", (c) =>
-    c.getFilteredByGlob("content/posts/**/**/*.md")
-  );
-  eleventyConfig.addCollection("posts_tr", (c) =>
-    c.getFilteredByGlob("content/posts/tr/**/*.md")
-  );
-  eleventyConfig.addCollection("posts_en", (c) =>
-    c.getFilteredByGlob("content/posts/en/**/*.md")
-  );
-  eleventyConfig.addCollection("posts_ru", (c) =>
-    c.getFilteredByGlob("content/posts/ru/**/*.md")
-  );
-  eleventyConfig.addCollection("posts_de", (c) =>
-    c.getFilteredByGlob("content/posts/de/**/*.md")
-  );
-
   return {
     dir: {
       input: ".",
@@ -136,6 +116,8 @@ module.exports = function(eleventyConfig) {
     },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    templateFormats: ["md", "njk", "html"]
+    // Only the RSS feeds. The pages come from scripts/prerender.mjs, and
+    // repository notes (README and the like) must not end up on the website.
+    templateFormats: ["njk"]
   };
 };

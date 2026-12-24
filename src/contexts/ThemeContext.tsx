@@ -1,62 +1,36 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useCallback, useSyncExternalStore } from "react";
 
-export type SiteTheme = 'dark' | 'light';
+export type SiteTheme = "light" | "dark";
 
 /**
- * Light is the product default. Only an explicit choice by the visitor (the
- * theme toggle, persisted in localStorage) switches the site to dark; neither
- * the clock nor the OS preference does.
+ * Light is the default; only the visitor's own choice switches to dark. The
+ * attribute on <html> is the single source: index.html sets it before the
+ * first paint, so a stored dark choice never flashes light.
  */
-const DEFAULT_THEME: SiteTheme = 'light';
+const listeners = new Set<() => void>();
 
-const ThemeValueContext = createContext<SiteTheme>(DEFAULT_THEME);
-const ThemeActionsContext = createContext<{
-  toggleTheme: () => void;
-  setTheme: (t: SiteTheme) => void;
-}>({ toggleTheme: () => {}, setTheme: () => {} });
+const read = (): SiteTheme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<SiteTheme>(() => {
-    try {
-      const saved = localStorage.getItem('fures-theme') as SiteTheme | null;
-      if (saved === 'dark' || saved === 'light') return saved;
-    } catch {}
-    return DEFAULT_THEME;
-  });
-
-  const setTheme = (t: SiteTheme) => {
-    setThemeState(t);
-    try { localStorage.setItem('fures-theme', t); } catch {}
-  };
-
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('theme-light');
-      root.setAttribute('data-theme', 'light');
-    } else {
-      root.classList.remove('theme-light');
-      root.setAttribute('data-theme', 'dark');
-    }
-  }, [theme]);
-
-  return (
-    <ThemeValueContext.Provider value={theme}>
-      <ThemeActionsContext.Provider value={{ toggleTheme, setTheme }}>
-        <div data-theme={theme} className={theme === 'light' ? 'theme-light' : ''}>
-          {children}
-        </div>
-      </ThemeActionsContext.Provider>
-    </ThemeValueContext.Provider>
+export function useTheme(): { theme: SiteTheme; toggle: () => void } {
+  const theme = useSyncExternalStore<SiteTheme>(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    read,
+    () => "light"
   );
-}
 
-export function useTheme(): SiteTheme {
-  return useContext(ThemeValueContext);
-}
+  const toggle = useCallback(() => {
+    const next = read() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("fures-theme", next);
+    } catch {
+      // A blocked storage only means the choice is not remembered.
+    }
+    listeners.forEach((listener) => listener());
+  }, []);
 
-export function useThemeToggle() {
-  return useContext(ThemeActionsContext);
+  return { theme, toggle };
 }

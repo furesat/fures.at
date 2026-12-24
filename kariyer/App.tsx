@@ -220,7 +220,7 @@ function App() {
         </main>
         
         <footer className="text-center mt-12 text-gray-500">
-            <p>Powered by <a href="https://www.fures.at" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">Fures</a></p>
+            <p>Powered by <a href="https://fures.tech" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">Fures</a></p>
         </footer>
 
         {isExportVisible && (

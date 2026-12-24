@@ -1,5 +1,6 @@
 node_modules
 .dist
+.ssr
 .vscode
 .DS_Store
 dist
@@ -16,7 +17,14 @@ public/aboutcyprus
 public/assets
 public/blog
 public/de
-public/en/blog
+public/data
+public/_redirects
+public/en/*
+!public/en/cyprus-*.html
+public/de.html
+public/en.html
+public/tr.html
+public/ru.html
 public/fotos
 public/index.html
 public/kampanyalar
@@ -28,7 +36,6 @@ public/rss.xml
 public/rss2.xml
 public/ru
 public/sitemap.xml
-public/robots.txt
 public/tatilneu
 public/tr
 public/metadata.json
