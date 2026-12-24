@@ -1,5 +1,5 @@
 # Written to public/_redirects by scripts/prerender.mjs, which puts the old
-# article addresses in place of {{articles}}. The first matching line wins.
+# article addresses in place of the marker below. The first matching line wins.
 
 # Start page: the browser's language, then the country, then English
 /  /de  302  Language=de
