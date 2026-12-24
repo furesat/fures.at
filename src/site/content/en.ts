@@ -6,7 +6,7 @@ export const en: SiteContent = {
     services: { title: "Services: websites, automation, AI | Fures Tech", description: "Websites and online shops, automation, AI assistants, software, SEO and Google Maps, social media, design and translation. All from one team." },
     about: { title: "About | Fures Tech, Maria Alm", description: "Gülben Eser and Furkan Yonat build websites, automation and software in Maria Alm, Austria, shaped by their own work in hotels." },
     team: { title: "Team | Fures Tech", description: "Gülben Eser and Furkan Yonat, the team behind Fures Tech." },
-    work: { title: "Work: websites, software, apps | Fures Tech", description: "Our own products, websites and systems for clients, AI apps and congresses: all Fures Tech projects and where each one stands." },
+    work: { title: "Work: websites, software, apps | Fures Tech", description: "Our own products, websites and systems for clients, AI apps: the projects of Fures Tech and where each one stands." },
     faq: { title: "Questions and answers | Fures Tech", description: "Answers about websites, automation, software and AI: data, cost, time and support." },
     contact: { title: "Contact | Fures Tech", description: "Write to us or give us a call. The first conversation is free and without obligation." },
     blog: { title: "Blog: AI and travel | Fures Tech", description: "Articles about AI, travel and technology." },
@@ -47,7 +47,7 @@ export const en: SiteContent = {
   },
   products: {
     title: "Our projects",
-    intro: "Our own products, websites and systems for clients, AI apps and large events.",
+    intro: "Our own products, websites and systems for clients, and AI apps.",
     items: {
       meinhotel: { name: "MeinHotel", text: "Hotel software with front desk, room rack, housekeeping, invoicing and its own booking engine. It grew out of real front-desk work.", state: "In development, open demo", more: "See MeinHotel" },
       singra: { name: "Singra", text: "Our AI hub for the Mac. Several AI models work together in one room, share a memory and get tasks done.", state: "In use at Fures Tech", more: "See Singra" },
@@ -125,7 +125,7 @@ export const en: SiteContent = {
       { q: "Only for hotels?", a: "No. We know hotels and hosts best, but we also work for retail and online shops, service companies, education and event organisers." },
     ],
   },
-  work: { title: "Work", intro: "Our own products, websites and systems for others, AI apps and events.", own: "Our products", clients: "For clients and partners", apps: "AI apps", events: "Congresses and events", eventsNote: "From our work at Dorana Tourism in Northern Cyprus. The pages are in German.", archived: "Archived, currently unavailable.", open: "View project", visit: "Visit website", all: "All work", details: "Concept and build", similarTitle: "Planning something similar?", similarText: "Tell us what it is about. A few sentences are enough.", missing: "Project not found" },
+  work: { title: "Work", intro: "Our own products, websites and systems for others, and AI apps.", own: "Our products", clients: "For clients and partners", apps: "AI apps", archived: "Archived, currently unavailable.", open: "View project", visit: "Visit website", all: "All work", details: "Concept and build", similarTitle: "Planning something similar?", similarText: "Tell us what it is about. A few sentences are enough.", missing: "Project not found" },
   contact: { title: "Write to us.", intro: "A few sentences are enough: what do you do, and which work costs too much time? We reply within one working day.", phone: "Phone and WhatsApp", email: "Email", office: "Office", officeText: "Maria Alm, Salzburg, Austria", second: "Second office", secondText: "Northern Cyprus", appointment: "Prefer an appointment?", appointmentText: "Give us a day and a time. We confirm by email or phone." },
   form: { name: "Full name", email: "Email address", phone: "Phone", company: "Company", date: "Preferred start", dateHint: "e.g. right away or in spring", message: "What is it about?", messageHint: "e.g. We answer the same 40 enquiries every week.", submit: "Send enquiry", sending: "Sending …", thanks: "Thank you, your message has arrived.", success: "We reply within one working day.", error: "That didn't work. Please try again or write to office@fures.tech.", privacy: "We only use your details to answer you. More in our", preferredDate: "Preferred day", preferredTime: "Time", timeHint: "e.g. between 2 and 4 pm", topic: "Topic", submitAppointment: "Request appointment", successAppointment: "We confirm the appointment within one working day.", optional: "optional" },
   blog: { title: "Blog", intro: "Articles about AI, travel and technology.", empty: "There are no articles in this language yet.", more: "More articles", back: "All articles", missing: "Article not found" },

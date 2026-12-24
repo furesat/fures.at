@@ -151,11 +151,6 @@ export function Work() {
         {archive.length === 0 && (
           <section className="part"><h2>{c.work.apps}</h2><ul className="list">{current.filter((p) => p.kind === "app").map(row)}</ul></section>
         )}
-        <section className="part">
-          <h2>{c.work.events}</h2>
-          <p className="soft">{c.work.eventsNote}</p>
-          <ul className="list">{current.filter((p) => p.kind === "event").map(row)}</ul>
-        </section>
         {archive.length > 0 && (
           <section className="part">
             <h2>{c.work.apps}</h2>

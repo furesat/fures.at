@@ -133,9 +133,9 @@ export function Home() {
             })}
           </ul>
           <div className="made-more">
-            {(["client", "app", "event"] as const).map((kind) => (
+            {(["client", "app"] as const).map((kind) => (
               <section key={kind}>
-                <h3>{{ client: c.work.clients, app: c.work.apps, event: c.work.events }[kind]}</h3>
+                <h3>{kind === "client" ? c.work.clients : c.work.apps}</h3>
                 <ul>
                   {PROJECTS.filter((project) => project.kind === kind).map((project) => {
                     const target = projectLink(project, language);

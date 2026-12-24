@@ -6,7 +6,7 @@ export const tr: SiteContent = {
     services: { title: "Hizmetler: web sitesi, otomasyon, yapay zekâ | Fures Tech", description: "Web sitesi ve internet mağazası, otomasyon, yapay zekâ asistanı, yazılım, SEO ve Google Haritalar, sosyal medya, tasarım ve çeviri. Hepsi tek elden." },
     about: { title: "Hakkımızda | Fures Tech", description: "Gülben Eser ve Furkan Yonat, otelde geçirdikleri çalışma yıllarının deneyimiyle web sitesi, otomasyon ve yazılım geliştiriyor." },
     team: { title: "Ekip | Fures Tech", description: "Fures Tech'in arkasındaki ekip: Gülben Eser ve Furkan Yonat." },
-    work: { title: "Projeler: web siteleri, yazılım, uygulamalar | Fures Tech", description: "Kendi ürünlerimiz, müşteriler için web siteleri ve sistemler, yapay zekâ uygulamaları ve kongreler: Fures Tech'in bütün projeleri." },
+    work: { title: "Projeler: web siteleri, yazılım, uygulamalar | Fures Tech", description: "Kendi ürünlerimiz, müşteriler için web siteleri ve sistemler, yapay zekâ uygulamaları: Fures Tech'in projeleri ve bugünkü durumları." },
     faq: { title: "Sık sorulan sorular | Fures Tech", description: "Web sitesi, otomasyon, yazılım ve yapay zekâ hakkında yanıtlar: veri, maliyet, süre ve destek." },
     contact: { title: "İletişim | Fures Tech", description: "Bize yazın ya da arayın. İlk görüşme ücretsizdir ve sizi hiçbir şeye bağlamaz." },
     blog: { title: "Blog: yapay zekâ ve seyahat | Fures Tech", description: "Yapay zekâ, seyahat ve teknoloji üzerine yazılar." },
@@ -47,7 +47,7 @@ export const tr: SiteContent = {
   },
   products: {
     title: "Projelerimiz",
-    intro: "Kendi ürünlerimiz, müşteriler için web siteleri ve sistemler, yapay zekâ uygulamaları ve büyük etkinlikler.",
+    intro: "Kendi ürünlerimiz, müşteriler için web siteleri ve sistemler, yapay zekâ uygulamaları.",
     items: {
       meinhotel: { name: "MeinHotel", text: "Resepsiyon, oda planı, kat hizmetleri, fatura ve kendi rezervasyon motoru olan otel yazılımı. Gerçek resepsiyon işinden doğdu.", state: "Geliştiriliyor, demosu açık", more: "MeinHotel'e bakın" },
       singra: { name: "Singra", text: "Mac için yapay zekâ merkezimiz. Birkaç yapay zekâ modeli aynı odada birlikte çalışır, ortak bir hafıza kullanır ve iş bitirir.", state: "Fures Tech'te kullanımda", more: "Singra'ya bakın" },
@@ -125,7 +125,7 @@ export const tr: SiteContent = {
       { q: "Yalnız oteller için mi?", a: "Hayır. En iyi bildiğimiz alan oteller ve konaklama. Ama ticaret ve internet mağazaları, hizmet şirketleri, eğitim ve etkinlik düzenleyenler için de çalışıyoruz." },
     ],
   },
-  work: { title: "Projeler", intro: "Kendi ürünlerimiz, başkaları için web siteleri ve sistemler, yapay zekâ uygulamaları ve etkinlikler.", own: "Kendi ürünlerimiz", clients: "Müşteriler ve ortaklar için", apps: "Yapay zekâ uygulamaları", events: "Kongreler ve etkinlikler", eventsNote: "Kuzey Kıbrıs'ta Dorana Tourism'deki çalışmalarımızdan. Sayfalar Almancadır.", archived: "Arşivde, şu anda kullanılamıyor.", open: "Projeye bakın", visit: "Siteye gidin", all: "Bütün projeler", details: "Fikir ve yapım", similarTitle: "Benzer bir düşünceniz mi var?", similarText: "Konuyu bize yazın. Birkaç cümle yeter.", missing: "Proje bulunamadı" },
+  work: { title: "Projeler", intro: "Kendi ürünlerimiz, başkaları için web siteleri ve sistemler, yapay zekâ uygulamaları.", own: "Kendi ürünlerimiz", clients: "Müşteriler ve ortaklar için", apps: "Yapay zekâ uygulamaları", archived: "Arşivde, şu anda kullanılamıyor.", open: "Projeye bakın", visit: "Siteye gidin", all: "Bütün projeler", details: "Fikir ve yapım", similarTitle: "Benzer bir düşünceniz mi var?", similarText: "Konuyu bize yazın. Birkaç cümle yeter.", missing: "Proje bulunamadı" },
   contact: { title: "Bize yazın.", intro: "Birkaç cümle yeter: Ne iş yapıyorsunuz, hangi iş çok zaman alıyor? Bir iş günü içinde döneriz.", phone: "Telefon ve WhatsApp", email: "E-posta", office: "Ofis", officeText: "Maria Alm, Salzburg, Avusturya", second: "İkinci ofis", secondText: "Kuzey Kıbrıs", appointment: "Randevu mu istersiniz?", appointmentText: "Gün ve saat yazın. Randevuyu e-posta ya da telefonla onaylarız." },
   form: { name: "Ad soyad", email: "E-posta adresi", phone: "Telefon", company: "İşletme", date: "İstenen başlangıç", dateHint: "ör. hemen ya da ilkbaharda", message: "Konu nedir?", messageHint: "ör. Her hafta aynı 40 soruyu yanıtlıyoruz.", submit: "Gönder", sending: "Gönderiliyor …", thanks: "Teşekkürler, mesajınız ulaştı.", success: "Bir iş günü içinde döneriz.", error: "Olmadı. Lütfen yeniden deneyin ya da office@fures.tech adresine yazın.", privacy: "Bilgilerinizi yalnız size yanıt vermek için kullanırız. Ayrıntısı:", preferredDate: "İstediğiniz gün", preferredTime: "Saat", timeHint: "ör. 14 ile 16 arası", topic: "Konu", submitAppointment: "Randevu isteyin", successAppointment: "Randevuyu bir iş günü içinde onaylarız.", optional: "isteğe bağlı" },
   blog: { title: "Blog", intro: "Yapay zekâ, seyahat ve teknoloji üzerine yazılar.", empty: "Bu dilde henüz yazı yok.", more: "Daha fazla yazı", back: "Bütün yazılar", missing: "Yazı bulunamadı" },

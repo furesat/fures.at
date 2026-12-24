@@ -63,7 +63,7 @@ Fures Tech, https://fures.tech (repository `furesat/fures.at`). The domain fures
 
 ### Business Purpose
 
-**Fures Tech makes websites, automations and software as well as AI** (owner, 2026-12-24). The website has to show all of it: websites and shops, automation, AI assistants, software and integrations, Google and search, social media, brand and design, translation. **No project may be removed from the website**; new ones are added to `src/site/content/projects.ts`.
+**Fures Tech makes websites, automations and software as well as AI** (owner, 2026-12-24). The website has to show all of it: websites and shops, automation, AI assistants, software and integrations, Google and search, social media, brand and design, translation. **No project may be removed from the website without his word**; the only ones he took out himself are the event pages ankem, desam, drift, moe, Gymnastik and Abschluss (2026-12-24: files stay, unlinked and noindex); new ones are added to `src/site/content/projects.ts`.
 
 This repository powers the multilingual public website, AI-generated news/blog automation, campaign content, static project case studies, and related microsites for Fures Tech and connected projects.
 

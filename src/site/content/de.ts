@@ -9,7 +9,7 @@ export const de: SiteContent = {
       title: "Das Team | Fures Tech",
       description: "Gülben Eser und Furkan Yonat, das Team hinter Fures Tech.",
     },
-    work: { title: "Referenzen: Websites, Software, Apps | Fures Tech", description: "Eigene Produkte, Websites und Systeme für Kunden, KI-Anwendungen und Kongresse: alle Projekte von Fures Tech und ihr aktueller Stand." },
+    work: { title: "Referenzen: Websites, Software, Apps | Fures Tech", description: "Eigene Produkte, Websites und Systeme für Kunden, KI-Anwendungen: die Projekte von Fures Tech und ihr aktueller Stand." },
     faq: { title: "Häufige Fragen | Fures Tech", description: "Antworten zu Websites, Automatisierung, Software und KI: Daten, Kosten, Dauer und Betreuung." },
     contact: {
       title: "Kontakt | Fures Tech in Maria Alm",
@@ -110,7 +110,7 @@ export const de: SiteContent = {
   },
   products: {
     title: "Unsere Projekte",
-    intro: "Eigene Produkte, Websites und Systeme für Kunden, KI-Anwendungen und große Veranstaltungen.",
+    intro: "Eigene Produkte, Websites und Systeme für Kunden und KI-Anwendungen.",
     items: {
       meinhotel: {
         name: "MeinHotel",
@@ -219,9 +219,9 @@ export const de: SiteContent = {
   },
   work: {
     title: "Referenzen",
-    intro: "Eigene Produkte, Websites und Systeme für andere, KI-Anwendungen und Veranstaltungen.",
+    intro: "Eigene Produkte, Websites und Systeme für andere und KI-Anwendungen.",
     own: "Eigene Produkte",
-    clients: "Für Kunden und Partner", apps: "KI-Anwendungen", events: "Kongresse und Veranstaltungen", eventsNote: "Aus unserer Arbeit bei Dorana Tourism in Nordzypern.",
+    clients: "Für Kunden und Partner", apps: "KI-Anwendungen",
     archived: "Archiviert, derzeit nicht verfügbar.",
     open: "Projekt ansehen",
     visit: "Website besuchen",

@@ -1,14 +1,14 @@
 ## 2026-12-24 New website (branch claude/tender-franklin-ejitc9, live only after the owner's approval)
 
 - Owner's request: bring the website to its best state, design, German grammar and logic included. Corrected the same day: Fures Tech is not only an AI company, it makes websites and automations and has many projects; everything offered before is still offered and no project is to be removed.
-- So the start page opens with all eight services, and the references list every project, now also the six event pages under `projects/` that no page linked to. The five apps stay marked as archived in German (owner, 2026-12-15).
+- So the start page opens with all eight services, and the references list his projects. The six event pages under `projects/` (ankem, desam, drift, moe, Gymnastik, Abschluss) stay out of the lists by his decision of the same day; the files remain, unlinked and noindex. The five apps stay marked as archived in German (owner, 2026-12-15).
 - The static event and case pages are noindex and therefore no longer in the sitemap.
 - Design and texts rebuilt in `src/site/`. All earlier components, pages, Tailwind, Radix, framer-motion, lucide and three.js are gone. JavaScript 6.4 MB → 0.35 MB (posts are loaded one by one from `/data`).
 - `scripts/prerender.mjs` writes finished HTML for 61 pages and 804 articles, the sitemap (875 addresses) and the redirects.
 - Fixed: canonical, sitemap, robots and previews pointed to fures.at, which does not resolve; blog lists were blank pages when opened directly; article titles "AI Daily …" and model preambles; campaign pictures were never copied; unknown addresses answered 200; internal notes (README, Guidelines) were published; the visitor's IP went to api.country.is; Google Fonts.
 - Contradictions removed: Cyprus against Austria as seat, MeinHotel "in production" against "in development", 24 hours against one working day, a cookie notice for cookies that are not set. Figures without proof removed.
 - RSS entries up to today are byte-identical on purpose (Zapier); new ones use fures.tech.
-- Checked in Chromium against a local stand-in for Netlify: 61 pages in light at 360px and dark at 1280px with axe-core (no findings), no console errors, no overflow, 451 internal links, both forms, menu, languages, theme, keyboard, without JavaScript.
+- Checked in Chromium against a local stand-in for Netlify: 61 pages in light at 360px and dark at 1280px with axe-core (no findings), no console errors, no overflow, 445 internal links, both forms, menu, languages, theme, keyboard, without JavaScript.
 - Open, owner: full address for the Impressum, legal check of the privacy text, proof if the removed figures should return, domain fures.at.
 - After going live: send one real contact form and check its arrival in Netlify Forms.
 
