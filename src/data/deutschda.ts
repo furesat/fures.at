@@ -58,7 +58,7 @@ export const FEATURE_ORDER: readonly FeatureId[] = [
 type TitledText = { title: string; description: string };
 
 export interface DeutschDaContent {
-  seo: { title: string; description: string; keywords: string };
+  seo: { title: string; description: string };
   badge: string;
   title: string;
   tagline: string;
@@ -96,11 +96,9 @@ export interface DeutschDaContent {
 
 const tr: DeutschDaContent = {
   seo: {
-    title: "Deutsch da! | Türkçe konuşanlar için Almanca öğrenme uygulaması | Fures Tech",
+    title: "Deutsch da!: Türkçe anlatımlı Almanca uygulaması | Fures Tech",
     description:
-      "Deutsch da!, Fures Tech'in geliştirdiği Almanca öğrenme uygulaması: A1'den C1'e Türkçe anlatımlı dersler, yapay zekâ destekli konuşma laboratuvarı, aralıklı tekrar, Artikel antrenörü, hata defteri ve özgün Goethe formatında deneme sınavları. www.deutschda.org",
-    keywords:
-      "almanca öğren, almanca öğrenme uygulaması, a1 almanca, b1 almanca, goethe deneme sınavı, avusturya almancası, almanca konuşma pratiği, deutsch da",
+      "Türkçe anlatımla Almanca: A1'den C1'e dersler, yapay zekâ geri bildirimli konuşma laboratuvarı, tekrar kartları ve deneme sınavları. Fures Tech uygulaması.",
   },
   badge: "Fures Tech · Eğitim",
   title: "Deutsch da!",
@@ -224,19 +222,17 @@ const tr: DeutschDaContent = {
 
 const de: DeutschDaContent = {
   seo: {
-    title: "Deutsch da! | Deutsch lernen für Türkischsprachige | Fures Tech",
+    title: "Deutsch da! Deutsch lernen auf Türkisch | Fures Tech",
     description:
-      "Deutsch da! ist die Deutsch-Lern-App von Fures Tech: Kurse von A1 bis C1 mit türkischen Erklärungen, KI-gestütztes Sprechlabor, Wiederholung mit Karteikarten, Artikel-Trainer, Fehlerheft und eigene Übungsprüfungen im Goethe-Format. www.deutschda.org",
-    keywords:
-      "deutsch lernen türkisch, deutsch app, a1 deutsch, b1 deutsch, goethe übungsprüfung, österreichisches deutsch, sprechtraining deutsch, deutsch da",
+      "Deutsch lernen auf Türkisch: Lektionen von A1 bis C1, Sprechlabor mit KI-Feedback, Karteikarten und eigene Übungsprüfungen. Eine App von Fures Tech.",
   },
-  badge: "Fures Tech · Bildung",
+  badge: "Bildung",
   title: "Deutsch da!",
-  tagline: "Deutsch in der eigenen Sprache lernen – und auf Deutsch leben.",
+  tagline: "Auf Türkisch erklärt, auf Deutsch gelebt.",
   intro:
-    "Deutsch da! ist eine Deutsch-Lern-App für Türkischsprachige, die in Österreich, Deutschland oder der Schweiz leben oder ihren Umzug vorbereiten. Die Erklärungen sind auf Türkisch, das Ziel ist echtes Sprechen im Alltag: am Amt, bei der Arbeit, beim Arzt, mit den Nachbarn. Die App bündelt einen Lehrplan von A1 bis C1, ein Sprechlabor mit Mikrofon und eine tägliche Wiederholung an einem Ort. Sie läuft im Browser, lässt sich am Handy wie eine App installieren und hat eine Oberfläche auf Türkisch, Deutsch und Englisch.",
+    "Deutsch da! ist für Türkischsprachige gemacht, die in Österreich, Deutschland oder der Schweiz leben oder ihren Umzug vorbereiten. Das Ziel ist Sprechen im Alltag: auf dem Amt, bei der Arbeit, beim Arzt, mit den Nachbarn. Die App verbindet einen Lehrplan von A1 bis C1 mit einem Sprechlabor und täglicher Wiederholung. Sie läuft im Browser und lässt sich am Handy installieren.",
   ctaOpen: "App öffnen",
-  ctaContact: "Ähnliches Projekt anfragen",
+  ctaContact: "Ähnliches Projekt besprechen",
   backToProjects: "Alle Referenzen",
   addressLabel: "Adresse",
   highlights: [
@@ -246,67 +242,67 @@ const de: DeutschDaContent = {
     { value: "9", label: "eigene Übungsprüfungen für A1 und A2" },
   ],
   screensHeading: "Die App auf einen Blick",
-  screensIntro: "Echte Screenshots (mit dem Beispielprofil „Lena“).",
+  screensIntro: "Aufnahmen aus der App mit dem Beispielprofil „Lena“.",
   screens: {
-    home: { caption: "Heute: Tagesziel-Ringe und nächste Lektion", alt: "Startbildschirm von Deutsch da! mit Tageszielen und nächster Lektion" },
+    home: { caption: "Heute: Tagesziele und nächste Lektion", alt: "Startbildschirm von Deutsch da! mit Tageszielen und nächster Lektion" },
     lesson: { caption: "Lektion: Wortschatz, Grammatik und Übung Schritt für Schritt", alt: "Lektionsansicht von Deutsch da!" },
     speak: { caption: "Sprechen: Sprechlabor mit Mikrofon", alt: "Sprechlabor von Deutsch da!" },
     exam: { caption: "Prüfung: Übungsprüfungen mit oder ohne Zeitlimit", alt: "Übungsprüfung in Deutsch da!" },
   },
   featuresHeading: "Was die App kann",
-  featuresIntro: "Alle Werkzeuge nutzen dasselbe Lernprofil: Ein Wort aus der Lektion taucht später in Wiederholung und Übung wieder auf.",
+  featuresIntro: "Alles greift ineinander: Ein Wort aus der Lektion taucht später in der Wiederholung und in den Übungen wieder auf.",
   features: {
     course: {
       title: "Lehrplan mit türkischen Erklärungen",
       description:
-        "Jede Lektion besteht aus Wortschatz, Grammatik, Dialog, Lesetext, Übungen und einer Sprechaufgabe. Österreichische Varianten und Alltagshinweise sind eigens markiert.",
+        "Jede Lektion besteht aus Wortschatz, Grammatik, Dialog, Lesetext, Übungen und einer Sprechaufgabe. Österreichische Ausdrücke und Hinweise für den Alltag sind markiert.",
     },
     speaking: {
-      title: "Sprechlabor (Sprechen)",
+      title: "Sprechlabor",
       description:
-        "Geplante Einheiten mit 5, 15 oder 30 Minuten: Reflex-Antworten, Hören im Lärm, Erklären-und-Wiederholen, Shadowing und Hörtraining mit verschiedenen Akzenten. Auf Wunsch gibt eine KI Feedback zur Aufnahme.",
+        "Einheiten von 5, 15 oder 30 Minuten: schnell antworten, bei Lärm verstehen, nachsprechen und verschiedene Akzente hören. Auf Wunsch gibt eine KI Rückmeldung zur Aufnahme.",
     },
     review: {
-      title: "Wiederholung mit System",
-      description: "Wörter aus den Lektionen werden zu Karteikarten und kommen genau dann wieder, wenn man sie zu vergessen beginnt.",
+      title: "Karteikarten",
+      description: "Wörter aus den Lektionen kommen wieder, bevor man sie vergisst.",
     },
     articles: {
       title: "Artikel-Trainer",
-      description: "Kurze Runden für den der-die-das-Reflex; sichere Wörter kommen seltener.",
+      description: "Kurze Runden, bis der, die und das von selbst sitzen. Sichere Wörter kommen seltener.",
     },
     mistakes: {
       title: "Fehlerheft",
-      description: "Falsch beantwortete Aufgaben werden gespeichert und in Abständen erneut gestellt; nach zwei richtigen Antworten in Folge sind sie erledigt.",
+      description: "Falsch gelöste Aufgaben kommen in Abständen wieder. Nach zwei richtigen Antworten in Folge sind sie erledigt.",
     },
     exam: {
       title: "Übungsprüfungen",
       description:
-        "Eigene Übungsprüfungen im Format Goethe A1 und A2 mit Hören, Lesen, Schreiben und Sprechen – mit Zeitlimit oder frei.",
+        "Eigene Prüfungen im Format von Goethe A1 und A2: Hören, Lesen, Schreiben und Sprechen, mit oder ohne Zeitlimit.",
     },
     listen: {
       title: "Deutsch unterwegs",
-      description: "Freihändige Playlist aus Wortschatz und Dialogen eines Moduls, steuerbar über den Sperrbildschirm.",
+      description: "Wortschatz und Dialoge eines Moduls zum Anhören, steuerbar über den Sperrbildschirm.",
     },
     music: {
       title: "Deutsch mit Musik",
-      description: "Synchronisierte Liedtexte, türkische Übersetzungen und Wörter aus den Songs.",
+      description: "Liedtexte im Takt, mit türkischer Übersetzung und den Wörtern aus den Liedern.",
     },
   },
   levelsHeading: "Niveaus",
-  levelsIntro: "Zu Beginn wählt man Niveau und Ziel; die App startet an der passenden Stelle.",
+  levelsIntro: "Zu Beginn wählt man Niveau und Ziel. Die App startet an der passenden Stelle.",
   levels: [
     { level: "A1", title: "Einstieg ohne Vorwissen", description: "Grundlagen und 14 Module: Kennenlernen, Einkaufen, Wege, Arzt, Familie. 6 eigene Übungsprüfungen im Goethe-A1-Format." },
     { level: "A2", title: "Sicher im Alltag", description: "13 Module: von früher erzählen, Arbeit, Behörden, Reklamation, Einladungen. 3 eigene Übungsprüfungen im A2-Format." },
     { level: "B1", title: "Selbstständige Sprachverwendung", description: "In Arbeit: 10 von 13 Modulen fertig (Bewerbung, Wohnen, Gesundheit, Medien, formelle Briefe und Rechte)." },
     { level: "C1", title: "Fortgeschritten", description: "14 Module: indirekte Rede und Quellenangaben, Nominalstil und Passiv, Medien und KI, Gesellschaft und Ethik." },
   ],
-  techHeading: "Technische Architektur",
-  techIntro: "Schnell, am Handy wie eine App nutzbar und mit Daten zuerst auf dem Gerät.",
+  techHeading: "Technik",
+  techIntro: "Schnell, am Handy installierbar, und die Daten liegen zuerst auf dem Gerät.",
   tech: [
     { title: "App", items: ["React + TypeScript", "Vite, installierbare PWA", "Tailwind CSS", "Oberfläche auf Türkisch, Deutsch, Englisch"] },
     { title: "Daten", items: ["Lokale Speicherung mit IndexedDB", "Supabase-Login (E-Mail, Google)", "Cloud-Sicherung mit Row Level Security", "Gastmodus"] },
-    { title: "Sprache & KI", items: ["Natürliche deutsche Stimmen mit Azure Speech", "Akzente aus Österreich, Deutschland und der Schweiz", "Sprech-Feedback mit Google Gemini", "Live-Rollenspiel per Sprache"] },
-    { title: "Qualität & Betrieb", items: ["Serverless-Funktionen auf Vercel", "500+ automatisierte Tests mit Vitest", "Browser-Checks mobil und Desktop", "Capacitor-App-Hülle für das iPhone"] },
+    { title: "Sprache und KI", items: ["Natürliche deutsche Stimmen mit Azure Speech", "Akzente aus Österreich, Deutschland und der Schweiz", "Sprech-Feedback mit Google Gemini", "Live-Rollenspiel per Sprache"] },
+    { title: "Qualität und Betrieb", items: ["Serverless-Funktionen auf Vercel", "500+ automatisierte Tests mit Vitest", "Browser-Checks mobil und Desktop", "Capacitor-App-Hülle für das iPhone"] },
   ],
   audienceHeading: "Für wen?",
   audiences: [
@@ -317,18 +313,18 @@ const de: DeutschDaContent = {
     },
     {
       title: "Berufstätige",
-      body: "Für alle, die im Job Deutsch sprechen müssen – besonders in Hotellerie und Tourismus.",
-      bullets: ["Kurze tägliche Einheiten im Sprechlabor", "Rollenspiele mit Gästen und Kolleg:innen", "Hörtraining in lauter Umgebung"],
+      body: "Für alle, die bei der Arbeit Deutsch sprechen müssen, besonders in Hotellerie und Tourismus.",
+      bullets: ["Kurze tägliche Einheiten im Sprechlabor", "Rollenspiele mit Gästen und Kollegen", "Hörtraining in lauter Umgebung"],
     },
   ],
-  principlesHeading: "Gestaltungsprinzipien",
+  principlesHeading: "Worauf wir achten",
   principles: [
-    { title: "Datenschutz zuerst", description: "Der Lernstand liegt zuerst auf dem Gerät. Sprachaufnahmen verlassen das Gerät nicht; KI-Feedback wird nur auf Wunsch gesendet." },
+    { title: "Datenschutz zuerst", description: "Der Lernstand liegt zuerst auf dem Gerät. Eine Aufnahme wird nur dann an die KI gesendet, wenn man Feedback anfordert." },
     { title: "Unabhängige Inhalte", description: "Die Übungsprüfungen sind eigene Inhalte im Prüfungsformat und stehen in keiner Verbindung zum Goethe-Institut oder anderen Prüfungsanbietern." },
-    { title: "Nah am Alltag", description: "Dialoge, Aufgaben und Sprechen statt Vokabellisten; bei Regeln und Fristen Verweis auf offizielle Stellen." },
+    { title: "Nah am Alltag", description: "Dialoge, Aufgaben und Sprechen statt Vokabellisten. Bei Regeln und Fristen verweisen wir auf die offiziellen Stellen." },
   ],
-  statusHeading: "Produktstand",
-  statusLiveLabel: "Live",
+  statusHeading: "Aktueller Stand",
+  statusLiveLabel: "Schon da",
   statusNextLabel: "Als Nächstes",
   statusLive: [
     "Lehrplan A1, A2 und C1",
@@ -338,24 +334,22 @@ const de: DeutschDaContent = {
     "Konto-Login und Gastmodus",
   ],
   statusNext: [
-    "B1-Module 11–13",
+    "B1-Module 11 bis 13",
     "Interaktive Überarbeitung der C1-Kapitel",
-    "Aktivierung der kontobasierten Cloud-Speicherung",
-    "Breitere Verteilung der iPhone-App",
+    "Lernstand im eigenen Konto speichern",
+    "iPhone-App für alle",
   ],
-  statusNote: "Die App wird aktiv weiterentwickelt; Inhalte und Funktionen wachsen laufend.",
-  finalHeading: "Sie planen ein eigenes Lernprodukt?",
+  statusNote: "Die App wird laufend erweitert.",
+  finalHeading: "Planen Sie ein eigenes Lernprodukt?",
   finalBody:
-    "Mit Deutsch da! haben wir ein Bildungsprodukt mit mehrsprachigen Inhalten, Sprachtechnologie und KI von Anfang bis Ende umgesetzt. Erzählen Sie uns von Ihrer Idee.",
+    "Mit Deutsch da! haben wir mehrsprachige Inhalte, Sprachtechnologie und KI von Anfang bis Ende selbst umgesetzt. Erzählen Sie uns von Ihrer Idee.",
 };
 
 const en: DeutschDaContent = {
   seo: {
-    title: "Deutsch da! | German learning app for Turkish speakers | Fures Tech",
+    title: "Deutsch da!: learn German through Turkish | Fures Tech",
     description:
-      "Deutsch da! is Fures Tech's German learning app: A1 to C1 courses explained in Turkish, an AI-assisted speaking lab, spaced repetition, an article trainer, a mistake notebook and original practice tests in the Goethe format. www.deutschda.org",
-    keywords:
-      "learn german, german learning app, german for turkish speakers, a1 german, b1 german, goethe practice test, austrian german, german speaking practice, deutsch da",
+      "Learn German through Turkish: lessons from A1 to C1, a speaking lab with AI feedback, flashcards and practice exams. An app by Fures Tech.",
   },
   badge: "Fures Tech · Education",
   title: "Deutsch da!",

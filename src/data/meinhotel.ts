@@ -62,7 +62,7 @@ export const MODULE_ORDER: readonly ModuleId[] = [
 type TitledText = { title: string; description: string };
 
 export interface MeinHotelContent {
-  seo: { title: string; description: string; keywords: string };
+  seo: { title: string; description: string };
   badge: string;
   title: string;
   tagline: string;
@@ -105,11 +105,9 @@ export interface MeinHotelContent {
 
 const tr: MeinHotelContent = {
   seo: {
-    title: "MeinHotel PMS | Otel Yönetim Yazılımı ve Rezervasyon Motoru | Fures Tech",
+    title: "MeinHotel: otel yazılımı ve rezervasyon motoru | Fures Tech",
     description:
-      "MeinHotel, Fures Tech'in geliştirdiği çok kiracılı otel yönetim sistemi (PMS): resepsiyon, rezervasyon, oda planı, folyo, fatura, kat hizmetleri, fiyat yönetimi ve otele özel rezervasyon motoru. Demo hesabıyla canlı sistemi hemen deneyin.",
-    keywords:
-      "otel yönetim yazılımı, pms, otel programı, rezervasyon motoru, otel rezervasyon sistemi, kktc otel yazılımı, çok kiracılı pms, otel front office yazılımı",
+      "Fures Tech'in otel yazılımı: resepsiyon, rezervasyon, oda planı, fatura, kat hizmetleri ve otelin kendi rezervasyon motoru. Geliştiriliyor, demosu herkese açık.",
   },
   badge: "Fures Tech Ürünü",
   title: "MeinHotel PMS",
@@ -218,27 +216,27 @@ const tr: MeinHotelContent = {
   flowIntro: "Demo hesabında da aynı akışı baştan sona deneyebilirsiniz.",
   flow: [
     {
-      title: "1 · Rezervasyon",
+      title: "Rezervasyon",
       description:
         "Müsaitlik kontrolüyle rezervasyon açılır; pazar, segment ve kaynak bilgisi tanımlara göre zorunlu tutulabilir.",
     },
     {
-      title: "2 · Oda ataması ve check-in",
+      title: "Oda ataması ve check-in",
       description:
         "Oda planından oda verilir, misafir kartı tamamlanır ve kayıt kartı çıktısı alınır.",
     },
     {
-      title: "3 · Konaklama",
+      title: "Konaklama",
       description:
         "Folyoya harcama işlenir, POS adisyonları aktarılır, kat hizmetleri oda durumunu günceller.",
     },
     {
-      title: "4 · Tahsilat ve fatura",
+      title: "Tahsilat ve fatura",
       description:
         "Ödeme alınır, makbuz kesilir, fatura tekil veya toplu olarak oluşturulur.",
     },
     {
-      title: "5 · Check-out ve raporlar",
+      title: "Check-out ve raporlar",
       description:
         "Çıkış sonrası oda temizliğe düşer, gelir ve folyo raporları güncel veriyle çalışır.",
     },
@@ -285,7 +283,7 @@ const tr: MeinHotelContent = {
     {
       title: "İşverenler ve teknik ekipler için",
       body:
-        "Bu proje, Fures Tech'in ürün geliştirme yaklaşımının canlı örneğidir: gerçek bir sektör ihtiyacı, üretimde çalışan bir sistem.",
+        "Bu proje, Fures Tech'in ürün geliştirme yaklaşımının canlı örneğidir: gerçek bir sektör ihtiyacı ve herkesin deneyebileceği bir sistem.",
       bullets: [
         "Çok kiracılı mimari ve satır seviyesi güvenlik",
         "Ön ofis, muhasebe ve fiyatlandırmayı kapsayan geniş alan modeli",
@@ -312,7 +310,7 @@ const tr: MeinHotelContent = {
     "Kat hizmetleri için mobil uygulama",
   ],
   statusNote:
-    "Dürüst bir demo için: sistem üretimde çalışıyor ancak hâlâ geliştiriliyor. Kanal yöneticisi, online ödeme ve mali entegrasyon gibi başlıklar yol haritasındadır.",
+    "Demo denemek içindir. MeinHotel henüz gerçek otel işletmesi için kullanıma açılmadı.",
   finalHeading: "Otelinizde denemek ister misiniz?",
   finalBody:
     "Kurulum, veri aktarımı ve ekip eğitimi dahil uçtan uca ilerliyoruz. Önce demoyu inceleyin, sonra otelinizin ihtiyaçlarını birlikte planlayalım.",
@@ -320,48 +318,46 @@ const tr: MeinHotelContent = {
 
 const de: MeinHotelContent = {
   seo: {
-    title: "MeinHotel PMS | Hotelsoftware & Buchungsmaschine aus Österreich | Fures Tech",
+    title: "MeinHotel: Hotelsoftware mit Buchungsstrecke | Fures Tech",
     description:
-      "MeinHotel ist das mandantenfähige Hotelmanagementsystem von Fures Tech: Rezeption, Reservierungen, Zimmerplan, Folio, Rechnungen, Housekeeping, Ratenpflege und eine eigene Buchungsmaschine. Aktuell in Entwicklung; ein Demo-Zugang zeigt den bisherigen Stand.",
-    keywords:
-      "hotelsoftware, pms hotel, hotelprogramm österreich, buchungsmaschine hotel, property management system, hotel software dach, direktbuchungen, hotelverwaltung software",
+      "Hotelsoftware von Fures Tech: Rezeption, Zimmerplan, Rechnungen, Housekeeping, Preise und eigene Buchungsstrecke. In Entwicklung, mit offener Demo.",
   },
-  badge: "Fures Tech · In aktiver Entwicklung",
-  title: "MeinHotel PMS",
+  badge: "In Entwicklung",
+  title: "MeinHotel",
   tagline:
-    "Der gesamte Hotelbetrieb in einer Oberfläche: von der Reservierung bis zum Folio, vom Housekeeping bis zur Rechnung.",
+    "Der ganze Hotelbetrieb in einem Programm: von der Reservierung bis zur Rechnung, vom Zimmerplan bis zum Housekeeping.",
   intro:
-    "MeinHotel ist ein mandantenfähiges Hotelmanagementsystem von Fures Tech, das sich noch in aktiver Entwicklung befindet. Die Demo zeigt den aktuellen Entwicklungsstand; das Produkt ist noch nicht fertiggestellt. Entstanden ist es aus der täglichen Arbeit an der Rezeption: Reservierung anlegen, Zimmer zuweisen, einchecken, Leistungen auf das Folio buchen und die Rechnung stellen — alles im selben Arbeitsbereich, ohne Systemwechsel. Jedes Hotel sieht ausschließlich seine eigenen Daten; die Trennung wird nicht in der Anwendung, sondern über Row Level Security direkt in der Postgres-Datenbank erzwungen.",
-  ctaDemo: "Entwicklungsdemo öffnen",
-  ctaLogin: "Zum PMS-Login",
+    "MeinHotel ist aus der täglichen Arbeit an der Rezeption entstanden: Reservierung anlegen, Zimmer zuweisen, einchecken, Leistungen buchen und die Rechnung stellen, ohne das Programm zu wechseln. Jedes Hotel sieht nur seine eigenen Daten; diese Trennung erzwingt bereits die Datenbank. Das Produkt ist noch nicht fertig. Die Demo zeigt, wie weit es ist.",
+  ctaDemo: "Demo öffnen",
+  ctaLogin: "Zur Anmeldung",
   ctaContact: "Interesse anmelden",
   backToProjects: "Alle Referenzen",
   highlights: [
-    { value: "14 Module", label: "Von der Rezeption bis zum Reporting" },
+    { value: "14 Module", label: "Von der Rezeption bis zu den Berichten" },
     { value: "3 Sprachen", label: "Deutsch, Englisch und Türkisch" },
     { value: "RLS", label: "Mandantentrennung in der Datenbank" },
     { value: "Web + Booking", label: "Hotel-Website und Buchungsmaschine inklusive" },
   ],
   demo: {
-    heading: "Entdecken Sie den aktuellen Entwicklungsstand",
+    heading: "Probieren Sie es selbst aus",
     body:
-      "Die Demo zeigt eine laufende Entwicklungsfassung, keine abgeschlossene Produktionsversion. Funktionen und Abläufe können sich ändern. Der Demo-Benutzer ist ausschließlich für ein fiktives Musterhotel berechtigt und hat keinen Zugriff auf echte Kundendaten. Auf der Demo-Seite genügt die Eingabe des Passworts.",
+      "Die Demo öffnet das echte Programm mit einem erfundenen Musterhotel. Echte Kundendaten sind dort nicht erreichbar. Weil wir laufend daran arbeiten, können sich Funktionen ändern. Auf der Demo-Seite genügt das Passwort.",
     addressLabel: "Demo-Adresse",
     userLabel: "Benutzer",
     passwordLabel: "Passwort",
     hotelLabel: "Musterhotel",
     note:
-      "Das Musterhotel wird von allen Besucherinnen und Besuchern geteilt: Ihre Änderungen können für andere sichtbar sein und die Beispieldaten werden gelegentlich zurückgesetzt. Bitte geben Sie keine echten Gästedaten ein.",
-    loginHint: "Sie haben bereits einen eigenen Hotelzugang? Dann geht es hier direkt weiter:",
+      "Alle Besucher teilen sich das Musterhotel. Ihre Änderungen können für andere sichtbar sein, und die Beispieldaten werden gelegentlich zurückgesetzt. Bitte geben Sie keine echten Gästedaten ein.",
+    loginHint: "Sie haben schon einen Zugang für Ihr Hotel? Dann geht es hier weiter:",
   },
-  modulesHeading: "Die Module im Überblick",
+  modulesHeading: "Was MeinHotel kann",
   modulesIntro:
-    "Alle Module arbeiten auf demselben Datenmodell — was in einem Bereich gebucht wird, ist sofort überall sichtbar.",
+    "Alle Bereiche nutzen dieselben Daten. Was an einer Stelle gebucht wird, ist sofort überall sichtbar.",
   modules: {
     reception: {
       title: "Rezeption",
       description:
-        "Der ganze Tag in einer Zeitleiste: Anreisen, Abreisen, Hausgäste, Schnellreservierung sowie Check-in und Check-out mit einem Klick.",
+        "Der ganze Tag in einer Zeitleiste: Anreisen, Abreisen, Hausgäste, schnelle Reservierung sowie Check-in und Check-out mit einem Klick.",
     },
     reservations: {
       title: "Reservierungen",
@@ -369,105 +365,105 @@ const de: MeinHotelContent = {
         "Verfügbarkeitsprüfung, Zimmerzuweisung, Statusverlauf, Gruppenreservierungen und Namenslisten. Pflichtangaben, Doppelbuchungswarnungen und Stornogründe steuern Sie über die Stammdaten.",
     },
     roomrack: {
-      title: "Zimmerplan (Room Rack)",
+      title: "Zimmerplan",
       description:
-        "Belegung und Reinigungsstatus aller Zimmer in einem Raster — Zimmerwechsel und Statusänderungen erfolgen direkt darin.",
+        "Belegung und Reinigungsstand aller Zimmer auf einen Blick. Zimmerwechsel und Statusänderungen erledigen Sie direkt darin.",
     },
     calendar: {
       title: "Kalender",
       description:
-        "Belegung nach Datum, freie Zimmer suchen, Verfügbarkeit je Zimmertyp und vorausschauende Planung.",
+        "Belegung nach Datum, Suche nach freien Zimmern und Verfügbarkeit je Zimmertyp.",
     },
     guests: {
-      title: "Gästekartei & CRM",
+      title: "Gästekartei",
       description:
-        "Gästeverzeichnis mit schneller Suche, Dublettenwarnung, Mitreisenden je Zimmer und druckbarem Meldeschein.",
+        "Schnelle Suche, Warnung bei doppelten Einträgen, Mitreisende je Zimmer und druckbarer Meldeschein.",
     },
     housekeeping: {
       title: "Housekeeping",
       description:
-        "Reinigungsstatus wird gemeinsam mit der Rezeption gepflegt: schmutzig, gereinigt und kontrolliert bleiben jederzeit nachvollziehbar.",
+        "Rezeption und Housekeeping sehen denselben Stand: schmutzig, gereinigt oder kontrolliert.",
     },
     folio: {
-      title: "Folio & Rechnungen",
+      title: "Gästekonto und Rechnungen",
       description:
-        "Logis und Extras auf das Folio buchen, Einzel- oder Sammelrechnungen erstellen und offene Posten über die Debitorenliste verfolgen.",
+        "Übernachtungen und Extras auf das Gästekonto buchen, Einzel- oder Sammelrechnungen erstellen und offene Posten verfolgen.",
     },
     payments: {
-      title: "Zahlungen & Frontkasse",
+      title: "Zahlungen und Kasse",
       description:
-        "Zahlungen erfassen, Belege drucken und Kassenbewegungen je Schicht führen — jede Buchung bleibt mit Folio und Rechnung verknüpft.",
+        "Zahlungen erfassen, Belege drucken und die Kasse je Schicht führen. Jede Buchung bleibt mit Gästekonto und Rechnung verknüpft.",
     },
     pos: {
-      title: "Kassensystem (POS)",
+      title: "Bar und Restaurant",
       description:
-        "Bon- und Tischabrechnung für Bar und Restaurant; offene Bons lassen sich direkt auf das Gästefolio übertragen.",
+        "Abrechnung nach Bon und Tisch. Offene Bons lassen sich direkt auf das Gästekonto übertragen.",
     },
     rates: {
-      title: "Raten & Preise",
+      title: "Preise und Kontingente",
       description:
-        "Ratenpläne, Ratenkalender, Verpflegungsaufschläge, Kinderpreisregeln und Altersgruppen — eine Engine versorgt PMS und Buchungsmaschine gleichermaßen.",
+        "Preispläne, Preiskalender, Aufschläge für Verpflegung und Kinderpreise nach Alter. Rezeption und Website rechnen mit denselben Regeln.",
     },
     reports: {
-      title: "Berichte & Dashboard",
+      title: "Berichte",
       description:
-        "Belegungs- und Umsatzkennzahlen, Umsatzbericht und Folio-Bewegungsbericht als tägliche Auswertung.",
+        "Belegung, Umsatz und Buchungen auf den Gästekonten als tägliche Auswertung.",
     },
     website: {
-      title: "Hotel-Website & Buchungsmaschine",
+      title: "Website mit Buchung",
       description:
-        "Jedes Hotel pflegt seine eigene Website und die mehrstufige Buchungsstrecke im System — erreichbar über die eigene Domain oder eine fures.tech-Subdomain. Buchungen landen unmittelbar im PMS.",
+        "Jedes Hotel pflegt seine Website und die Buchungsstrecke im selben Programm, unter eigener Domain oder einer Adresse von fures.tech. Buchungen erscheinen sofort an der Rezeption.",
     },
     integrations: {
-      title: "Integrationen & Automatisierung",
+      title: "Anbindungen",
       description:
-        "Preis- und Verfügbarkeitsfeed für Google Hotels, Buchungsbestätigungen per E-Mail und Hausbenachrichtigungen — eine fehlende Konfiguration lässt eine Buchung nie scheitern.",
+        "Preise und Verfügbarkeit für Google Hotels, Buchungsbestätigungen per E-Mail und Hinweise für das Haus. Fehlt eine Einstellung, geht die Buchung trotzdem durch.",
     },
     settings: {
-      title: "Stammdaten & Einstellungen",
+      title: "Einstellungen",
       description:
-        "Rund zweihundert Hoteldefinitionen — Zimmertypen, Verpflegungs- und Ratenarten, Abteilungen, Erlöskonten, Artikel, Agenturen und Kanäle — an einer zentralen Stelle.",
+        "Rund zweihundert Einstellungen an einer Stelle: Zimmertypen, Verpflegung, Preisarten, Abteilungen, Erlöskonten, Artikel, Agenturen und Kanäle.",
     },
   },
-  flowHeading: "So läuft ein Aufenthalt durch das System",
-  flowIntro: "Genau diesen Ablauf können Sie im Demo-Zugang vollständig nachspielen.",
+  flowHeading: "Ein Aufenthalt von Anfang bis Ende",
+  flowIntro: "Diesen Ablauf können Sie in der Demo vollständig durchspielen.",
   flow: [
     {
-      title: "1 · Reservierung",
+      title: "Reservierung",
       description:
-        "Die Buchung entsteht mit Verfügbarkeitsprüfung; Markt, Segment und Quelle können als Pflichtangaben hinterlegt werden.",
+        "Das Programm prüft, was frei ist. Angaben wie Markt oder Quelle können Sie zur Pflicht machen.",
     },
     {
-      title: "2 · Zimmerzuweisung & Check-in",
+      title: "Zimmer zuweisen und einchecken",
       description:
-        "Zimmer aus dem Zimmerplan zuweisen, Gästekarte vervollständigen und den Meldeschein ausgeben.",
+        "Zimmer aus dem Plan wählen, Gästekarte vervollständigen und Meldeschein drucken.",
     },
     {
-      title: "3 · Aufenthalt",
+      title: "Aufenthalt",
       description:
-        "Leistungen auf das Folio buchen, POS-Bons übernehmen, Housekeeping-Status laufend aktualisieren.",
+        "Leistungen buchen, Bons aus Bar und Restaurant übernehmen, Reinigungsstand aktuell halten.",
     },
     {
-      title: "4 · Zahlung & Rechnung",
+      title: "Zahlung und Rechnung",
       description:
-        "Zahlung erfassen, Beleg erstellen und die Rechnung einzeln oder gesammelt ausstellen.",
+        "Zahlung erfassen, Beleg drucken und die Rechnung einzeln oder gesammelt ausstellen.",
     },
     {
-      title: "5 · Check-out & Auswertung",
+      title: "Check-out und Auswertung",
       description:
-        "Nach der Abreise wechselt das Zimmer in die Reinigung; Umsatz- und Folioberichte arbeiten sofort mit den aktuellen Zahlen.",
+        "Nach der Abreise steht das Zimmer auf der Reinigungsliste, und die Berichte rechnen sofort mit den neuen Zahlen.",
     },
   ],
-  techHeading: "Technische Architektur",
+  techHeading: "Technik",
   techIntro:
-    "MeinHotel basiert nicht auf einem Template: Datenmodell, Sicherheitsregeln und Oberfläche wurden für diesen Betrieb entworfen.",
+    "MeinHotel beruht nicht auf einer Vorlage. Datenmodell, Sicherheitsregeln und Oberfläche sind für den Hotelbetrieb entworfen.",
   tech: [
     {
       title: "Anwendung",
       items: ["Next.js 15 App Router", "React 19", "TypeScript (strict)", "Tailwind CSS", "Server Actions"],
     },
     {
-      title: "Daten & Sicherheit",
+      title: "Daten und Sicherheit",
       items: [
         "Supabase Postgres",
         "Row Level Security (RLS)",
@@ -477,69 +473,67 @@ const de: MeinHotelContent = {
     },
     {
       title: "Qualität",
-      items: ["Unit-Tests für reine Module", "Typecheck · Lint · Test · Build", "Schreibpfade bleiben schemarobust"],
+      items: ["Unit-Tests für die Geschäftsregeln", "Typprüfung, Linting und Tests vor jedem Build"],
     },
     {
       title: "Betrieb",
-      items: ["Netlify", "Multi-Domain-Routing", "Transaktionale E-Mails", "Google-Hotels-ARI-Feed"],
+      items: ["Netlify", "Eigene Domains je Hotel", "Automatische E-Mails", "Anbindung an Google Hotels"],
     },
   ],
-  audienceHeading: "Für wen ist MeinHotel gedacht?",
+  audienceHeading: "Für wen?",
   audiences: [
     {
       title: "Für Hotels",
       body:
-        "Für privat geführte Häuser und kleine Gruppen, die provisionsfreie Direktbuchungen und einen schlanken Rezeptionsablauf wollen.",
+        "Für privat geführte Häuser und kleine Gruppen, die Direktbuchungen ohne Provision und einen einfachen Ablauf an der Rezeption wollen.",
       bullets: [
-        "Website und Buchungsmaschine nutzen dieselben Daten wie das PMS",
+        "Website, Buchung und Rezeption nutzen dieselben Daten",
         "Kurze Einschulung dank deutscher, englischer und türkischer Oberfläche",
         "Preise, Kontingente und Stammdaten an einer Stelle",
-        "Mandantentrennung wird in der Datenbank erzwungen",
+        "Jedes Hotel sieht nur seine eigenen Daten",
       ],
     },
     {
-      title: "Für Arbeitgeber & technische Teams",
+      title: "Für Arbeitgeber und technische Teams",
       body:
-        "Das Projekt zeigt, wie Fures Tech Produkte baut: ein konkreter Branchenbedarf und ein System in aktiver Entwicklung.",
+        "Das Projekt zeigt, wie wir Produkte bauen: vom Bedarf an der Rezeption bis zum laufenden Programm.",
       bullets: [
         "Mandantenfähige Architektur mit Row Level Security",
-        "Breites Domänenmodell über Front Office, Abrechnung und Pricing",
+        "Durchgängiges Modell für Rezeption, Abrechnung und Preise",
         "Dokumentierte Produktentscheidungen, durch Tests abgesicherte Geschäftsregeln",
         "Mit dem Demo-Zugang prüfen Sie das laufende Produkt statt einer Präsentation",
       ],
     },
   ],
   statusHeading: "Aktueller Stand",
-  statusLiveLabel: "Im Entwicklungsstand umgesetzt",
-  statusNextLabel: "Auf der Roadmap",
+  statusLiveLabel: "Schon in der Demo",
+  statusNextLabel: "Als Nächstes geplant",
   statusLive: [
     "Rezeption, Reservierungen und Zimmerplan",
     "Gästekartei, Meldeschein und Housekeeping",
-    "Folio, Rechnungen, Zahlungen und Frontkasse",
-    "Ratenpläne, Ratenkalender und Kinderpreise",
-    "Hotel-Website, Buchungsmaschine und Bestätigungsmails",
-    "Preis- und Verfügbarkeitsfeed für Google Hotels",
+    "Gästekonto, Rechnungen, Zahlungen und Kasse",
+    "Preispläne, Preiskalender und Kinderpreise",
+    "Hotel-Website, Buchungsstrecke und Bestätigungsmails",
+    "Preise und Verfügbarkeit für Google Hotels",
   ],
   statusNext: [
     "Channel-Manager-Anbindung",
-    "Online-Zahlung und Anzahlung im Buchungsprozess",
-    "Meldewesen und Nachtlauf (Night Audit)",
+    "Online-Zahlung und Anzahlung bei der Buchung",
+    "Meldewesen und Tagesabschluss",
     "Mobile Housekeeping-App",
   ],
   statusNote:
-    "MeinHotel befindet sich weiterhin in aktiver Entwicklung. Die Demo dient der Vorschau und Erprobung; die gezeigten Funktionen stellen keine Freigabe für den produktiven Hotelbetrieb dar. Die Roadmap wird laufend weiterentwickelt.",
-  finalHeading: "Interesse an der weiteren Entwicklung von MeinHotel?",
+    "Die Demo ist zum Ausprobieren da. Für den echten Hotelbetrieb ist MeinHotel noch nicht freigegeben.",
+  finalHeading: "Was müsste MeinHotel in Ihrem Haus können?",
   finalBody:
-    "Entdecken Sie die Entwicklungsdemo und teilen Sie uns die Anforderungen Ihres Hotels mit. Eine spätere Einführung kann nach Fertigstellung und entsprechender Freigabe gemeinsam geplant werden.",
+    "Sehen Sie sich die Demo an und erzählen Sie uns, was fehlt. Ihre Rückmeldung fließt in die Entwicklung ein.",
 };
 
 const en: MeinHotelContent = {
   seo: {
-    title: "MeinHotel PMS | Hotel Management Software & Booking Engine | Fures Tech",
+    title: "MeinHotel: hotel software with booking engine | Fures Tech",
     description:
-      "MeinHotel is the multi-tenant hotel management system built by Fures Tech: front office, reservations, room rack, folio, invoicing, housekeeping, rate management and a built-in booking engine. Try the live demo account now.",
-    keywords:
-      "hotel management software, hotel pms, property management system, booking engine, hotel front office software, multi tenant pms, direct bookings",
+      "Hotel software by Fures Tech: front desk, room plan, invoices, housekeeping, rates and a booking engine of your own. In development, with an open demo.",
   },
   badge: "A Fures Tech product",
   title: "MeinHotel PMS",
@@ -648,27 +642,27 @@ const en: MeinHotelContent = {
   flowIntro: "You can replay exactly this flow inside the demo account.",
   flow: [
     {
-      title: "1 · Reservation",
+      title: "Reservation",
       description:
         "The booking is created with an availability check; market, segment and source can be enforced as required fields.",
     },
     {
-      title: "2 · Room assignment & check-in",
+      title: "Room assignment & check-in",
       description:
         "Assign a room from the room plan, complete the guest card and print the registration card.",
     },
     {
-      title: "3 · Stay",
+      title: "Stay",
       description:
         "Post charges to the folio, transfer POS checks and keep housekeeping status up to date.",
     },
     {
-      title: "4 · Payment & invoice",
+      title: "Payment & invoice",
       description:
         "Record the payment, issue the receipt and create the invoice individually or in bulk.",
     },
     {
-      title: "5 · Check-out & reporting",
+      title: "Check-out & reporting",
       description:
         "After departure the room moves to cleaning, and revenue and folio reports run on current data.",
     },
@@ -715,7 +709,7 @@ const en: MeinHotelContent = {
     {
       title: "For employers & technical teams",
       body:
-        "The project shows how Fures Tech builds products: a real industry need turned into a system that runs in production.",
+        "The project shows how Fures Tech builds products: a real industry need turned into a system anyone can try.",
       bullets: [
         "Multi-tenant architecture with row level security",
         "Broad domain model across front office, billing and pricing",
@@ -742,7 +736,7 @@ const en: MeinHotelContent = {
     "Mobile housekeeping app",
   ],
   statusNote:
-    "To keep the demo honest: the system runs in production and is still being extended. Channel manager, online payment and fiscalisation are on the roadmap.",
+    "The demo is there to try things out. MeinHotel is not yet released for running a real hotel.",
   finalHeading: "Want to try MeinHotel in your property?",
   finalBody:
     "We cover setup, data migration and staff training end to end. Start with the demo, then let's plan the rollout for your hotel together.",
@@ -750,11 +744,9 @@ const en: MeinHotelContent = {
 
 const ru: MeinHotelContent = {
   seo: {
-    title: "MeinHotel PMS | Система управления отелем и модуль бронирования | Fures Tech",
+    title: "MeinHotel: программа для отеля с бронированием | Fures Tech",
     description:
-      "MeinHotel — мультиарендная система управления отелем от Fures Tech: ресепшен, бронирования, шахматка, фолио, счета, хозяйственная служба, тарифы и собственный модуль бронирования. Попробуйте живое демо прямо сейчас.",
-    keywords:
-      "система управления отелем, pms для отеля, программа для гостиницы, модуль бронирования, прямые бронирования, софт для отеля",
+      "Программа для отеля от Fures Tech: ресепшен, план номеров, счета, уборка, тарифы и собственное онлайн-бронирование. В разработке, демо открыто для всех.",
   },
   badge: "Продукт Fures Tech",
   title: "MeinHotel PMS",
@@ -863,27 +855,27 @@ const ru: MeinHotelContent = {
   flowIntro: "Тот же сценарий можно полностью повторить в демо-доступе.",
   flow: [
     {
-      title: "1 · Бронирование",
+      title: "Бронирование",
       description:
         "Бронь создаётся с проверкой доступности; рынок, сегмент и источник можно сделать обязательными.",
     },
     {
-      title: "2 · Назначение номера и заселение",
+      title: "Назначение номера и заселение",
       description:
         "Номер назначается из шахматки, карточка гостя дополняется, печатается регистрационная карта.",
     },
     {
-      title: "3 · Проживание",
+      title: "Проживание",
       description:
         "Начисления по фолио, перенос счетов POS, актуальные статусы уборки.",
     },
     {
-      title: "4 · Оплата и счёт",
+      title: "Оплата и счёт",
       description:
         "Приём оплаты, квитанция и выставление счёта по отдельности или массово.",
     },
     {
-      title: "5 · Выезд и отчёты",
+      title: "Выезд и отчёты",
       description:
         "После выезда номер уходит в уборку, а отчёты по выручке и фолио работают с актуальными данными.",
     },
@@ -930,7 +922,7 @@ const ru: MeinHotelContent = {
     {
       title: "Работодателям и техническим командам",
       body:
-        "Проект показывает, как Fures Tech создаёт продукты: реальная отраслевая задача и система, работающая в продакшене.",
+        "Проект показывает, как Fures Tech создаёт продукты: реальная отраслевая задача и система, которую может попробовать каждый.",
       bullets: [
         "Мультиарендная архитектура с row level security",
         "Широкая предметная модель: фронт-офис, расчёты, ценообразование",
@@ -957,7 +949,7 @@ const ru: MeinHotelContent = {
     "Мобильное приложение для хозяйственной службы",
   ],
   statusNote:
-    "Честно о демо: система работает в продакшене и продолжает развиваться. Channel manager, онлайн-оплата и фискализация находятся в планах.",
+    "Демо создано для знакомства. Для работы настоящего отеля MeinHotel пока не выпущен.",
   finalHeading: "Хотите попробовать MeinHotel в своём отеле?",
   finalBody:
     "Мы сопровождаем внедрение целиком: настройку, перенос данных и обучение команды. Сначала посмотрите демо, затем спланируем запуск для вашего отеля.",

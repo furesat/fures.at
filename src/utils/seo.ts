@@ -1,36 +1,25 @@
 import { DEFAULT_LANGUAGE, LANGUAGE_META, SUPPORTED_LANGUAGES, type Language } from "../contexts/LanguageContext";
 import { LANGUAGE_ROUTES, languageFromPath, mapRouteToLanguage } from "./routes";
 
-const ENV_SITE_URL = (import.meta.env?.VITE_SITE_URL ?? "").trim();
-const FALLBACK_SITE_URL = (ENV_SITE_URL || "https://fures.at").replace(/\/$/, "");
+const ENV_SITE_URL = (import.meta.env.VITE_SITE_URL ?? "").trim();
+export const SITE_URL = (ENV_SITE_URL || "https://fures.tech").replace(/\/$/, "");
 
-export const DEFAULT_OG_IMAGE = "/images/fures.png";
-export const SERVICE_AREA = ["Cyprus", "Northern Cyprus", "Turkey"] as const;
+export const DEFAULT_OG_IMAGE = "/images/og/de.jpg";
+const LOGO = "/images/fures.png";
+export const SERVICE_AREA = ["AT", "DE", "CH", "CY", "TR"] as const;
 
 const ABSOLUTE_URL_REGEX = /^https?:\/\//i;
 
-export function resolveBaseUrl(): string {
-  if (typeof window !== "undefined") {
-    const origin = window.location.origin;
-    if (/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(origin)) {
-      return FALLBACK_SITE_URL;
-    }
-    return origin;
-  }
-
-  return FALLBACK_SITE_URL;
-}
-
 export function buildAbsoluteUrl(path: string): string {
   if (!path) {
-    return resolveBaseUrl();
+    return SITE_URL;
   }
 
   if (ABSOLUTE_URL_REGEX.test(path)) {
     return path;
   }
 
-  return new URL(path, `${resolveBaseUrl()}/`).toString();
+  return new URL(path, `${SITE_URL}/`).toString();
 }
 
 export function normalizePath(path: string): string {
@@ -129,22 +118,24 @@ export function createOrganizationSchema(description: string) {
     name: "Fures Tech",
     legalName: "Fures Tech",
     url: buildAbsoluteUrl("/"),
-    logo: buildAbsoluteUrl(DEFAULT_OG_IMAGE),
+    logo: buildAbsoluteUrl(LOGO),
     description,
     areaServed: [...SERVICE_AREA],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Gazimağusa",
-      addressRegion: "North Cyprus",
-      addressCountry: "CY"
+      addressLocality: "Maria Alm am Steinernen Meer",
+      addressRegion: "Salzburg",
+      postalCode: "5761",
+      addressCountry: "AT"
     },
+    sameAs: ["https://www.instagram.com/fures.at/"],
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer service",
-        telephone: "+90-548-876-6819",
+        telephone: "+43-664-99735268",
         email: "office@fures.tech",
-        availableLanguage: ["Turkish", "English", "German", "Russian"]
+        availableLanguage: ["German", "Turkish", "English", "Russian"]
       }
     ]
   };
@@ -159,12 +150,7 @@ export function createWebsiteSchema(description: string) {
     name: "Fures Tech",
     description,
     inLanguage: SUPPORTED_LANGUAGES.map((lang) => LANGUAGE_META[lang].locale),
-    publisher: { "@id": `${buildAbsoluteUrl("/")}#organization` },
-    potentialAction: {
-      "@type": "ContactAction",
-      target: buildAbsoluteUrl("/iletisim"),
-      name: "Contact Fures Tech"
-    }
+    publisher: { "@id": `${buildAbsoluteUrl("/")}#organization` }
   };
 }
 
@@ -297,5 +283,3 @@ export function createSoftwareApplicationSchema({
     ...(sameAs ? { sameAs } : {})
   };
 }
-
-export { FALLBACK_SITE_URL as SITE_URL };

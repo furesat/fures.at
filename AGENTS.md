@@ -59,9 +59,11 @@ The goal is not only to complete tasks, but to leave the project cleaner, safer,
 
 ### Project Name
 
-fures.at
+Fures Tech, https://fures.tech (repository `furesat/fures.at`). The domain fures.at does not resolve; never use it in an address. `fures.at` remains the Instagram handle.
 
 ### Business Purpose
+
+**Fures Tech makes websites, automations and software as well as AI** (owner, 2026-12-24). The website has to show all of it: websites and shops, automation, AI assistants, software and integrations, Google and search, social media, brand and design, translation. **No project may be removed from the website without his word**; the only ones he took out himself are the event pages ankem, desam, drift, moe, Gymnastik and Abschluss (2026-12-24: files stay, unlinked and noindex); new ones are added to `src/site/content/projects.ts`.
 
 This repository powers the multilingual public website, AI-generated news/blog automation, campaign content, static project case studies, and related microsites for Fures Tech and connected projects.
 
@@ -75,11 +77,11 @@ This repository powers the multilingual public website, AI-generated news/blog a
 
 ### Main Value Proposition
 
-fures.at presents Fures Tech's services, references, multilingual content, and AI-powered tools in one SEO-oriented static web platform while daily automation generates fresh multilingual blog and campaign assets for website and social distribution.
+fures.tech presents Fures Tech's services, references, multilingual content, and AI-powered tools in one SEO-oriented static web platform while daily automation generates fresh multilingual blog and campaign assets for website and social distribution.
 
 ### Product Vision
 
-Keep fures.at as a multilingual, SEO-strong, automation-friendly hub for tourism technology, AI workflows, hotel/destination digitalization, and public project showcases, with safe handoff documentation for both human developers and AI agents.
+Keep fures.tech as a multilingual, SEO-strong, automation-friendly hub for tourism technology, AI workflows, hotel/destination digitalization, and public project showcases, with safe handoff documentation for both human developers and AI agents.
 
 ---
 
@@ -90,7 +92,8 @@ Update this section whenever the stack changes.
 ### Framework
 
 - Main site: Vite + React + React Router for the client application.
-- Static generation/output: Eleventy generates RSS feeds, sitemap, and static output into `public/`.
+- Prerendering: `scripts/prerender.mjs` renders every page to finished HTML in `public/` (server entry `src/entry-server.tsx`), and writes `sitemap.xml` and `_redirects`.
+- Eleventy only copies `dist/`, `static/`, `aboutcyprus/`, `tatilneu/` and generates the two RSS feeds.
 - Microsites/tools: several subprojects use their own Vite + React builds (`travel/`, `kariyer/`, `furkanyonat/`, `gulbeneser/`, `ai-content-detector/`).
 
 ### Language
@@ -106,7 +109,7 @@ npm. Use commands from `package.json`; do not invent package-manager commands.
 
 ### Styling System
 
-Tailwind CSS utilities plus global CSS in `src/styles/globals.css`. Radix UI primitives, `class-variance-authority`, `tailwind-merge`, `lucide-react`, `framer-motion`, and custom semantic classes are used in the main UI.
+One plain stylesheet, `src/site/site.css` (tokens at the top, both themes). No CSS framework, icon package or animation library. Fonts are self-hosted: Geologica, IBM Plex Mono, Inter (attribution line only).
 
 ### Backend / Database
 
@@ -121,6 +124,7 @@ No repository-level auth system was found. Some tools depend on API keys for Gem
 - Markdown blog posts in `blog/<lang>/` and Eleventy content collections.
 - Campaign Markdown in `kampanyalar/tr/`.
 - Static case-study HTML in `projects/` and `projeler/`.
+- Site texts in four languages: `src/site/content/`; products: `src/data/`.
 - React data/translation/config files in `src/`, `furkanyonat/`, and other subprojects.
 
 ### Deployment Platform
@@ -134,7 +138,7 @@ Netlify. `netlify.toml` builds with `npm run build` and publishes `public/`.
 - Zapier RSS automations for Instagram and LinkedIn sharing.
 - Netlify Forms for contact form submissions.
 - Optional/fallback image providers referenced by automation: OpenAI DALL·E, Fal.ai Flux Schnell, Google Imagen, Replicate, Stability AI, Vertex AI.
-- IP language detection uses `https://api.country.is/` with a timeout and localStorage cache.
+- The language of the start page is chosen by Netlify redirects (browser language, then country). The visitor's address is not sent to any other service.
 
 ---
 
@@ -231,7 +235,7 @@ If no public route or indexable page changed, clearly report that SEO changes we
 
 At the end of every task, inspect sitemap and robots setup. Check for sitemap templates/output, sitemap index, dynamic sitemap generation, robots.txt sitemap reference, framework SEO/sitemap config, and newly added pages/routes/posts/products/services/locations/language versions/landing pages.
 
-If a new public route should be indexed, add it to the sitemap generator. If a page should not be indexed, exclude it and document why. If robots.txt references sitemap incorrectly, fix it. Always report sitemap status.
+If a new public route should be indexed, add it to the sitemap generator (app pages are included automatically, others go into `OTHER_PAGES` in `scripts/prerender.mjs`). If a page should not be indexed, exclude it and document why. If robots.txt references sitemap incorrectly, fix it. Always report sitemap status.
 
 ---
 
@@ -253,39 +257,29 @@ Preserve long operating prompts as clean operational summaries in this file, not
 
 ```text
 /
-├── AGENTS.md                 AI/developer operating guide
-├── .ai/CONTINUATION.md       AI continuation state
-├── README.md                 Automation overview and local preview notes
-├── package.json              Root npm scripts and dependencies
-├── vite.config.ts            Main Vite config and fotos copy/dev plugin
-├── .eleventy.js              Eleventy config, filters, collections, output to public/
-├── netlify.toml              Netlify build/publish and redirect rules
-├── index.html                Main Vite shell and Netlify Forms static declaration
-├── src/                      Main React/Eleventy source
-├── src/components/           Main reusable UI components
-├── src/pages/                React Router page components
-├── src/contexts/             Language and theme contexts
-├── src/hooks/useSEO.ts       Runtime SEO/head management hook
-├── src/utils/seo.ts          SEO URL/schema helpers
-├── src/utils/routes.ts       Language route map and geolocation language detection
-├── src/_data/                Eleventy data loaders for blog/campaign posts
-├── src/_includes/            Eleventy layouts
-├── src/sitemap.xml.njk       Dynamic sitemap template
-├── src/rss.xml.njk           Main RSS feed template
-├── src/rss2.xml.njk          Campaign RSS feed template
-├── blog/                     Generated multilingual blog Markdown
-├── kampanyalar/tr/           Generated Turkish campaign Markdown
-├── fotos/                    Generated media assets
-├── public/                   Netlify publish output and static assets
-├── scripts/                  Automation/build/sync scripts
-├── projects/                 Static German/English project case-study pages
-├── projeler/                 Turkish project case-study pages
-├── travel/                   Fures Travel AI Companion source/build project
-├── aboutcyprus/              Built travel planner production files
-├── kariyer/                  Fures Kariyer Koçu source/build project
-├── furkanyonat/              CV/profile microsite source/build project
-├── gulbeneser/               Profile microsite source/build project
-└── ai-content-detector/      AI content detector tool source/build project
+├── index.html                Page template; scripts/prerender.mjs fills head, page and data
+├── vite.config.mts           Vite config: photos and blog data (/data/*.json)
+├── .eleventy.js              Copies static files, renders the RSS feeds
+├── netlify.toml              Build command and headers (redirects: src/_redirects)
+├── src/App.tsx               Routes of all four languages
+├── src/entry-server.tsx      Rendering for the finished HTML files, list of fixed pages
+├── src/_redirects            Redirect rules; first match wins, last rule is a real 404
+├── src/site/                 The website: Shell, Home, Pages, Products, Articles, Forms, parts
+├── src/site/content/         Texts: de, en, tr, ru (same shape, types.ts), projects, references, legal
+├── src/site/site.css         The stylesheet
+├── src/site/img/             Mountain, forest, logo, product screens
+├── src/data/                 MeinHotel and Deutsch da! contents and addresses
+├── src/contexts/             Language (from the route) and theme (from <html data-theme>)
+├── src/hooks/useSEO.ts       Page head, in the browser and while prerendering
+├── src/utils/                routes.ts (addresses per language), seo.ts (absolute URLs, schemas)
+├── src/_data/, src/rss*.njk  RSS feeds for Zapier
+├── scripts/content-data.mjs  Markdown posts → JSON
+├── scripts/prerender.mjs     HTML files, sitemap, redirects
+├── blog/, kampanyalar/tr/    Generated posts (Markdown)
+├── fotos/                    Pictures of the posts, including fotos/campaigns/
+├── public/                   Publish folder; tracked: forms.html, images/, robots.txt, en/cyprus-*.html, profile builds
+├── projects/, projeler/      Static project pages
+└── travel/ aboutcyprus/ kariyer/ furkanyonat/ gulbeneser/ ai-content-detector/   separate apps
 ```
 
 ---
@@ -294,21 +288,21 @@ Preserve long operating prompts as clean operational summaries in this file, not
 
 | Route | Purpose | SEO Notes |
 | --- | --- | --- |
-| `/` | Geo/browser-language redirect to language homepage | Public entry point; redirects client-side. |
+| `/` | Redirect to the language homepage | Netlify redirect (browser language, then country, then English). There must be no `public/index.html`, it would win over the redirect. |
 | `/tr`, `/en`, `/ru`, `/de` | Language homepages | Public indexable locale roots. |
 | `/tr/hakkimizda`, `/en/about`, `/ru/about`, `/de/ueber-uns` | About pages | Managed by `AboutPage`; keep canonical/hreflang coherent. |
 | `/tr/hizmetler`, `/en/services`, `/ru/services`, `/de/leistungen` | Services pages | Public SEO pages. |
 | `/tr/projeler`, `/en/projects`, `/ru/projects`, `/de/referenzen` | Projects/references listings | Public SEO pages; external-only project links do not need sitemap entries. |
-| `/tr/projeler/meinhotel-pms`, `/en/projects/meinhotel-pms`, `/ru/projects/meinhotel-pms`, `/de/referenzen/meinhotel-pms` | MeinHotel PMS case study (React page, 4 locales) | Public SEO pages; content in `src/data/meinhotel.ts`, listed in `src/sitemap.xml.njk`. Links out to the live PMS demo/login on `app.fures.tech`. |
+| `/tr/projeler/meinhotel-pms`, `/en/projects/meinhotel-pms`, `/ru/projects/meinhotel-pms`, `/de/referenzen/meinhotel-pms` | MeinHotel PMS case study (React page, 4 locales) | Public SEO pages; content in `src/data/meinhotel.ts`, MeinHotel is in development, say so in every language. Links out to the live PMS demo/login on `app.fures.tech`. |
 | `/tr/ekip`, `/en/team`, `/ru/team`, `/de/team` | Team pages | Public SEO pages. |
 | `/tr/sss`, `/en/faq`, `/ru/faq`, `/de/faq` | FAQ pages | Should preserve FAQ structured data where used. |
 | `/tr/iletisim`, `/en/contact`, `/ru/contact`, `/de/kontakt` | Contact pages | Netlify Forms flow; do not break static form registration. |
-| `/<lang>/blog` and `/<lang>/blog/:slug` | Blog list/detail pages | Blog posts should be included by `src/sitemap.xml.njk`. |
-| `/tr/kampanyalar` and `/tr/kampanyalar/:slug` | Turkish campaign pages | Campaign posts should be included by `src/sitemap.xml.njk`. |
-| `/en/campaigns`, `/ru/campaigns` | Campaign list/detail routes | Content is Turkish-only; preserve empty-state behavior for other languages. |
+| `/<lang>/blog` and `/<lang>/blog/:slug` | Blog list/detail pages | In the sitemap automatically. |
+| `/tr/kampanyalar` and `/tr/kampanyalar/:slug` | Turkish campaign pages | In the sitemap automatically. |
 | `/tr/gizlilik-politikasi`, `/en/privacy-policy`, `/ru/privacy-policy`, `/de/datenschutz` | Privacy pages | Low-priority legal SEO pages. |
 | `/tr/cerez-politikasi`, `/en/cookie-policy`, `/ru/cookie-policy`, `/de/cookies` | Cookie policy pages | Low-priority legal SEO pages. |
-| `/tr/kvkk-aydinlatma-metni`, `/en/gdpr-disclosure`, `/ru/gdpr-disclosure`, `/de/datenschutzhinweis` | KVKK/GDPR disclosure pages | Low-priority legal SEO pages. |
+| `/tr/kvkk-aydinlatma-metni` | Turkish KVKK notice | The other languages redirect to their privacy page. |
+| `/tr/kunye`, `/en/imprint`, `/ru/imprint`, `/de/impressum` | Legal notice | The full postal address is still missing; never invent it. |
 | `/furkanyonat`, `/gulbeneser`, `/kariyer` | Profile/tool microsite routes | Netlify redirects serve built microsites/profile viewer. |
 | `/aboutcyprus`, `/travel`, `/ai-content-detector` | Tool/planner microsites | Public static tool routes. |
 | `/projects/<slug>/`, `/projeler/<slug>/` | Static project case studies | Preserve SEO title/description/CTA consistency. |
@@ -317,26 +311,18 @@ Preserve long operating prompts as clean operational summaries in this file, not
 
 ## 16. SEO System
 
-- Runtime page metadata is managed through `src/hooks/useSEO.ts`.
-- SEO helpers and structured data factories live in `src/utils/seo.ts`.
-- Language route mapping and canonical route references live in `src/utils/routes.ts`.
-- Pages call `useSEO` with title, description, canonical path, alternates, Open Graph, Twitter card, and structured data where needed.
-- `useSEO` inserts canonical links, hreflang alternates, `x-default`, robots, Open Graph, Twitter metadata, and JSON-LD managed by `data-managed="seo"`.
-- Default base URL is `https://fures.at`, overridable with `VITE_SITE_URL`.
-- Default OG image is `/images/fures.png`.
-- Eleventy/Nunjucks templates under `src/_includes/` support blog/post output.
+- Every page calls `usePageHead` (pages of the route table) or `useSEO` (details). `buildHead` turns that into title, description, canonical, hreflang with `x-default`, Open Graph, Twitter card and JSON-LD, the same for the browser and the finished HTML.
+- `SITE_URL` in `src/utils/seo.ts` is `https://fures.tech`, overridable with `VITE_SITE_URL`.
+- Preview pictures: `public/images/og/<language>.jpg`, 1200×630, taken from the start page.
+- Only announce an alternate language that exists.
 - Static HTML project pages under `projects/` and `projeler/` carry their own metadata and must be edited carefully.
 
 ---
 
 ## 17. Sitemap System
 
-- Dynamic sitemap template: `src/sitemap.xml.njk`.
-- Production output path: `public/sitemap.xml` after Eleventy runs.
-- The sitemap includes static language routes, legal pages, selected microsite/profile/tool pages, static project pages, all blog posts from `blogPosts.all`, and all campaign posts from `campaignPosts.all`.
-- Eleventy config adds a `sitemapDate` filter in `.eleventy.js`.
-- No `robots.txt` file was found in the current project. This is technical debt for a public website; add one when scope allows, and include a `Sitemap: https://fures.at/sitemap.xml` reference.
-- New internal public routes must be added to `src/sitemap.xml.njk` or to the appropriate data source consumed by it. External-only links, such as a project card pointing to an outside domain, do not need sitemap entries.
+- `public/sitemap.xml` is written by `scripts/prerender.mjs` from the pages it rendered, so a new route in the app appears by itself. Pages outside the app are listed in `OTHER_PAGES` there.
+- `public/robots.txt` is tracked and names the sitemap.
 
 ---
 
@@ -353,6 +339,8 @@ npm run build:profiles
 npm run build:eleventy
 npm run preview
 ```
+
+`npm run dev` renders in the browser only. To see the finished pages, build and serve `public/`; addresses have no ending (`/de/kontakt` → `de/kontakt.html`).
 
 There is currently no root `lint`, `test`, or `typecheck` npm script. Root `npm run build` includes `tsc`, so it performs TypeScript checking as part of the production build.
 
@@ -371,7 +359,7 @@ Only claim commands passed if actually run in the current task.
 Never commit real values. Known variable names from code/docs:
 
 ```env
-VITE_SITE_URL="https://fures.at"
+VITE_SITE_URL="https://fures.tech"
 GEMINI_API_KEY="..."
 API_KEY="..."
 apikey="..."
@@ -399,32 +387,24 @@ Important data/content files:
 
 - `blog/<lang>/*.md`: generated blog posts.
 - `kampanyalar/tr/*.md`: generated Turkish campaign posts.
-- `src/_data/blogPosts.js`: Eleventy blog data loader; do not reintroduce artificial sitemap truncation.
-- `src/_data/campaignPosts.js`: Eleventy campaign data loader.
-- `src/utils/blog.ts`: main app blog utilities.
-- `src/utils/campaigns.ts`: main app campaign utilities.
-- `src/contexts/LanguageContext.tsx`: language metadata/translations for main app.
-- `src/components/Projects.tsx`: project/reference card collection. Cards with `internalPaths` are routed inside the React app (`<Link>`); everything else stays an external `<a target="_blank">`.
+- `src/_data/blogPosts.js`, `campaignPosts.js`: data of the RSS feeds. Entries before 2026-12-24 keep their old fures.at address on purpose, so Zapier does not post them again.
+- `scripts/content-data.mjs`: posts for the app; also gives the "AI Daily" posts their real title and removes model preambles. The Markdown files stay as generated.
+- `src/contexts/LanguageContext.tsx`: language metadata. Texts are in `src/site/content/`.
+- `src/site/content/projects.ts`: own products and projects, their short texts and targets. `references.ts`: German detail pages.
 - `src/data/meinhotel.ts`: MeinHotel PMS case-study content (TR/EN/DE/RU), canonical route per language, and the public app/demo/login URLs. Product claims must stay in sync with the `furesat/meinhotel` README/CLAUDE.md.
 
 ---
 
 ## 21. Design System / UI Rules
 
-- Main site uses dark-first premium visuals with light-mode overrides in `src/styles/globals.css`.
-- Preserve semantic class refactors such as `premium-card`, `page-hero-glow`, and `whyus-*`; avoid returning to brittle long utility selector chains.
-- Light-mode fixes should generally live under `html.theme-light` / `[data-theme="light"]` selectors and should not unintentionally change dark-mode tokens.
-- The orange brand tints (`text-orange-200/300/400`), the orange→purple gradient stops, the `placeholder:text-white/30` inputs and the gradient button are re-mapped to readable values at the end of `src/styles/globals.css` for light mode. Extend that block instead of hardcoding per-component light colors.
-- **Light is the default theme.** `ThemeContext` starts from `DEFAULT_THEME = 'light'`; only an explicit toggle (persisted as `fures-theme` in localStorage) switches to dark, and neither the clock nor `prefers-color-scheme` is consulted. An inline script in `index.html` applies the stored/default theme to `<html>` before first paint, so there is no dark flash — keep it in sync if the storage key or class names change.
-- `src/styles/globals.css` ends with two override blocks, one per theme (`html.theme-light …` and `html[data-theme="dark"] … , html:not(.theme-light) …`). Dark lifts the page off pure black: sections carrying `bg-black` become transparent so the body gradient shows, `--background` is `#0b0e14`, cards are `#141822`, and the dimmest body text (`text-white/40…70`, `text-gray-400/500/600`) is re-mapped to a cool grey. Put new theme fixes in those blocks rather than in component classes.
-- Gradient-clipped headings (`bg-clip-text`) must be `mx-auto block w-fit`, otherwise a short centred heading only shows the middle of a full-width gradient (pink instead of orange→purple).
-- **The MeinHotel case study is the site's design reference.** Its language is now shared: `src/components/ui/section.tsx` exports `Section` (rhythm + one ambient wash), `SectionHeading` (eyebrow → title → description), `GradientTitle` and `CardIcon`; `.fures-card` in `src/styles/globals.css` is the canonical content surface and `.fures-input` the canonical form field. Build new sections from those instead of new one-off card/heading markup.
-- Do not use `.fures-nav-glass` for content cards. Its `saturate(200%)` backdrop is tuned for the floating nav pill; behind a card grid it amplifies whatever glow sits underneath, so neighbouring cards picked up different tints. `.fures-card` is calmer and more opaque.
-- Tailwind only generates opacity modifiers in steps of 5. `bg-white/8` produced **no rule at all**, so those inputs fell back to the browser default (solid white) in dark mode. Stick to /5 steps, or use arbitrary syntax (`bg-white/[0.08]`).
-- Header/nav uses liquid glass visual treatment; avoid duplicate active-pill layers that create rectangular artifacts.
-- WhyUs/Mission/About hero light surfaces are intentionally aligned with the references design language.
-- Use existing components and UI primitives before creating new ones.
-- If a perceptible web-app visual change is made, take a screenshot when possible.
+- Idea: what takes work off your hands. First all services, then one hotel day where much of it runs by itself from 06:45 to 23:40. The start page begins at dawn under the Steinernes Meer and ends in the night of the footer. The people in the examples are invented and the page says so.
+- Colours, fonts and spacing are tokens at the top of `src/site/site.css`. Orange is for the one main action, violet for links and the AI's part.
+- **Light is the default theme.** Only the visitor's own choice (`fures-theme` in localStorage) switches to dark. The inline script in `index.html` applies it before the first paint.
+- The project attribution in the footer is the owner's wording and style: `#DC0000`, Inter, 13.5px, link to tourismusverband.net. It stands on white because red on the night colour is not readable.
+- Do not re-add the cosmic homepage animation (owner). Logo only from `src/site/img/fures.webp`.
+- No invented figures, customer counts, ratings or quotes. The earlier "50+ hotels", "+34 % direct bookings" and "8+ years" were removed because no proof is in the repository.
+- German: plain sentences, Sie, no Denglisch where a German word exists, no dashes as a sentence filler. Give a product's true state (in development, preview, archived).
+- WCAG 2.2 AA in both themes, visible focus, 44px targets, everything readable without JavaScript, no motion that the visitor has turned off.
 
 ---
 
@@ -433,10 +413,11 @@ Important data/content files:
 - React components use PascalCase `.tsx` files.
 - Shared helpers live under `src/utils/`; contexts under `src/contexts/`; hooks under `src/hooks/`.
 - Route declarations live in `src/App.tsx`; language path constants live in `src/utils/routes.ts`.
+- Texts belong in `src/site/content/<language>.ts`, never in a component; `types.ts` makes a missing translation a build error.
 - SEO work should use `useSEO` and helpers from `src/utils/seo.ts` rather than ad hoc direct DOM logic.
 - Preserve existing multilingual route structure and route redirects.
 - Never hardcode a Turkish path in a shared component: use `getPath(language, page)` from `src/utils/routes.ts` so DE/EN/RU visitors stay in their locale.
-- Do not invent translations; keep `LANGS`, `LANG_NAMES`, `SUPPORTED_LANGUAGES`, and related translation data synchronized when adding languages.
+- Do not invent translations; a new language starts in `LANGUAGE_META` and `LANGUAGE_ROUTES`.
 - External requests in scripts must have timeouts and fallback behavior.
 - Keep automation logs helpful for missing API keys or provider failures.
 
@@ -455,7 +436,7 @@ Important data/content files:
 
 ### Social/RSS Automations
 
-- Blog RSS output is `public/feed.xml`.
+- Blog RSS output is `public/rss.xml` from `src/rss.xml.njk`.
 - Campaign RSS output is `public/rss2.xml` from `src/rss2.xml.njk`.
 - Zapier listens to RSS feeds for Instagram and LinkedIn sharing.
 - Instagram captions are title plus short feed summary in a two-line structure; verify character limits during Zapier changes.
@@ -466,14 +447,14 @@ Important data/content files:
 
 - `scripts/gemini_daily.py` also generates Turkish campaign kits each run.
 - Campaign generation flow is `generate_campaign_payload` → `build_campaign_markdown` → `save_campaign`.
-- If campaign JSON schema changes, update `src/utils/campaigns.ts`, `CampaignListPage`, `CampaignPostPage`, and `src/_data/campaignPosts.js` together.
-- Campaign content is Turkish-only; other languages show empty-list messaging.
+- If campaign JSON schema changes, update `scripts/content-data.mjs` and `src/_data/campaignPosts.js` together.
+- Campaign content is Turkish-only; the other languages have no campaign page.
 
 ### Netlify Contact Form
 
-- Static Netlify form declaration is in `index.html`.
-- Visible form component is `src/components/NetlifyContactForm.tsx`.
-- Preserve form name `fures-contact` and fields `name`, `email`, `company`, `start-date`, `message`, `language`, and `recipient`.
+- Netlify reads both forms from `public/forms.html`; the visible ones are in `src/site/Forms.tsx` and send to `/forms.html`. Field names must be identical in both.
+- `fures-appointment` also has `preferred-date` and `preferred-time`.
+- Preserve form name `fures-contact` and fields `name`, `email`, `phone`, `company`, `start-date`, `message`, `language`, and `recipient`.
 - Preserve `recipient` value unless explicitly requested by the project owner.
 
 ### Project Case Studies
@@ -484,7 +465,7 @@ Important data/content files:
 
 ### Important Project-Specific Rules
 
-- `maria-alm-route-atlas` in `src/components/Projects.tsx` must remain marked as under construction in all languages until the project is genuinely live.
+- `maria-alm-route-atlas` in `src/site/content/projects.ts` must remain marked as under construction in all languages until the project is genuinely live.
 - Furkan Yonat CV/profile content has a local `furkanyonat/AGENTS.md`; obey it for files under `furkanyonat/`.
 - Furkan profile title, experience order, contact block, PDF behavior, profile image import, and German tone rules documented in older project notes must be preserved.
 - `aboutcyprus/` is a built output from `travel/`; update `travel/` source and rebuild/copy rather than hand-editing built assets unless explicitly necessary.
@@ -539,16 +520,20 @@ Only claim a command passed if it actually ran and passed. If a command cannot r
 
 ## 28. Known Issues / Technical Debt
 
-- No root `robots.txt` file was found; add one with a sitemap reference when scope allows.
+- fures.at does not resolve. If the domain is registered again, redirect it to fures.tech.
+- Legal texts (`src/site/content/legal.ts`) describe what the site does but were not checked by a lawyer; the postal address in the Impressum is missing.
 - `.eleventy.js` intentionally ignores `AGENTS.md` and `.ai/**` so AI handoff/protocol files are not rendered into `public/`.
 - No root `.env.example` file was found; consider adding safe placeholders for required integrations.
 - Root `package.json` has no `lint`, `test`, or standalone `typecheck` script.
 - `node_modules/` exists in the repository workspace and subprojects; avoid scanning it unless necessary.
-- Some older AGENTS update notes claimed no sitemap existed before June 2026; current repo now has `src/sitemap.xml.njk` dynamic generation.
 
 ---
 
 ## 29. Recent Changes
+
+### 2026-12-24: New website
+
+Rebuilt: new design, all texts in four languages, finished HTML for every page, fures.tech in every address, real 404s. Details in `.ai/CONTINUATION.md`. Older entries below describe files that no longer exist.
 
 ### 2026-06-27: Shared AI Working Protocol
 

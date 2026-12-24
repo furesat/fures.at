@@ -1,15 +1,15 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import "./styles/globals.css";
-import { initAquaGlass } from "./utils/aquaGlass";
+import { readEmbeddedData } from "./site/data";
+import "./site/site.css";
 
-// Sıvı cam malzemesi tüm rotalarda geçerli: dört dil düzeni de aynı
-// başlığı kullanıyor, bu yüzden bağlama noktası uygulama girişi.
-initAquaGlass();
+readEmbeddedData();
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const root = document.getElementById("root") as HTMLElement;
+const app = <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>;
+
+// Prerendered pages are taken over as they are; the development server starts from an empty page.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

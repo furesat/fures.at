@@ -1,0 +1,65 @@
+# Written to public/_redirects by scripts/prerender.mjs, which puts the old
+# article addresses in place of the marker below. The first matching line wins.
+
+# Start page: the browser's language, then the country, then English
+/  /de  302  Language=de
+/  /tr  302  Language=tr
+/  /ru  302  Language=ru
+/  /en  302  Language=en
+/  /de  302  Country=at,de,ch,li
+/  /tr  302  Country=tr,az
+/  /ru  302  Country=ru,by,kz,kg
+/  /en  302
+
+# Addresses from before the language prefix
+/hakkimizda     /tr/hakkimizda   301
+/hizmetler      /tr/hizmetler    301
+/projeler       /tr/projeler     301
+/ekip           /tr/ekip         301
+/sss            /tr/sss          301
+/iletisim       /tr/iletisim     301
+/blog           /tr/blog         301
+/kampanyalar    /tr/kampanyalar  301
+
+# Pages that moved or were merged
+/de/referenzen/nous                    /de/referenzen/singra  301
+/de/referenzen/maria-alm-route-atlas   /de/referenzen         301
+/de/referenzen/fures-career-coach      /de/referenzen         301
+/de/referenzen/ai-detector             /de/referenzen         301
+/de/referenzen/cyprus-vacation-planner /de/referenzen         301
+/de/referenzen/travel-ai-companion     /de/referenzen         301
+/de/kampagnen                          /de                    301
+/en/campaigns                          /en                    301
+/ru/campaigns                          /ru                    301
+/de/datenschutzhinweis                 /de/datenschutz        301
+/en/gdpr-disclosure                    /en/privacy-policy     301
+/ru/gdpr-disclosure                    /ru/privacy-policy     301
+/blog/de/*         /de/blog/:splat         301
+/blog/en/*         /en/blog/:splat         301
+/blog/tr/*         /tr/blog/:splat         301
+/blog/ru/*         /ru/blog/:splat         301
+/kampanyalar/tr/*  /tr/kampanyalar/:splat  301
+{{articles}}
+
+# Separate applications under the same domain
+/gulbeneser/assets/*   /gulbeneser/assets/:splat      200
+/gulbeneser/*          /gulbeneser/index.html         200
+/furkanyonat/assets/*  /furkanyonat/assets/:splat     200
+/furkanyonat/*         /furkanyonat/index.html        200
+/kariyer/assets/*      /kariyer/assets/:splat         200
+/kariyer/*             /kariyer/index.html            200
+/kariyer.html          /kariyer/index.html            200
+/aboutcyprus/assets/*  /aboutcyprus/assets/:splat     200
+/aboutcyprus/*         /aboutcyprus/index.html        200
+/travel/assets/*       /travel/assets/:splat          200
+/travel/*              /travel/index.html             200
+/projects/:project     /projects/:project/index.html  200
+/projects/:project/*   /projects/:project/index.html  200
+/projeler/:project     /projeler/:project/index.html  200
+/projeler/:project/*   /projeler/:project/index.html  200
+
+# Everything else does not exist, and says so in the visitor's language
+/de/*  /de/404.html  404
+/tr/*  /tr/404.html  404
+/ru/*  /ru/404.html  404
+/*     /en/404.html  404
