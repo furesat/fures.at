@@ -1,4 +1,4 @@
-## 2026-12-24 New website (branch claude/tender-franklin-ejitc9, live only after the owner's approval)
+## 2026-12-24 New website (PR #149, live since 2026-12-24 18:25 UTC with the owner's approval)
 
 - Owner's request: bring the website to its best state, design, German grammar and logic included. Corrected the same day: Fures Tech is not only an AI company, it makes websites and automations and has many projects; everything offered before is still offered and no project is to be removed.
 - So the start page opens with all eight services, and the references list his projects. The six event pages under `projects/` (ankem, desam, drift, moe, Gymnastik, Abschluss) stay out of the lists by his decision of the same day; the files remain, unlinked and noindex. The five apps stay marked as archived in German (owner, 2026-12-15).
@@ -10,7 +10,7 @@
 - RSS entries up to today are byte-identical on purpose (Zapier); new ones use fures.tech.
 - Checked in Chromium against a local stand-in for Netlify: 61 pages in light at 360px and dark at 1280px with axe-core (no findings), no console errors, no overflow, 445 internal links, both forms, menu, languages, theme, keyboard, without JavaScript.
 - Open, owner: full address for the Impressum, legal check of the privacy text, proof if the removed figures should return, domain fures.at.
-- After going live: send one real contact form and check its arrival in Netlify Forms.
+- Checked live: 875 sitemap addresses answer 200, 26 behaviour checks, language redirects, RSS, apps; one real contact form (sender "Test (Claude)") arrived in Netlify Forms. Whether Netlify forwards it by email was not checked; the appointment form had a submission on 2026-12-22 that does not count among the verified ones.
 
 ## 2026-12-15 German archive status
 
