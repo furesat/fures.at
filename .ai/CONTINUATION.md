@@ -1,3 +1,11 @@
+## 2026-12-26 Singra chat on every page (prepared; goes live only with the owner's word)
+
+- Owner's request: an AI helper on the website, connected to Singra, with voice, all talks visible in Singra.
+- `src/site/singra-helfer.js` comes unchanged from the Singra repository (`nous/src/site_widget/`); change it there. `Shell.tsx` loads it 1.5 s after the page; colours in `site.css`. Four languages.
+- A local model on the owner's Mac answers through `https://nous.tfvtech.art/yardim/v1/`; no subscription, no AI provider. It reads the public pages of the sitemap once a day (no blog, no legal pages). Mac off: the window says so and shows office@fures.tech.
+- Texts: privacy page (new section) and cookie page (entry `singra-helfer`) in four languages; the legal check by the owner is still open.
+- Checked in Chromium against a stand-in for the Mac: 390 and 1280 px, send, answer, unreachable, reopen, delete; an answer is never read as HTML. Build passes. Build outputs in `public/` reverted before the commit.
+
 ## 2026-12-24 New website (PR #149, live since 2026-12-24 18:25 UTC with the owner's approval)
 
 - Owner's request: bring the website to its best state, design, German grammar and logic included. Corrected the same day: Fures Tech is not only an AI company, it makes websites and automations and has many projects; everything offered before is still offered and no project is to be removed.

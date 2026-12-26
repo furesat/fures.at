@@ -8,6 +8,7 @@ import { getPath, isRouteAvailable, mapRouteToLanguage, type PageKey } from "../
 import { normalizePath } from "../utils/seo";
 import { Chevron, Close, Menu, Moon, Sun } from "./parts";
 import { useContent } from "./content";
+import helper from "./singra-helfer.js?url";
 
 const MAIN: PageKey[] = ["services", "projects", "about", "blog", "contact"];
 
@@ -173,11 +174,35 @@ function Footer({ plain }: { plain: boolean }) {
   );
 }
 
+declare global {
+  interface Window { singraHelfer?: { set(v: { lang?: string }): void; open(): void } }
+}
+
+/** The Singra chat. Loaded after the page is ready; the file comes unchanged from the Singra repository (nous/src/site_widget). */
+function useHelper(language: Language) {
+  useEffect(() => {
+    if (window.singraHelfer) return window.singraHelfer.set({ lang: language });
+    if (document.getElementById("singra-helfer")) {
+      document.getElementById("singra-helfer")!.dataset.lang = language;
+      return;
+    }
+    const timer = setTimeout(() => {
+      const s = document.createElement("script");
+      s.id = "singra-helfer";
+      s.src = helper;
+      Object.assign(s.dataset, { lang: language, mail: "office@fures.tech", sie: "1" });
+      document.head.append(s);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [language]);
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const { language, c } = useContent();
   const { pathname, hash } = useLocation();
   const home = normalizePath(pathname) === getPath(language, "home");
   const first = useRef(true);
+  useHelper(language);
 
   // A new page starts at the top, and screen readers continue from its heading.
   useEffect(() => {

@@ -452,3 +452,14 @@ h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print { .head, .foot, .buttons { display: none; } }
+
+/* The Singra chat (singra-helfer.js) takes the colours of the site. */
+singra-helfer {
+  --singra-paper: var(--paper);
+  --singra-ink: var(--ink);
+  --singra-soft: var(--soft);
+  --singra-wash: var(--wash);
+  --singra-line: var(--line);
+  --singra-accent: #5b3fa8;
+  --singra-font: "Geologica Variable", "Segoe UI", system-ui, sans-serif;
+}
