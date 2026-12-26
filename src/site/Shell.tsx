@@ -190,7 +190,7 @@ function useHelper(language: Language) {
       const s = document.createElement("script");
       s.id = "singra-helfer";
       s.src = helper;
-      Object.assign(s.dataset, { lang: language, mail: "office@fures.tech", sie: "1" });
+      Object.assign(s.dataset, { lang: language, mail: "office@fures.tech", sie: "1", bottom: "76px" });
       document.head.append(s);
     }, 1500);
     return () => clearTimeout(timer);

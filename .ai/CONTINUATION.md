@@ -1,4 +1,6 @@
-## 2026-12-26 Singra chat on every page (prepared; goes live only with the owner's word)
+## 2026-12-26 Singra chat on every page (approved by the owner on 2026-12-26: goes live once he has renewed the domain fures.tech, expired 2026-12-25)
+
+- The button stands 76px up, because Netlify puts its own badge at the bottom right.
 
 - Owner's request: an AI helper on the website, connected to Singra, with voice, all talks visible in Singra.
 - `src/site/singra-helfer.js` comes unchanged from the Singra repository (`nous/src/site_widget/`); change it there. `Shell.tsx` loads it 1.5 s after the page; colours in `site.css`. Four languages.
